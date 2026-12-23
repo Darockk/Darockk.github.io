@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 5: Single-Variable Optimization | Calculus and Optimization</title>
+<meta name="description" content="Problem setup, convex functions, gradient descent step sizes, Newton’s method, and worked problems from geometry and machine learning.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="5">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Calculus and Optimization</a> / Module 5 of 5</p>
+<h1>Single-Variable Optimization</h1>
+<p class="lede">Now you choose x to make something as good as possible. Convexity tells you when the answer is global, and two short algorithms find it.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card">
+<h2 style="margin-bottom:.6rem">What you will learn</h2>
+<ul class="goals">
+<li>Write a problem with an objective, a decision variable and a feasible set.</li>
+<li>Test convexity with chords, tangents and second derivatives.</li>
+<li>Explain why a local minimum of a convex function is global.</li>
+<li>Predict what gradient descent does on a parabola for any step size.</li>
+<li>Run Newton’s method, and recognize how it fails.</li>
+<li>Solve a box design problem and a least-squares problem completely.</li>
+</ul>
+</section>
+<section class="card topic" id="formulation">
+<header class="topic-head"><span class="num">5.1</span><h2>Setting Up an Optimization Problem</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You sell tickets for a school play. A low price fills the hall but earns little per seat. A high price empties it. Somewhere in between sits the best price, if you are allowed to charge it.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Every problem here has three parts: a number to make small or large, a quantity you control, and a list of allowed choices.</p>
+<p>Name all three before you compute anything. Change the allowed set and the answer may change, even when the formula does not.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="Revenue p times 100 minus 2p. The peak is 1250 at p = 25. On the smaller feasible set 0 to 20 the best value is 1200 at p = 20.">
+<path d="M80 262H600M80 16V262" class="lx none"/>
+<path d="M176.3 262v5" class="lx"/>
+<text x="176.3" y="280" class="mid sm mu">10</text>
+<path d="M272.6 262v5" class="lx"/>
+<text x="272.6" y="280" class="mid sm mu">20</text>
+<path d="M320.7 262v5" class="lx"/>
+<text x="320.7" y="280" class="mid sm mu">25</text>
+<path d="M368.9 262v5" class="lx"/>
+<text x="368.9" y="280" class="mid sm mu">30</text>
+<path d="M465.2 262v5" class="lx"/>
+<text x="465.2" y="280" class="mid sm mu">40</text>
+<path d="M561.5 262v5" class="lx"/>
+<text x="561.5" y="280" class="mid sm mu">50</text>
+<path d="M80 192.7h-5" class="lx"/>
+<text x="72" y="196.7" class="end sm mu">400</text>
+<path d="M80 123.4h-5" class="lx"/>
+<text x="72" y="127.4" class="end sm mu">800</text>
+<path d="M80 54.1h-5" class="lx"/>
+<text x="72" y="58.1" class="end sm mu">1200</text>
+<rect x="80" y="16" width="192.6" height="246" class="fa o2"/>
+<path d="M80 262L85.3 252.5L90.7 243.2L96 234.1L101.4 225.2L106.7 216.6L112.1 208.1L117.4 199.9L122.8 191.8L128.1 184L133.5 176.4L138.8 169.1L144.2 161.9L149.5 155L154.9 148.2L160.2 141.7L165.6 135.4L170.9 129.3L176.3 123.4L181.6 117.7L187 112.3L192.3 107L197.7 102L203 97.2L208.4 92.6L213.7 88.2L219.1 84.1L224.4 80.1L229.8 76.4L235.1 72.8L240.5 69.5L245.8 66.4L251.2 63.5L256.5 60.8L261.9 58.4L267.2 56.1L272.6 54.1L277.9 52.3L283.3 50.7L288.6 49.3L294 48.1L299.3 47.2L304.7 46.4L310 45.9L315.4 45.6L320.7 45.5L326.1 45.6L331.4 45.9L336.8 46.4L342.1 47.2L347.5 48.1L352.8 49.3L358.2 50.7L363.5 52.3L368.9 54.1L374.2 56.1L379.6 58.4L384.9 60.8L390.3 63.5L395.6 66.4L401 69.5L406.3 72.8L411.7 76.4L417 80.1L422.4 84.1L427.7 88.2L433.1 92.6L438.4 97.2L443.8 102L449.1 107L454.5 112.3L459.8 117.7L465.2 123.4L470.5 129.3L475.9 135.4L481.2 141.7L486.6 148.2L491.9 155L497.3 161.9L502.6 169.1L508 176.4L513.3 184L518.7 191.8L524 199.9L529.4 208.1L534.7 216.6L540.1 225.2L545.4 234.1L550.8 243.2L556.1 252.5L561.5 262" class="lb none"/>
+<circle cx="320.7" cy="45.5" r="6" class="fb"/>
+<circle cx="272.6" cy="54.1" r="6" class="fa"/>
+<text x="330.7" y="37.5" class="sm b">peak 1250 at p = 25</text>
+<text x="262.6" y="48.1" class="end sm b">best allowed: 1200</text>
+<text x="190.7" y="239.5" class="mid sm ta b">feasible set [0, 20]</text>
+</svg></div>
+<figcaption>Without a limit the best price is 25. If the school caps the price at 20, the best choice moves to the edge of the amber zone.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div><span class="op lim"><b>min</b><i>x ∈ S</i></span> f(x)</div>
+</div>
+<p class="inwords"><b>In words:</b> Among the allowed x, find the smallest value of f.</p>
+<dl class="sym">
+<div><dt>f</dt><dd>The objective function: the number you want to make small.</dd></div>
+<div><dt>x</dt><dd>The decision variable: the quantity you control.</dd></div>
+<div><dt>S ⊆ ℝ</dt><dd>The feasible set: every choice you are allowed.</dd></div>
+<div><dt>argmin</dt><dd>The set of points x in S where the minimum value is reached.</dd></div>
+</dl>
+<div class="formula">
+<div><span class="op lim"><b>min</b><i>x ∈ S</i></span> f(x)  is a height.     argmin f  is a set of inputs.</div>
+</div>
+<p class="inwords"><b>In words:</b> One answers “how low?” and the other answers “where?”</p>
+<div class="formula">
+<div>max f(x) = −min( −f(x) ),     argmax f = argmin(−f)</div>
+</div>
+<p class="inwords"><b>In words:</b> Turn the graph upside down. The best point stays in place, and only the sign of the height changes.</p>
+<p>A minimum need not exist. On ℝ, e<sup>x</sup> gets as close to 0 as you like but never reaches it. So its argmin is empty.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>At price p, a play sells 100 − 2p tickets. Maximize revenue for 0 ≤ p ≤ 50. Then solve it again with a price cap of 20.</p>
+<ol class="steps">
+<li>Objective: R(p) = p(100 − 2p) = 100p − 2p<sup>2</sup>. Decision variable: p. Feasible set: S = [0, 50].</li>
+<li>As a minimization: minimize −R(p) = 2p<sup>2</sup> − 100p over S.</li>
+<li>Complete the square: −R(p) = 2(p − 25)<sup>2</sup> − 1250. The smallest value is −1250, at p = 25.</li>
+<li>So the maximum revenue is 1250, and argmax R = {25}.</li>
+<li>With S = [0, 20], R still rises on all of S. The best choice is the endpoint p = 20, where R(20) = 20 · 60 = 1200.</li>
+</ol>
+<p class="answer">Without the cap, p = 25 gives 1250. With the cap, p = 20 gives 1200.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>min</b><p>A value of f. Here min(−R) = −1250.</p></div><div><b>argmin</b><p>A set of inputs. Here argmin(−R) = {25}.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Find the minimum and the argmin of f(x) = (x − 3)<sup>2</sup> + 2 on S = [4, 10].</p>
+<details class="reveal"><summary>Show answer</summary><p>The vertex x = 3 is not allowed. On S, f increases, so the minimum value is f(4) = 3 and argmin f = {4}.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="convexity">
+<header class="topic-head"><span class="num">5.2</span><h2>Convex Functions: The Chord Test</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Hang a rope between two nails. It sags below the straight line that joins them. Pick any two points on the rope and the same thing happens. That sag is convexity.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A function is convex when every chord lies on or above the graph. The word that matters is “every”. One good chord proves nothing.</p>
+<p>Convex functions have no false valleys. That is why people who optimize are so happy to meet one.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-convex"></div>
+<figcaption>Slide λ and compare the two dots on the vertical line. Then choose the double well and look for a chord that dips below the graph. One such chord is enough to rule out convexity.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Definition: convex function on an interval I</h4>
+<p><b>For all</b> x₁, x₂ in I and all λ in [0, 1],</p>
+<p><b>we have</b> f(λx₁ + (1 − λ)x₂) ≤ λf(x₁) + (1 − λ)f(x₂).</p>
+<p><b>Strictly convex</b> means &lt; whenever x₁ <span class="ne">≠</span> x₂ and 0 &lt; λ &lt; 1.</p>
+</div>
+<p class="inwords"><b>In words:</b> The graph at a mixed point is never above the same mix of the two heights.</p>
+<dl class="sym">
+<div><dt>λ</dt><dd>“Lambda”: the mixing weight. λ = 1 gives x₁, and λ = 0 gives x₂.</dd></div>
+<div><dt>λx₁ + (1 − λ)x₂</dt><dd>A point between x₁ and x₂, called a convex combination.</dd></div>
+<div><dt>left side</dt><dd>The height of the graph there.</dd></div>
+<div><dt>right side</dt><dd>The height of the chord there.</dd></div>
+<div><dt>concave</dt><dd>f is concave when −f is convex. Its chords lie on or below the graph.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Prove that f(x) = x<sup>2</sup> is strictly convex on ℝ. Check with x₁ = −1, x₂ = 3 and λ = 0.25.</p>
+<ol class="steps">
+<li>Subtract the graph height from the chord height: λx₁<sup>2</sup> + (1 − λ)x₂<sup>2</sup> − (λx₁ + (1 − λ)x₂)<sup>2</sup>.</li>
+<li>Expand and collect: the difference equals λ(1 − λ)(x₁ − x₂)<sup>2</sup>.</li>
+<li>This is never negative. It is positive when x₁ <span class="ne">≠</span> x₂ and 0 &lt; λ &lt; 1. So f is strictly convex.</li>
+<li>Numbers: the mixed point is 0.25 · (−1) + 0.75 · 3 = 2, and the graph height is 4.</li>
+<li>The chord height is 0.25 · 1 + 0.75 · 9 = 7. The gap is 3, and 0.25 · 0.75 · 16 = 3 as well.</li>
+</ol>
+<p class="answer">x<sup>2</sup> is strictly convex. At the test point, 4 ≤ 7 with a gap of 3.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>One chord passes</b><p>It proves nothing. Other chords may still fail.</p></div><div><b>One chord fails</b><p>It settles the matter. The function is not convex on that interval.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Let f(x) = 0.1x<sup>4</sup> − 0.8x<sup>2</sup> + 0.3x. Test the chord from −2 to 2 at λ = ½.</p>
+<details class="reveal"><summary>Show answer</summary><p>f(0) = 0. The chord height is (f(−2) + f(2))/2 = (−2.2 − 1)/2 = −1.6. Since 0 is greater than −1.6, the test fails. So f is not convex on ℝ.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="convexity-tests">
+<header class="topic-head"><span class="num">5.3</span><h2>Testing Convexity with Derivatives</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Checking every chord would take forever. A mechanic does not drive a car on every road. A few measurements under the hood are enough.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Derivatives give two faster tests. The first says a convex graph never dips below any of its tangents. The second says it never bends downward.</p>
+<p>The second test is usually quickest: compute f″ and check its sign on the whole interval.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 720 280" style="min-width:620px" role="img" aria-label="Left: softplus with three tangent lines, all below the curve. Right: x to the fourth, whose second derivative 12 x squared touches zero at 0 only.">
+<path d="M35 216.6H345M190 40V250" class="lx none"/>
+<path d="M276.1 216.6v5" class="lx"/>
+<text x="276.1" y="234.6" class="mid sm mu">2</text>
+<path d="M190 168.9h-5" class="lx"/>
+<text x="182" y="172.9" class="end sm mu">1</text>
+<path d="M190 121.1h-5" class="lx"/>
+<text x="182" y="125.1" class="end sm mu">2</text>
+<path d="M190 73.4h-5" class="lx"/>
+<text x="182" y="77.4" class="end sm mu">3</text>
+<text x="190" y="30" class="mid b">Tangents lie below softplus</text>
+<path d="M35 225.3L40.2 224.2L45.3 223.2L50.5 222.1L55.7 221.1L60.8 220L66 219L71.2 217.9L76.3 216.9L81.5 215.9L86.7 214.8L91.8 213.8L97 212.7L102.2 211.7L107.3 210.6L112.5 209.6L117.7 208.5L122.8 207.5L128 206.5L133.2 205.4L138.3 204.4L143.5 203.3L148.7 202.3L153.8 201.2L159 200.2L164.2 199.1L169.3 198.1L174.5 197.1L179.7 196L184.8 195L190 193.9L195.2 192.9L200.3 191.8L205.5 190.8L210.7 189.7L215.8 188.7L221 187.6L226.2 186.6L231.3 185.6L236.5 184.5L241.7 183.5L246.8 182.4L252 181.4L257.2 180.3L262.3 179.3L267.5 178.2L272.7 177.2L277.8 176.2L283 175.1L288.2 174.1L293.3 173L298.5 172L303.7 170.9L308.8 169.9L314 168.8L319.2 167.8L324.3 166.8L329.5 165.7L334.7 164.7L339.8 163.6L345 162.6" class="la dash none"/>
+<circle cx="125.4" cy="207" r="4" class="fa"/>
+<path d="M71.2 249.4L76.3 246.5L81.5 243.6L86.7 240.8L91.8 237.9L97 235.1L102.2 232.2L107.3 229.3L112.5 226.5L117.7 223.6L122.8 220.7L128 217.9L133.2 215L138.3 212.1L143.5 209.3L148.7 206.4L153.8 203.6L159 200.7L164.2 197.8L169.3 195L174.5 192.1L179.7 189.2L184.8 186.4L190 183.5L195.2 180.6L200.3 177.8L205.5 174.9L210.7 172.1L215.8 169.2L221 166.3L226.2 163.5L231.3 160.6L236.5 157.7L241.7 154.9L246.8 152L252 149.1L257.2 146.3L262.3 143.4L267.5 140.6L272.7 137.7L277.8 134.8L283 132L288.2 129.1L293.3 126.2L298.5 123.4L303.7 120.5L308.8 117.6L314 114.8L319.2 111.9L324.3 109.1L329.5 106.2L334.7 103.3L339.8 100.5L345 97.6" class="la dash none"/>
+<circle cx="190" cy="183.5" r="4" class="fa"/>
+<path d="M138.3 249.6L143.5 244.6L148.7 239.5L153.8 234.5L159 229.4L164.2 224.4L169.3 219.3L174.5 214.3L179.7 209.2L184.8 204.2L190 199.2L195.2 194.1L200.3 189.1L205.5 184L210.7 179L215.8 173.9L221 168.9L226.2 163.8L231.3 158.8L236.5 153.8L241.7 148.7L246.8 143.7L252 138.6L257.2 133.6L262.3 128.5L267.5 123.5L272.7 118.4L277.8 113.4L283 108.4L288.2 103.3L293.3 98.3L298.5 93.2L303.7 88.2L308.8 83.1L314 78.1L319.2 73L324.3 68L329.5 63L334.7 57.9L339.8 52.9L345 47.8" class="la dash none"/>
+<circle cx="276.1" cy="115.1" r="4" class="fa"/>
+<path d="M35 215.3L38.4 215.2L41.9 215.1L45.3 215L48.8 214.8L52.2 214.7L55.7 214.5L59.1 214.4L62.6 214.2L66 214L69.4 213.8L72.9 213.5L76.3 213.3L79.8 213L83.2 212.8L86.7 212.4L90.1 212.1L93.6 211.8L97 211.4L100.4 211L103.9 210.5L107.3 210.1L110.8 209.6L114.2 209L117.7 208.4L121.1 207.8L124.6 207.2L128 206.4L131.4 205.7L134.9 204.9L138.3 204L141.8 203.1L145.2 202.1L148.7 201.1L152.1 200L155.6 198.9L159 197.7L162.4 196.4L165.9 195L169.3 193.6L172.8 192.1L176.2 190.5L179.7 188.9L183.1 187.2L186.6 185.4L190 183.5L193.4 181.6L196.9 179.5L200.3 177.4L203.8 175.3L207.2 173L210.7 170.7L214.1 168.3L217.6 165.8L221 163.3L224.4 160.7L227.9 158L231.3 155.3L234.8 152.5L238.2 149.7L241.7 146.8L245.1 143.8L248.6 140.8L252 137.7L255.4 134.6L258.9 131.5L262.3 128.3L265.8 125L269.2 121.7L272.7 118.4L276.1 115.1L279.6 111.7L283 108.3L286.4 104.9L289.9 101.4L293.3 97.9L296.8 94.4L300.2 90.9L303.7 87.3L307.1 83.7L310.6 80.1L314 76.5L317.4 72.9L320.9 69.3L324.3 65.6L327.8 62L331.2 58.3L334.7 54.6L338.1 50.9L341.6 47.2L345 43.5" class="lb none"/>
+<path d="M400 230.9H700M550 40V250" class="lx none"/>
+<path d="M456.2 230.9v5" class="lx"/>
+<text x="456.2" y="248.9" class="mid sm mu">−1</text>
+<path d="M643.8 230.9v5" class="lx"/>
+<text x="643.8" y="248.9" class="mid sm mu">1</text>
+<path d="M550 154.5h-5" class="lx"/>
+<text x="542" y="158.5" class="end sm mu">2</text>
+<path d="M550 78.2h-5" class="lx"/>
+<text x="542" y="82.2" class="end sm mu">4</text>
+<text x="550" y="30" class="mid b">x⁴ and its f″ = 12x²</text>
+<path d="M410.7 44.9L412.9 56.1L415 66.7L417.1 76.9L419.3 86.6L421.4 95.8L423.6 104.6L425.7 113L427.9 120.9L430 128.4L432.1 135.5L434.3 142.3L436.4 148.7L438.6 154.7L440.7 160.4L442.9 165.8L445 170.8L447.1 175.6L449.3 180.1L451.4 184.2L453.6 188.2L455.7 191.8L457.9 195.3L460 198.5L462.1 201.5L464.3 204.2L466.4 206.8L468.6 209.2L470.7 211.4L472.9 213.4L475 215.3L477.1 217L479.3 218.5L481.4 220L483.6 221.3L485.7 222.5L487.9 223.5L490 224.5L492.1 225.4L494.3 226.1L496.4 226.8L498.6 227.5L500.7 228L502.9 228.5L505 228.9L507.1 229.2L509.3 229.6L511.4 229.8L513.6 230L515.7 230.2L517.9 230.4L520 230.5L522.1 230.6L524.3 230.7L526.4 230.8L528.6 230.8L530.7 230.8L532.9 230.9L535 230.9L537.1 230.9L539.3 230.9L541.4 230.9L543.6 230.9L545.7 230.9L547.9 230.9L550 230.9L552.1 230.9L554.3 230.9L556.4 230.9L558.6 230.9L560.7 230.9L562.9 230.9L565 230.9L567.1 230.9L569.3 230.8L571.4 230.8L573.6 230.8L575.7 230.7L577.9 230.6L580 230.5L582.1 230.4L584.3 230.2L586.4 230L588.6 229.8L590.7 229.6L592.9 229.2L595 228.9L597.1 228.5L599.3 228L601.4 227.5L603.6 226.8L605.7 226.1L607.9 225.4L610 224.5L612.1 223.5L614.3 222.5L616.4 221.3L618.6 220L620.7 218.5L622.9 217L625 215.3L627.1 213.4L629.3 211.4L631.4 209.2L633.6 206.8L635.7 204.2L637.9 201.5L640 198.5L642.1 195.3L644.3 191.8L646.4 188.2L648.6 184.2L650.7 180.1L652.9 175.6L655 170.8L657.1 165.8L659.3 160.4L661.4 154.7L663.6 148.7L665.7 142.3L667.9 135.5L670 128.4L672.1 120.9L674.3 113L676.4 104.6L678.6 95.8L680.7 86.6L682.9 76.9L685 66.7L687.1 56.1L689.3 44.9" class="lb none"/>
+<path d="M490 43.2L491 49.4L492 55.5L493 61.5L494 67.4L495 73.2L496 78.9L497 84.5L498 89.9L499 95.3L500 100.6L501 105.7L502 110.8L503 115.8L504 120.6L505 125.3L506 130L507 134.5L508 139L509 143.3L510 147.5L511 151.6L512 155.6L513 159.5L514 163.3L515 167L516 170.6L517 174.1L518 177.5L519 180.8L520 184L521 187.1L522 190L523 192.9L524 195.7L525 198.3L526 200.9L527 203.3L528 205.7L529 207.9L530 210.1L531 212.1L532 214L533 215.8L534 217.6L535 219.2L536 220.7L537 222.1L538 223.4L539 224.6L540 225.7L541 226.7L542 227.6L543 228.4L544 229L545 229.6L546 230.1L547 230.4L548 230.7L549 230.9L550 230.9L551 230.9L552 230.7L553 230.4L554 230.1L555 229.6L556 229L557 228.4L558 227.6L559 226.7L560 225.7L561 224.6L562 223.4L563 222.1L564 220.7L565 219.2L566 217.6L567 215.8L568 214L569 212.1L570 210.1L571 207.9L572 205.7L573 203.3L574 200.9L575 198.3L576 195.7L577 192.9L578 190L579 187.1L580 184L581 180.8L582 177.5L583 174.1L584 170.6L585 167L586 163.3L587 159.5L588 155.6L589 151.6L590 147.5L591 143.3L592 139L593 134.5L594 130L595 125.3L596 120.6L597 115.8L598 110.8L599 105.7L600 100.6L601 95.3L602 89.9L603 84.5L604 78.9L605 73.2L606 67.4L607 61.5L608 55.5L609 49.4L610 43.2" class="lt dash none"/>
+<circle cx="550" cy="230.9" r="5" class="ft"/>
+<text x="673.1" y="72.4" class="end sm tb b">x⁴</text>
+<text x="486.4" y="82" class="end sm tt b">12x²</text>
+</svg></div>
+<figcaption>On the left, every tangent stays under the curve. On the right, f″ touches 0 at one point, yet x<sup>4</sup> is still strictly convex.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: first-order test</h4>
+<p><b>If</b> f is differentiable on an open interval I,</p>
+<p><b>then</b> f is convex on I <strong>exactly when</strong> f(y) ≥ f(x) + f′⁠(x)(y − x) for all x, y in I. It is strictly convex exactly when &gt; holds for all y <span class="ne">≠</span> x.</p>
+</div>
+<p class="inwords"><b>In words:</b> Every tangent line is a floor that the graph never goes through.</p>
+<div class="thm">
+<h4>Theorem: second-order test</h4>
+<p><b>If</b> f is twice differentiable on an open interval I,</p>
+<p><b>then</b> f is convex on I <strong>exactly when</strong> f″⁠(x) ≥ 0 for every x in I.</p>
+<p><b>Also</b> if f″⁠(x) &gt; 0 for every x in I, then f is strictly convex on I. <strong>The reverse is false.</strong></p>
+</div>
+<p class="inwords"><b>In words:</b> Convex means the slope never decreases.</p>
+<p>x<sup>4</sup> shows why the reverse is false. It is strictly convex on ℝ, yet its second derivative 12x<sup>2</sup> is 0 at x = 0.</p>
+<dl class="sym">
+<div><dt>x, y</dt><dd>Two inputs. Here y is a second point, not a height.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Show that softplus, f(x) = ln(1 + e<sup>x</sup>), is strictly convex on ℝ. Then test its tangent at 0 against y = 2.</p>
+<ol class="steps">
+<li>From Module 2: f′⁠(x) = σ(x), and f″⁠(x) = σ(x)(1 − σ(x)).</li>
+<li>σ(x) lies strictly between 0 and 1, so f″⁠(x) &gt; 0 for every real x. So f is strictly convex.</li>
+<li>Tangent at 0: f(0) = ln 2 = 0.6931 and f′⁠(0) = 0.5.</li>
+<li>At y = 2 the tangent gives 0.6931 + 0.5 · 2 = 1.6931.</li>
+<li>The function gives f(2) = 2.1269, which is larger, as the first-order test demands.</li>
+</ol>
+<p class="answer">Softplus is strictly convex on ℝ, and 2.1269 &gt; 1.6931</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>f″ &gt; 0 everywhere</b><p>Sufficient for strict convexity.</p></div><div><b>Strictly convex</b><p>Does not force f″ &gt; 0 everywhere. x<sup>4</sup> has f″⁠(0) = 0.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>On which intervals is f(x) = 0.1x<sup>4</sup> − 0.8x<sup>2</sup> + 0.3x convex?</p>
+<details class="reveal"><summary>Show answer</summary><p>f″⁠(x) = 1.2x<sup>2</sup> − 1.6 ≥ 0 when |x| ≥ √(4/3) ≈ 1.1547. So f is convex on (−∞, −√(4/3)] and on [√(4/3), ∞), taken separately. It is not convex on ℝ.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="global-optimality">
+<header class="topic-head"><span class="num">5.4</span><h2>Why Convexity Gives Global Answers</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A ball in a mountain range may stop in a high side valley. A ball in a smooth bowl can stop only at the bottom. If you know the surface is a bowl, you can trust the place where the ball stops.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>For a general function, a level point tells you about its neighborhood only. For a convex function, the same information covers the whole interval.</p>
+<p>This is the reward for checking convexity first. Solve f′⁠(x) = 0, and you are done.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 250" style="min-width:760px" role="img" aria-label="Three convex functions. One has a flat bottom with many minimizers, one has a single minimizer, and the exponential has none.">
+<path d="M30 184.3H270M150 40V212" class="lx none"/>
+<path d="M110 184.3v5" class="lx"/>
+<text x="110" y="202.3" class="mid sm mu">−1</text>
+<path d="M190 184.3v5" class="lx"/>
+<text x="190" y="202.3" class="mid sm mu">1</text>
+<text x="150" y="30" class="mid b">Convex, not strictly</text>
+<path d="M30 73.3L31.3 75.1L32.7 77L34 78.8L35.3 80.7L36.7 82.5L38 84.4L39.3 86.2L40.7 88.1L42 89.9L43.3 91.8L44.7 93.6L46 95.5L47.3 97.3L48.7 99.2L50 101L51.3 102.9L52.7 104.7L54 106.6L55.3 108.4L56.7 110.3L58 112.1L59.3 114L60.7 115.8L62 117.7L63.3 119.5L64.7 121.4L66 123.2L67.3 125.1L68.7 126.9L70 128.8L71.3 130.6L72.7 132.5L74 134.3L75.3 136.2L76.7 138L78 139.9L79.3 141.7L80.7 143.6L82 145.4L83.3 147.3L84.7 149.1L86 151L87.3 152.8L88.7 154.7L90 156.5L91.3 158.4L92.7 160.2L94 162.1L95.3 163.9L96.7 165.8L98 167.6L99.3 169.5L100.7 171.3L102 173.2L103.3 175L104.7 176.9L106 178.7L107.3 180.6L108.7 182.4L110 184.3L111.3 184.3L112.7 184.3L114 184.3L115.3 184.3L116.7 184.3L118 184.3L119.3 184.3L120.7 184.3L122 184.3L123.3 184.3L124.7 184.3L126 184.3L127.3 184.3L128.7 184.3L130 184.3L131.3 184.3L132.7 184.3L134 184.3L135.3 184.3L136.7 184.3L138 184.3L139.3 184.3L140.7 184.3L142 184.3L143.3 184.3L144.7 184.3L146 184.3L147.3 184.3L148.7 184.3L150 184.3L151.3 184.3L152.7 184.3L154 184.3L155.3 184.3L156.7 184.3L158 184.3L159.3 184.3L160.7 184.3L162 184.3L163.3 184.3L164.7 184.3L166 184.3L167.3 184.3L168.7 184.3L170 184.3L171.3 184.3L172.7 184.3L174 184.3L175.3 184.3L176.7 184.3L178 184.3L179.3 184.3L180.7 184.3L182 184.3L183.3 184.3L184.7 184.3L186 184.3L187.3 184.3L188.7 184.3L190 184.3L191.3 182.4L192.7 180.6L194 178.7L195.3 176.9L196.7 175L198 173.2L199.3 171.3L200.7 169.5L202 167.6L203.3 165.8L204.7 163.9L206 162.1L207.3 160.2L208.7 158.4L210 156.5L211.3 154.7L212.7 152.8L214 151L215.3 149.1L216.7 147.3L218 145.4L219.3 143.6L220.7 141.7L222 139.9L223.3 138L224.7 136.2L226 134.3L227.3 132.5L228.7 130.6L230 128.8L231.3 126.9L232.7 125.1L234 123.2L235.3 121.4L236.7 119.5L238 117.7L239.3 115.8L240.7 114L242 112.1L243.3 110.3L244.7 108.4L246 106.6L247.3 104.7L248.7 102.9L250 101L251.3 99.2L252.7 97.3L254 95.5L255.3 93.6L256.7 91.8L258 89.9L259.3 88.1L260.7 86.2L262 84.4L263.3 82.5L264.7 80.7L266 78.8L267.3 77L268.7 75.1L270 73.3" class="lb none"/>
+<path d="M110 184.3H190" class="lt" style="stroke-width:5"/>
+<path d="M330 199.5H570M450 40V212" class="lx none"/>
+<path d="M410 199.5v5" class="lx"/>
+<text x="410" y="217.5" class="mid sm mu">−1</text>
+<path d="M490 199.5v5" class="lx"/>
+<text x="490" y="217.5" class="mid sm mu">1</text>
+<path d="M450 99.8h-5" class="lx"/>
+<text x="442" y="103.8" class="end sm mu">4</text>
+<text x="450" y="30" class="mid b">Strictly convex</text>
+<path d="M330 44.6L332.7 50.4L335.3 55.9L338 61.1L340.7 66.2L343.3 71L346 75.7L348.7 80.1L351.3 84.4L354 88.4L356.7 92.3L359.3 96L362 99.6L364.7 103L367.3 106.2L370 109.3L372.7 112.2L375.3 115L378 117.7L380.7 120.2L383.3 122.6L386 124.9L388.7 127.1L391.3 129.1L394 131L396.7 132.9L399.3 134.6L402 136.2L404.7 137.7L407.3 139.1L410 140.4L412.7 141.7L415.3 142.8L418 143.8L420.7 144.8L423.3 145.6L426 146.4L428.7 147.1L431.3 147.7L434 148.2L436.7 148.7L439.3 149L442 149.3L444.7 149.5L447.3 149.6L450 149.7L452.7 149.6L455.3 149.5L458 149.3L460.7 149L463.3 148.7L466 148.2L468.7 147.7L471.3 147.1L474 146.4L476.7 145.6L479.3 144.8L482 143.8L484.7 142.8L487.3 141.7L490 140.4L492.7 139.1L495.3 137.7L498 136.2L500.7 134.6L503.3 132.9L506 131L508.7 129.1L511.3 127.1L514 124.9L516.7 122.6L519.3 120.2L522 117.7L524.7 115L527.3 112.2L530 109.3L532.7 106.2L535.3 103L538 99.6L540.7 96L543.3 92.3L546 88.4L548.7 84.4L551.3 80.1L554 75.7L556.7 71L559.3 66.2L562 61.1L564.7 55.9L567.3 50.4L570 44.6" class="lb none"/>
+<circle cx="450" cy="149.7" r="5" class="ft"/>
+<path d="M630 199.5H870M750 40V212" class="lx none"/>
+<path d="M710 199.5v5" class="lx"/>
+<text x="710" y="217.5" class="mid sm mu">−1</text>
+<path d="M790 199.5v5" class="lx"/>
+<text x="790" y="217.5" class="mid sm mu">1</text>
+<path d="M750 149.7h-5" class="lx"/>
+<text x="742" y="153.7" class="end sm mu">2</text>
+<path d="M750 99.8h-5" class="lx"/>
+<text x="742" y="103.8" class="end sm mu">4</text>
+<text x="750" y="30" class="mid b">Strictly convex: eˣ</text>
+<path d="M630 198.3L632 198.2L634 198.2L636 198.1L638 198L640 197.9L642 197.9L644 197.8L646 197.7L648 197.6L650 197.5L652 197.4L654 197.3L656 197.2L658 197L660 196.9L662 196.8L664 196.6L666 196.5L668 196.3L670 196.2L672 196L674 195.8L676 195.6L678 195.4L680 195.2L682 195L684 194.7L686 194.5L688 194.2L690 194L692 193.7L694 193.4L696 193.1L698 192.7L700 192.4L702 192L704 191.6L706 191.2L708 190.8L710 190.4L712 189.9L714 189.4L716 188.9L718 188.3L720 187.8L722 187.2L724 186.5L726 185.9L728 185.2L730 184.4L732 183.6L734 182.8L736 182L738 181.1L740 180.1L742 179.1L744 178.1L746 177L748 175.8L750 174.6L752 173.3L754 172L756 170.6L758 169.1L760 167.5L762 165.9L764 164.2L766 162.3L768 160.4L770 158.4L772 156.3L774 154.1L776 151.8L778 149.3L780 146.8L782 144.1L784 141.2L786 138.2L788 135.1L790 131.8L792 128.3L794 124.6L796 120.8L798 116.8L800 112.5L802 108.1L804 103.4L806 98.5L808 93.3L810 87.8L812 82.1L814 76.1L816 69.7L818 63.1L820 56.1L822 48.7L824 41" class="lb none"/>
+<text x="150" y="240" class="mid sm b">every point of [−1, 1] is a minimizer</text>
+<text x="450" y="240" class="mid sm b">exactly one minimizer</text>
+<text x="750" y="240" class="mid sm b">no minimizer at all</text>
+</svg></div>
+<figcaption>Convexity turns every local minimum into a global one. Strict convexity allows at most one. Neither promises that a minimum exists.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: local means global</h4>
+<p><b>If</b> f is convex on an interval I, and c ∈ I is a local minimum,</p>
+<p><b>then</b> c is a <strong>global minimum</strong> of f on I.</p>
+<p><b>Unique:</b> If f is strictly convex on I, there is <strong>at most one</strong> minimizer.</p>
+<p><b>Slope test:</b> If f is convex on I and differentiable at an interior point c, then c is a global minimum exactly when f′⁠(c) = 0.</p>
+</div>
+<p class="inwords"><b>In words:</b> In a bowl, the bottom of your neighborhood is the bottom of everything.</p>
+<p><strong>Why?</strong> Suppose some y in I had f(y) &lt; f(c). Move a little from c toward y, to z = λy + (1 − λ)c with a small λ &gt; 0.</p>
+<p>Convexity gives f(z) ≤ λf(y) + (1 − λ)f(c) &lt; f(c). Such points z sit as close to c as we like. So c was not a local minimum after all.</p>
+<dl class="sym">
+<div><dt>c</dt><dd>The point we test.</dd></div>
+<div><dt>z</dt><dd>A point close to c, on the way to y.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Minimize f(x) = e<sup>0.6x</sup> + e<sup>−0.6x</sup> on ℝ, and prove that the answer is global and unique.</p>
+<ol class="steps">
+<li>f″⁠(x) = 0.36(e<sup>0.6x</sup> + e<sup>−0.6x</sup>) &gt; 0 for every x. So f is strictly convex on ℝ.</li>
+<li>f′⁠(x) = 0.6(e<sup>0.6x</sup> − e<sup>−0.6x</sup>). This is 0 when e<sup>1.2x</sup> = 1, so x = 0.</li>
+<li>By the slope test, x = 0 is a global minimum. By strict convexity it is the only one.</li>
+<li>The value is f(0) = 1 + 1 = 2.</li>
+</ol>
+<p class="answer">The global minimum value is 2, reached only at x = 0</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Convex</b><p>Every local minimum is global. There may be many minimizers, or none.</p></div><div><b>Strictly convex</b><p>At most one minimizer. There may still be none, as for e<sup>x</sup> on ℝ.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>The function 0.15x<sup>4</sup> − 1.2x<sup>2</sup> + 0.4x has a local minimum that is not global. Which condition fails?</p>
+<details class="reveal"><summary>Show answer</summary><p>Convexity. Its second derivative 1.8x<sup>2</sup> − 2.4 is negative near 0. So the theorem does not apply.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="gradient-descent">
+<header class="topic-head"><span class="num">5.5</span><h2>Gradient Descent &amp; the Step Size</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You walk downhill in fog and feel only the slope under your feet. Steep ground means a long step, and gentle ground means a short one. Boots that step too far will carry you across the valley and up the other side.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Gradient descent repeats one move: step against the slope, with length set by η. Everything depends on η.</p>
+<p>On a parabola we can work out exactly what each η does. Every step multiplies the distance to the minimum by the same number, 1 − ηL.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-descent"></div>
+<figcaption>Keep ½x², where L = 1. Try η = 0.5, 1.5, 2 and 2.2, and press Play each time. Then start the double well from each side. Switch to Newton with x₀ = 0.5 there and see which point it finds.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>x<sub>k + 1</sub> = x<sub>k</sub> − η f′⁠(x<sub>k</sub>)</div>
+</div>
+<p class="inwords"><b>In words:</b> New point = old point − step size × slope.</p>
+<div class="formula">
+<div>f(x) = <span class="frac"><span>1</span><span>2</span></span>Lx<sup>2</sup>,   f′⁠(x) = Lx,   L &gt; 0</div>
+<div>x<sub>k + 1</sub> = x<sub>k</sub> − ηL x<sub>k</sub> = (1 − ηL) x<sub>k</sub></div>
+<div>x<sub>k</sub> = (1 − ηL)<sup>k</sup> x₀</div>
+</div>
+<p class="inwords"><b>In words:</b> Each step multiplies x by the fixed factor 1 − ηL. Convergence means the size of that factor is below 1.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Step size</th><th scope="col">Factor 1 − ηL</th><th scope="col">What you see when x₀ <span class="ne">≠</span> 0</th></tr></thead><tbody>
+<tr><th scope="row">0 &lt; η &lt; 1/L</th><td>between 0 and 1</td><td>monotonic convergence, always on one side</td></tr>
+<tr><th scope="row">η = 1/L</th><td>0</td><td>lands on the minimum in one step</td></tr>
+<tr><th scope="row">1/L &lt; η &lt; 2/L</th><td>between −1 and 0</td><td>damped oscillation: converges, crossing sides each step</td></tr>
+<tr><th scope="row">η = 2/L</th><td>−1</td><td>sustained oscillation: bounces between x₀ and −x₀ forever</td></tr>
+<tr><th scope="row">η &gt; 2/L</th><td>below −1</td><td>divergence: bounces with growing size</td></tr>
+</tbody></table></div>
+<dl class="sym">
+<div><dt>x<sub>k</sub></dt><dd>The point after k steps. x₀ is where you start.</dd></div>
+<div><dt>η</dt><dd>The step size, or learning rate. η &gt; 0.</dd></div>
+<div><dt>L</dt><dd>Here, the curvature f″ of the parabola. In Module 2 the same letter was a limit.</dd></div>
+</dl>
+<p>The threshold 2/L reaches further. Let f be convex and differentiable on ℝ with a minimizer, and let its slope never change faster than L. Then every fixed η with 0 &lt; η &lt; 2/L converges to a minimizer.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Take f(x) = ½x<sup>2</sup>, so L = 1, and start at x₀ = 2. Compute three steps for η = 0.5, 1.5, 2 and 2.2.</p>
+<ol class="steps">
+<li>η = 0.5: the factor is 0.5. The points are 2, 1, 0.5, 0.25.</li>
+<li>η = 1.5: the factor is −0.5. The points are 2, −1, 0.5, −0.25.</li>
+<li>η = 2: the factor is −1. The points are 2, −2, 2, −2.</li>
+<li>η = 2.2: the factor is −1.2. The points are 2, −2.4, 2.88, −3.456.</li>
+</ol>
+<p class="answer">η = 0.5 and 1.5 converge to 0, η = 2 bounces forever, and η = 2.2 diverges</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>η = 1/L</b><p>The best fixed step on this parabola. One step and you are there.</p></div><div><b>η = 2/L</b><p>The edge of stability. At or beyond it, the parabola never settles.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Let f(x) = 2x<sup>2</sup>, so L = 4. What happens with η = 0.3? With η = 0.6?</p>
+<details class="reveal"><summary>Show answer</summary><p>η = 0.3 gives the factor 1 − 1.2 = −0.2, so it converges while crossing sides. η = 0.6 gives 1 − 2.4 = −1.4, so it diverges.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="newton">
+<header class="topic-head"><span class="num">5.6</span><h2>Newton’s Method for Optimization</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A golfer who knows only the direction hits many small putts. A golfer who also reads the curve of the green can sink the ball in one or two. Newton’s method reads the curve.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>At each point, fit the parabola that matches the height, the slope and the bend of f. Then jump to its level point.</p>
+<p>Near a good minimum this is astonishingly fast. Far away, or where the bend is wrong, it can fail badly. It looks for a level point, and a level point can be a peak.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 720 290" style="min-width:620px" role="img" aria-label="Newton steps drawn on the slope function. Left: for x squared minus ln x the tangent lines lead quickly to the zero. Right: for ln of e to the x plus e to the minus x, starting at 1.2, they jump further away each time.">
+<path d="M45 155.6H345M45 40V262" class="lx none"/>
+<path d="M96.7 155.6v5" class="lx"/>
+<text x="96.7" y="173.6" class="mid sm mu">0.6</text>
+<path d="M200.2 155.6v5" class="lx"/>
+<text x="200.2" y="173.6" class="mid sm mu">0.8</text>
+<path d="M303.6 155.6v5" class="lx"/>
+<text x="303.6" y="173.6" class="mid sm mu">1</text>
+<path d="M45 248.1h-5" class="lx"/>
+<text x="37" y="252.1" class="end sm mu">−1</text>
+<path d="M45 63.1h-5" class="lx"/>
+<text x="37" y="67.1" class="end sm mu">1</text>
+<text x="195" y="30" class="mid b">f′(x) = 2x − 1/x, from x₀ = 1</text>
+<path d="M55.3 237.3L58.6 234.1L61.8 230.8L65 227.7L68.2 224.6L71.4 221.5L74.7 218.5L77.9 215.5L81.1 212.6L84.3 209.7L87.5 206.8L90.7 204L94 201.2L97.2 198.4L100.4 195.7L103.6 193L106.8 190.3L110.1 187.7L113.3 185.1L116.5 182.5L119.7 179.9L122.9 177.4L126.1 174.9L129.4 172.4L132.6 170L135.8 167.6L139 165.2L142.2 162.8L145.5 160.4L148.7 158.1L151.9 155.8L155.1 153.5L158.3 151.2L161.6 149L164.8 146.7L168 144.5L171.2 142.3L174.4 140.1L177.6 138L180.9 135.8L184.1 133.7L187.3 131.6L190.5 129.5L193.7 127.4L197 125.3L200.2 123.2L203.4 121.2L206.6 119.2L209.8 117.2L213 115.2L216.3 113.2L219.5 111.2L222.7 109.2L225.9 107.3L229.1 105.3L232.4 103.4L235.6 101.5L238.8 99.6L242 97.7L245.2 95.8L248.4 93.9L251.7 92L254.9 90.2L258.1 88.3L261.3 86.5L264.5 84.7L267.8 82.8L271 81L274.2 79.2L277.4 77.4L280.6 75.6L283.9 73.9L287.1 72.1L290.3 70.3L293.5 68.6L296.7 66.8L299.9 65.1L303.2 63.4L306.4 61.6L309.6 59.9L312.8 58.2L316 56.5L319.3 54.8L322.5 53.1L325.7 51.4L328.9 49.8L332.1 48.1L335.3 46.4L338.6 44.8L341.8 43.1L345 41.5" class="lb none"/>
+<path d="M303.6 63.1L131.2 155.6" class="la"/>
+<path d="M303.6 155.6L303.6 63.1" class="lx dash"/>
+<circle cx="303.6" cy="63.1" r="4" class="fa"/>
+<text x="281.6" y="59.1" class="sm b">x₀</text>
+<path d="M131.2 171L151.5 155.6" class="la"/>
+<path d="M131.2 155.6L131.2 171" class="lx dash"/>
+<circle cx="131.2" cy="171" r="4" class="fa"/>
+<text x="139.2" y="185" class="sm b">x₁</text>
+<circle cx="152.1" cy="155.6" r="5" class="ft"/>
+<text x="178.1" y="191.6" class="sm tt b">0.7071</text>
+<path d="M395 151H700M496.7 40V262" class="lx none"/>
+<path d="M448.3 151v5" class="lx"/>
+<text x="448.3" y="169" class="mid sm mu">−1</text>
+<path d="M545.1 151v5" class="lx"/>
+<text x="545.1" y="169" class="mid sm mu">1</text>
+<path d="M496.7 233.2h-5" class="lx"/>
+<text x="488.7" y="237.2" class="end sm mu">−1</text>
+<path d="M496.7 68.8h-5" class="lx"/>
+<text x="488.7" y="72.8" class="end sm mu">1</text>
+<text x="547.5" y="30" class="mid b">f′(x) = tanh x, from x₀ = 1.2</text>
+<path d="M395 230.8L397.5 230.5L400.1 230.2L402.6 229.9L405.2 229.6L407.7 229.2L410.2 228.7L412.8 228.2L415.3 227.7L417.9 227.1L420.4 226.5L423 225.8L425.5 225L428 224.1L430.6 223.2L433.1 222.1L435.7 221L438.2 219.7L440.8 218.4L443.3 216.9L445.8 215.3L448.4 213.5L450.9 211.6L453.5 209.6L456 207.4L458.5 205L461.1 202.5L463.6 199.8L466.2 196.9L468.7 193.8L471.2 190.6L473.8 187.2L476.3 183.6L478.9 179.9L481.4 176.1L484 172.1L486.5 168L489 163.8L491.6 159.6L494.1 155.3L496.7 151L499.2 146.7L501.8 142.4L504.3 138.2L506.8 134L509.4 129.9L511.9 125.9L514.5 122.1L517 118.4L519.5 114.8L522.1 111.4L524.6 108.2L527.2 105.1L529.7 102.2L532.2 99.5L534.8 97L537.3 94.6L539.9 92.4L542.4 90.4L545 88.5L547.5 86.7L550 85.1L552.6 83.6L555.1 82.3L557.7 81L560.2 79.9L562.8 78.8L565.3 77.9L567.8 77L570.4 76.2L572.9 75.5L575.5 74.9L578 74.3L580.5 73.8L583.1 73.3L585.6 72.8L588.2 72.4L590.7 72.1L593.2 71.8L595.8 71.5L598.3 71.2L600.9 71L603.4 70.8L606 70.6L608.5 70.4L611 70.2L613.6 70.1L616.1 70L618.7 69.8L621.2 69.7L623.8 69.6L626.3 69.6L628.8 69.5L631.4 69.4L633.9 69.3L636.5 69.3L639 69.2L641.5 69.2L644.1 69.1L646.6 69.1L649.2 69.1L651.7 69L654.2 69L656.8 69L659.3 69L661.9 69L664.4 68.9L667 68.9L669.5 68.9L672 68.9L674.6 68.9L677.1 68.9L679.7 68.9L682.2 68.9L684.8 68.8L687.3 68.8L689.8 68.8L692.4 68.8L694.9 68.8L697.5 68.8L700 68.8" class="lb none"/>
+<path d="M554.8 82.5L422.4 151" class="la"/>
+<path d="M554.8 151L554.8 82.5" class="lx dash"/>
+<circle cx="554.8" cy="82.5" r="4" class="fa"/>
+<text x="554.8" y="72.5" class="mid sm b">x₀</text>
+<path d="M422.4 225.9L681.6 151" class="la"/>
+<path d="M422.4 151L422.4 225.9" class="lx dash"/>
+<circle cx="422.4" cy="225.9" r="4" class="fa"/>
+<text x="422.4" y="243.9" class="mid sm b">x₁</text>
+<circle cx="681.6" cy="151" r="4" class="fa"/>
+<text x="685.6" y="141" class="end sm b">x₂ = 3.82</text>
+</svg></div>
+<figcaption>Newton looks for a zero of f′ by following tangents of f′. On the left it homes in. On the right each jump lands further away.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>x<sub>k + 1</sub> = x<sub>k</sub> − <span class="frac"><span>f′⁠(x<sub>k</sub>)</span><span>f″⁠(x<sub>k</sub>)</span></span>,   f″⁠(x<sub>k</sub>) <span class="ne">≠</span> 0</div>
+</div>
+<p class="inwords"><b>In words:</b> Divide the slope by the bend. That is the jump to the level point of the local parabola.</p>
+<div class="thm">
+<h4>Theorem: quadratic convergence near a solution</h4>
+<p><b>If</b> f has three continuous derivatives near c, f′⁠(c) = 0, <strong>f″⁠(c) <span class="ne">≠</span> 0</strong>, and x₀ is <strong>close enough</strong> to c,</p>
+<p><b>then</b> x<sub>k</sub> → c, and |x<sub>k + 1</sub> − c| ≤ K |x<sub>k</sub> − c|<sup>2</sup> for some constant K.</p>
+</div>
+<p class="inwords"><b>In words:</b> Close to the answer, each error is about the square of the one before. Correct digits roughly double.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">How it fails</th><th scope="col">What goes wrong</th></tr></thead><tbody>
+<tr><th scope="row">f″⁠(x<sub>k</sub>) = 0</th><td>The step is not defined.</td></tr>
+<tr><th scope="row">f″⁠(x<sub>k</sub>) close to 0</th><td>The step is huge and may throw you far away.</td></tr>
+<tr><th scope="row">f″⁠(x<sub>k</sub>) &lt; 0</th><td>The parabola opens downward, so the step moves toward its peak. You may converge to a maximum.</td></tr>
+<tr><th scope="row">x₀ too far from c</th><td>Steps can overshoot more each time, even for a convex f.</td></tr>
+</tbody></table></div>
+<dl class="sym">
+<div><dt>c</dt><dd>A stationary point. The method does not check whether it is a minimum.</dd></div>
+<div><dt>K</dt><dd>A constant that depends on f near c, not on k.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Minimize f(x) = x<sup>2</sup> − ln x for x &gt; 0, starting at x₀ = 1.</p>
+<ol class="steps">
+<li>f′⁠(x) = 2x − <span class="frac"><span>1</span><span>x</span></span> and f″⁠(x) = 2 + <span class="frac"><span>1</span><span>x<sup>2</sup></span></span> &gt; 0. So f is strictly convex, and the minimizer solves 2x<sup>2</sup> = 1.</li>
+<li>x₁ = 1 − <span class="frac"><span>1</span><span>3</span></span> = 0.666667.</li>
+<li>x₂ = 0.666667 − <span class="frac"><span>−0.166667</span><span>4.25</span></span> = 0.705882.</li>
+<li>x₃ = 0.705882 − <span class="frac"><span>−0.004902</span><span>4.006944</span></span> = 0.707106.</li>
+<li>The exact answer is 1/<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2</span></span> = 0.707107. The errors fall from 0.293 to 0.040 to 0.0012 to 0.0000011.</li>
+</ol>
+<p class="answer">The minimizer is x = 1/√2 ≈ 0.707107, and three Newton steps land within about 1.1 × 10<sup>−6</sup> of it</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Newton for roots</b><p>Solves g(x) = 0 with x − g(x)/g′⁠(x).</p></div><div><b>Newton for optimization</b><p>Solves f′⁠(x) = 0, so g = f′. The step is x − f′⁠(x)/f″⁠(x).</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>How many Newton steps does ½Lx<sup>2</sup> need, with L &gt; 0, from any x₀?</p>
+<details class="reveal"><summary>Show answer</summary><p>One. The function is its own parabola: x₀ − Lx₀/L = 0. Compare this with gradient descent, which needs η = 1/L to do the same.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="box-problem">
+<header class="topic-head"><span class="num">5.7</span><h2>Worked Problem: The Best Open Box</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You have one square sheet of card and a pair of scissors. Cut a square from each corner, fold up the sides, and you have a tray. Cut too little and it is shallow. Cut too much and it has no floor.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The sheet fixes a trade-off. Every centimeter of height costs two centimeters of width and two of length.</p>
+<p>So write the volume as a function of one variable. Then the sheet itself tells you which values are possible.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 760 300" style="min-width:640px" role="img" aria-label="Left: a 12 cm square sheet with squares of side x cut from the corners. Right: the volume curve on 0 to 6, with its peak of 128 at x = 2.">
+<rect x="40" y="40" width="210" height="210" class="fs li"/>
+<rect x="40" y="40" width="35" height="35" class="fa o3 la"/>
+<rect x="215" y="40" width="35" height="35" class="fa o3 la"/>
+<rect x="40" y="215" width="35" height="35" class="fa o3 la"/>
+<rect x="215" y="215" width="35" height="35" class="fa o3 la"/>
+<rect x="75" y="75" width="140" height="140" class="none lb dash"/>
+<text x="145" y="150" class="mid sm b">base 12 − 2x</text>
+<text x="145" y="30" class="mid sm">12 cm</text>
+<text x="57" y="62" class="mid sm b">x</text>
+<text x="145" y="276" class="mid sm mu">Cut the corners, fold up the sides.</text>
+<path d="M350 255H730M350 30V255" class="lx none"/>
+<path d="M409.4 255v5" class="lx"/>
+<text x="409.4" y="273" class="mid sm mu">1</text>
+<path d="M468.8 255v5" class="lx"/>
+<text x="468.8" y="273" class="mid sm mu">2</text>
+<path d="M528.1 255v5" class="lx"/>
+<text x="528.1" y="273" class="mid sm mu">3</text>
+<path d="M587.5 255v5" class="lx"/>
+<text x="587.5" y="273" class="mid sm mu">4</text>
+<path d="M646.9 255v5" class="lx"/>
+<text x="646.9" y="273" class="mid sm mu">5</text>
+<path d="M706.2 255v5" class="lx"/>
+<text x="706.2" y="273" class="mid sm mu">6</text>
+<path d="M350 205.3h-5" class="lx"/>
+<text x="342" y="209.3" class="end sm mu">32</text>
+<path d="M350 155.7h-5" class="lx"/>
+<text x="342" y="159.7" class="end sm mu">64</text>
+<path d="M350 106h-5" class="lx"/>
+<text x="342" y="110" class="end sm mu">96</text>
+<path d="M350 56.4h-5" class="lx"/>
+<text x="342" y="60.4" class="end sm mu">128</text>
+<path d="M350 255L354 240.4L357.9 226.5L361.9 213.2L365.8 200.6L369.8 188.6L373.8 177.1L377.7 166.3L381.7 156.1L385.6 146.4L389.6 137.3L393.5 128.7L397.5 120.7L401.5 113.2L405.4 106.3L409.4 99.8L413.3 93.9L417.3 88.4L421.2 83.4L425.2 78.9L429.2 74.8L433.1 71.1L437.1 67.9L441 65.1L445 62.7L449 60.7L452.9 59.1L456.9 57.9L460.8 57.1L464.8 56.5L468.8 56.4L472.7 56.5L476.7 57L480.6 57.8L484.6 58.9L488.5 60.3L492.5 61.9L496.5 63.9L500.4 66L504.4 68.4L508.3 71.1L512.3 74L516.2 77L520.2 80.3L524.2 83.8L528.1 87.4L532.1 91.2L536 95.2L540 99.3L544 103.5L547.9 107.9L551.9 112.3L555.8 116.9L559.8 121.6L563.8 126.3L567.7 131.1L571.7 135.9L575.6 140.8L579.6 145.8L583.5 150.7L587.5 155.7L591.5 160.7L595.4 165.6L599.4 170.5L603.3 175.4L607.3 180.3L611.2 185.1L615.2 189.8L619.2 194.5L623.1 199L627.1 203.5L631 207.9L635 212.1L639 216.2L642.9 220.2L646.9 224L650.8 227.6L654.8 231.1L658.8 234.3L662.7 237.4L666.7 240.3L670.6 242.9L674.6 245.3L678.5 247.5L682.5 249.4L686.5 251.1L690.4 252.5L694.4 253.6L698.3 254.4L702.3 254.8L706.2 255" class="lb none"/>
+<circle cx="468.8" cy="56.4" r="6" class="ft"/>
+<circle cx="350" cy="255" r="5" class="fa"/>
+<circle cx="706.2" cy="255" r="5" class="fa"/>
+<text x="480.8" y="54.4" class="sm b">V(2) = 128 cm³</text>
+<text x="724.1" y="293" class="end sm mu">x (cm)</text>
+</svg></div>
+<figcaption>Both ends of the feasible interval give a box with no volume. The best cut sits in between, closer to the shallow end.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>V(x) = x(s − 2x)<sup>2</sup>,     S = [0, s/2]</div>
+</div>
+<p class="inwords"><b>In words:</b> Height times base area. The cut cannot be negative, and two cuts cannot use more than the whole side.</p>
+<div class="formula">
+<div>V′⁠(x) = (s − 2x)<sup>2</sup> − 4x(s − 2x) = (s − 2x)(s − 6x)</div>
+</div>
+<p class="inwords"><b>In words:</b> Use the product rule and factor. The zeros are x = s/2, an endpoint, and x = s/6.</p>
+<dl class="sym">
+<div><dt>x</dt><dd>The side of each square you cut out. It becomes the height of the box.</dd></div>
+<div><dt>s</dt><dd>The side of the sheet, a fixed number.</dd></div>
+<div><dt>V</dt><dd>The volume of the open box.</dd></div>
+</dl>
+<p>A good routine for every such problem: draw it, name one variable, write the objective, find the feasible interval, and run the closed-interval method.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>The sheet is 12 cm by 12 cm. Which cut x gives the largest volume, and what is that volume?</p>
+<ol class="steps">
+<li>The base is a square of side 12 − 2x and the height is x. So V(x) = x(12 − 2x)<sup>2</sup>.</li>
+<li>Lengths cannot be negative: x ≥ 0 and 12 − 2x ≥ 0. So S = [0, 6].</li>
+<li>V is continuous on [0, 6], so a maximum exists.</li>
+<li>V′⁠(x) = (12 − 2x)(12 − 6x). In (0, 6) the only critical point is x = 2.</li>
+<li>Compare: V(0) = 0, V(2) = 2 · 8<sup>2</sup> = 128 and V(6) = 0.</li>
+</ol>
+<p class="answer">Cut squares of side 2 cm. The largest volume is 128 cm<sup>3</sup>.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Algebraic solution</b><p>V′⁠(x) = 0 at x = 2 and at x = 6.</p></div><div><b>Feasible interior solution</b><p>Only x = 2 lies in (0, 6). The other root is an endpoint, where the box has no floor.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>The sheet is now 30 cm by 30 cm. What are the best cut and the volume?</p>
+<details class="reveal"><summary>Show answer</summary><p>x = s/6 = 5 cm, and V = 5 · 20<sup>2</sup> = 2000 cm<sup>3</sup>.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="least-squares">
+<header class="topic-head"><span class="num">5.8</span><h2>Worked Problem: Least Squares &amp; Regularization</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A spring stretches when you hang weights on it. You record three weights and three lengths, and the points almost form a line. Which slope fits best? Machine learning asks this question all day long.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Fix the data and let the slope w vary. Each w gives a loss: the mean of the squared misses. Plotted against w, the loss is a parabola, so one derivative finishes the job.</p>
+<p>Regularization adds a second wish: keep the parameter small. The answer then slides from the data toward 0.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 760 290" style="min-width:640px" role="img" aria-label="Left: three data points and the best line through the origin, with slope 1.643. Right: the loss J(w), a parabola with its minimum at w = 1.643.">
+<path d="M50 250H350M50 40V250" class="lx none"/>
+<path d="M133.3 250v5" class="lx"/>
+<text x="133.3" y="268" class="mid sm mu">1</text>
+<path d="M216.7 250v5" class="lx"/>
+<text x="216.7" y="268" class="mid sm mu">2</text>
+<path d="M300 250v5" class="lx"/>
+<text x="300" y="268" class="mid sm mu">3</text>
+<path d="M50 182.3h-5" class="lx"/>
+<text x="42" y="186.3" class="end sm mu">2</text>
+<path d="M50 114.5h-5" class="lx"/>
+<text x="42" y="118.5" class="end sm mu">4</text>
+<path d="M50 46.8h-5" class="lx"/>
+<text x="42" y="50.8" class="end sm mu">6</text>
+<text x="200" y="30" class="mid b">Data and the line y = w*·x</text>
+<path d="M50 250L53.3 247.8L56.7 245.5L60 243.3L63.3 241.1L66.7 238.9L70 236.6L73.3 234.4L76.7 232.2L80 230L83.3 227.7L86.7 225.5L90 223.3L93.3 221.1L96.7 218.8L100 216.6L103.3 214.4L106.7 212.2L110 209.9L113.3 207.7L116.7 205.5L120 203.3L123.3 201L126.7 198.8L130 196.6L133.3 194.4L136.7 192.1L140 189.9L143.3 187.7L146.7 185.5L150 183.2L153.3 181L156.7 178.8L160 176.5L163.3 174.3L166.7 172.1L170 169.9L173.3 167.6L176.7 165.4L180 163.2L183.3 161L186.7 158.7L190 156.5L193.3 154.3L196.7 152.1L200 149.8L203.3 147.6L206.7 145.4L210 143.2L213.3 140.9L216.7 138.7L220 136.5L223.3 134.3L226.7 132L230 129.8L233.3 127.6L236.7 125.4L240 123.1L243.3 120.9L246.7 118.7L250 116.5L253.3 114.2L256.7 112L260 109.8L263.3 107.5L266.7 105.3L270 103.1L273.3 100.9L276.7 98.6L280 96.4L283.3 94.2L286.7 92L290 89.7L293.3 87.5L296.7 85.3L300 83.1L303.3 80.8L306.7 78.6L310 76.4L313.3 74.2L316.7 71.9L320 69.7L323.3 67.5L326.7 65.3L330 63L333.3 60.8L336.7 58.6L340 56.4L343.3 54.1L346.7 51.9L350 49.7" class="lb none"/>
+<path d="M133.3 182.3L133.3 194.4" class="la"/>
+<circle cx="133.3" cy="182.3" r="6" class="fa"/>
+<path d="M216.7 148.4L216.7 138.7" class="la"/>
+<circle cx="216.7" cy="148.4" r="6" class="fa"/>
+<path d="M300 80.6L300 83.1" class="la"/>
+<circle cx="300" cy="80.6" r="6" class="fa"/>
+<path d="M430 250H730M430 40V250" class="lx none"/>
+<path d="M523.8 250v5" class="lx"/>
+<text x="523.8" y="268" class="mid sm mu">1</text>
+<path d="M617.5 250v5" class="lx"/>
+<text x="617.5" y="268" class="mid sm mu">2</text>
+<path d="M711.2 250v5" class="lx"/>
+<text x="711.2" y="268" class="mid sm mu">3</text>
+<path d="M430 208h-5" class="lx"/>
+<text x="422" y="212" class="end sm mu">2</text>
+<path d="M430 166h-5" class="lx"/>
+<text x="422" y="170" class="end sm mu">4</text>
+<path d="M430 124h-5" class="lx"/>
+<text x="422" y="128" class="end sm mu">6</text>
+<path d="M430 82h-5" class="lx"/>
+<text x="422" y="86" class="end sm mu">8</text>
+<text x="580" y="30" class="mid b">Loss J(w)</text>
+<path d="M447.5 40.7L450 48.2L452.5 55.6L455 62.9L457.5 70L460 77L462.5 83.8L465 90.6L467.5 97.1L470 103.5L472.5 109.8L475 116L477.5 122L480 127.9L482.5 133.6L485 139.2L487.5 144.6L490 149.9L492.5 155.1L495 160.1L497.5 165L500 169.8L502.5 174.4L505 178.9L507.5 183.2L510 187.4L512.5 191.5L515 195.4L517.5 199.2L520 202.8L522.5 206.3L525 209.7L527.5 212.9L530 216L532.5 218.9L535 221.7L537.5 224.4L540 226.9L542.5 229.3L545 231.5L547.5 233.6L550 235.6L552.5 237.4L555 239.1L557.5 240.7L560 242.1L562.5 243.3L565 244.5L567.5 245.5L570 246.3L572.5 247L575 247.6L577.5 248L580 248.3L582.5 248.5L585 248.5L587.5 248.4L590 248.1L592.5 247.7L595 247.2L597.5 246.5L600 245.7L602.5 244.7L605 243.6L607.5 242.4L610 241L612.5 239.5L615 237.8L617.5 236L620 234.1L622.5 232L625 229.8L627.5 227.4L630 224.9L632.5 222.3L635 219.5L637.5 216.6L640 213.6L642.5 210.4L645 207L647.5 203.6L650 200L652.5 196.2L655 192.3L657.5 188.3L660 184.1L662.5 179.8L665 175.4L667.5 170.8L670 166.1L672.5 161.2L675 156.2L677.5 151.1L680 145.8L682.5 140.4L685 134.8L687.5 129.1L690 123.3L692.5 117.3L695 111.2L697.5 104.9L700 98.5L702.5 92L705 85.3L707.5 78.5L710 71.5L712.5 64.4L715 57.2L717.5 49.8L720 42.3" class="lb none"/>
+<circle cx="584" cy="248.5" r="6" class="ft"/>
+<text x="584" y="232.5" class="mid sm b">w* = 1.643</text>
+</svg></div>
+<figcaption>On the left, the amber segments are the misses. On the right, each w is one point on the parabola. The best line is its lowest point.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>J(w) = <span class="frac"><span>1</span><span>n</span></span> <span class="op"><i>n</i><b>Σ</b><i>i = 1</i></span> (w x<sub>i</sub> − y<sub>i</sub>)<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> For a slope w, square every miss and take the mean.</p>
+<div class="formula">
+<div>J′⁠(w) = <span class="frac"><span>2</span><span>n</span></span> <span class="op"><i>n</i><b>Σ</b><i>i = 1</i></span> x<sub>i</sub>(w x<sub>i</sub> − y<sub>i</sub>),     J″⁠(w) = <span class="frac"><span>2</span><span>n</span></span> <span class="op"><i>n</i><b>Σ</b><i>i = 1</i></span> x<sub>i</sub><sup>2</sup></div>
+<div>w* = <span class="frac"><span>Σ x<sub>i</sub> y<sub>i</sub></span><span>Σ x<sub>i</sub><sup>2</sup></span></span>,   if some x<sub>i</sub> <span class="ne">≠</span> 0</div>
+</div>
+<p class="inwords"><b>In words:</b> If some x is not 0, then J″ &gt; 0, so J is strictly convex. The one stationary point is the unique global minimum.</p>
+<div class="formula">
+<div>g(x) = <span class="frac"><span>1</span><span>2</span></span>(x − μ)<sup>2</sup> + <span class="frac"><span>λ</span><span>2</span></span>x<sup>2</sup>,  λ ≥ 0     ⇒     x* = <span class="frac"><span>μ</span><span>1 + λ</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> Stay close to μ, but pay for size. The best x is μ, shrunk toward 0.</p>
+<dl class="sym">
+<div><dt>x<sub>i</sub>, y<sub>i</sub></dt><dd>The data. They are fixed numbers here. The unknown is w.</dd></div>
+<div><dt>w*, x*</dt><dd>The star marks the best value.</dd></div>
+<div><dt>μ</dt><dd>The value the data ask for.</dd></div>
+<div><dt>λ</dt><dd>Here, the strength of the penalty. It is not the mixing weight from the chord test.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Fit y = wx to (1, 2), (2, 3), (3, 5). Then minimize g(x) = ½(x − 4)<sup>2</sup> + <span class="frac"><span>0.25</span><span>2</span></span>x<sup>2</sup>.</p>
+<ol class="steps">
+<li>Σ x<sub>i</sub>y<sub>i</sub> = 2 + 6 + 15 = 23, and Σ x<sub>i</sub><sup>2</sup> = 1 + 4 + 9 = 14.</li>
+<li>w* = <span class="frac"><span>23</span><span>14</span></span> = 1.6429. And J″ = <span class="frac"><span>2</span><span>3</span></span> · 14 = 9.3333 &gt; 0, so this is the global minimum.</li>
+<li>The misses w*x<sub>i</sub> − y<sub>i</sub> are −0.3571, 0.2857 and −0.0714. So J(w*) = 0.2143/3 = 0.0714.</li>
+<li>For g: g′⁠(x) = (x − 4) + 0.25x = 1.25x − 4 = 0 gives x* = 3.2.</li>
+<li>g″⁠(x) = 1.25 &gt; 0, so 3.2 is the unique global minimum. Its value is ½ · 0.64 + 0.125 · 10.24 = 1.6.</li>
+</ol>
+<p class="answer">w* = 23/14 ≈ 1.6429 with loss about 0.0714, and x* = 3.2 with value 1.6</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Decision variable</b><p>What you choose: w for the line, x for the penalty problem.</p></div><div><b>Data and constants</b><p>What you are given: x<sub>i</sub>, y<sub>i</sub>, μ and λ. Do not differentiate with respect to them.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>In the penalty problem, what is x* when λ = 0? What happens as λ → ∞?</p>
+<details class="reveal"><summary>Show answer</summary><p>At λ = 0, x* = μ, so there is no shrinking. As λ → ∞, x* = μ/(1 + λ) → 0.</p></details>
+</div>
+</section>
+
+<section class="card extra" id="cheat-sheet">
+<header class="topic-head"><h2>Formula Cheat-Sheet</h2></header>
+<h3 style="margin-top:20px"><a href="module-2-limits.html">Limits and continuity</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:28%"><col></colgroup><tbody>
+<tr><th scope="row">Limit exists</th><td>both one-sided limits exist and are equal. The value f(a) plays no part.</td></tr>
+<tr><th scope="row">L’Hôpital</th><td>only for 0/0 or ∞/∞, and only if the limit of <span class="frac"><span>f′</span><span>g′</span></span> exists or is ±∞</td></tr>
+<tr><th scope="row">Continuous at a</th><td><span class="op lim"><b>lim</b><i>x → a</i></span> f(x) = f(a)</td></tr>
+<tr><th scope="row">Derivative</th><td>f′⁠(a) = <span class="op lim"><b>lim</b><i>h → 0</i></span> <span class="frac"><span>f(a + h) − f(a)</span><span>h</span></span></td></tr>
+<tr><th scope="row">Mean Value Theorem</th><td>f′⁠(c) = <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span>, if f is continuous on [a, b] and differentiable on (a, b)</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="module-3-taylor.html">Taylor models</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:28%"><col></colgroup><tbody>
+<tr><th scope="row">Taylor polynomial</th><td>T<sub>n</sub>(x) = <span class="op"><i>n</i><b>Σ</b><i>k = 0</i></span> <span class="frac"><span>f<sup>(k)</sup>(a)</span><span>k!</span></span>(x − a)<sup>k</sup></td></tr>
+<tr><th scope="row">Lagrange remainder</th><td>R<sub>n</sub>(x) = <span class="frac"><span>f<sup>(n + 1)</sup>(ξ)</span><span>(n + 1)!</span></span>(x − a)<sup>n + 1</sup>, with ξ strictly between a and x</td></tr>
+<tr><th scope="row">ln(1 + x)</th><td>function for x &gt; −1, series for −1 &lt; x ≤ 1</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="module-4-extrema.html">Extrema</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:28%"><col></colgroup><tbody>
+<tr><th scope="row">Critical point</th><td>c is interior, and f′⁠(c) = 0 or f′⁠(c) does not exist</td></tr>
+<tr><th scope="row">Second derivative test</th><td>at f′⁠(c) = 0: f″⁠(c) &gt; 0 is a strict local min, f″⁠(c) &lt; 0 is a strict local max, f″⁠(c) = 0 is inconclusive</td></tr>
+<tr><th scope="row">Higher-order test</th><td>first nonzero f<sup>(n)</sup>(c) with n ≥ 2: n even is an extremum, n odd is not</td></tr>
+<tr><th scope="row">Closed interval</th><td>compare f at every interior critical point and at both ends</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="module-5-optimization.html">Optimization</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:28%"><col></colgroup><tbody>
+<tr><th scope="row">Convex</th><td>f(λx₁ + (1 − λ)x₂) ≤ λf(x₁) + (1 − λ)f(x₂) for all x₁, x₂ and all λ in [0, 1]</td></tr>
+<tr><th scope="row">Second-order test</th><td>f″ ≥ 0 on an open interval is the same as convex there. f″ &gt; 0 is enough for strictly convex, but not needed.</td></tr>
+<tr><th scope="row">Gradient descent</th><td>x<sub>k + 1</sub> = x<sub>k</sub> − η f′⁠(x<sub>k</sub>). On ½Lx<sup>2</sup> it converges exactly when 0 &lt; η &lt; 2/L, for x₀ <span class="ne">≠</span> 0.</td></tr>
+<tr><th scope="row">Newton</th><td>x<sub>k + 1</sub> = x<sub>k</sub> − <span class="frac"><span>f′⁠(x<sub>k</sub>)</span><span>f″⁠(x<sub>k</sub>)</span></span>, for f″⁠(x<sub>k</sub>) <span class="ne">≠</span> 0</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card extra" id="references">
+<header class="topic-head"><h2>References &amp; Further Study</h2></header>
+<ul class="refs">
+<li><strong>Michael Spivak</strong>, <em>Calculus</em>. Careful proofs with a friendly voice. Go here for limits and for the theorems of Modules 2 to 4.</li>
+<li><strong>James Stewart</strong>, <em>Calculus: Early Transcendentals</em>. A standard textbook with a very large set of problems.</li>
+<li><strong>Gilbert Strang</strong>, <em>Calculus</em>. Short explanations with clear pictures and many applications.</li>
+<li><strong>Stephen Boyd and Lieven Vandenberghe</strong>, <em>Convex Optimization</em>. The standard text on convexity, for functions of many variables.</li>
+<li><strong>Jorge Nocedal and Stephen J. Wright</strong>, <em>Numerical Optimization</em>. A full treatment of descent methods and Newton’s method.</li>
+</ul>
+<p>Search for these by title and author. We give no links, because this site works fully offline.</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-4-extrema.html">← Module 4</a><a class="btn primary" href="index.html">Course home →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 5.2 chords and tangents */
+  (function () {
+    var w = PS.widget('w-convex'), cv, f1 = function (v) { return fmt(v, 1); };
+    var D = {
+      square: { x: [-3.5, 3.5], y: [-3, 12.5], f: function (x) { return x * x; }, d: function (x) { return 2 * x; } },
+      cosh: { x: [-3.5, 3.5], y: [-1, 8.5], f: function (x) { return Math.exp(0.6 * x) + Math.exp(-0.6 * x); }, d: function (x) { return 0.6 * (Math.exp(0.6 * x) - Math.exp(-0.6 * x)); } },
+      well: { x: [-3.5, 3.5], y: [-4, 6.5], f: function (x) { return 0.1 * x * x * x * x - 0.8 * x * x + 0.3 * x; }, d: function (x) { return 0.4 * x * x * x - 1.6 * x + 0.3; } }
+    };
+    var tab = w.tabs({ label: 'Function', value: 'square', options: [['square', 'x²'], ['cosh', 'e<sup>0.6x</sup> + e<sup>−0.6x</sup>'], ['well', '0.1x⁴ − 0.8x² + 0.3x']], on: function (k) { s1.set(k === 'well' ? -2 : -1); s2.set(k === 'well' ? 2 : 3); sl.set(k === 'well' ? 0.5 : 0.25); update(); } });
+    var s1 = w.slider({ label: 'x₁', min: -3.5, max: 3.5, step: 0.1, value: -1, fmt: f1, on: update });
+    var s2 = w.slider({ label: 'x₂', min: -3.5, max: 3.5, step: 0.1, value: 3, fmt: f1, on: update });
+    var sl = w.slider({ label: 'λ, weight on x₁', min: 0, max: 1, step: 0.05, value: 0.25, fmt: function (v) { return fmt(v, 2); }, on: update });
+    var st = w.slider({ label: 't, where the tangent touches', min: -3.5, max: 3.5, step: 0.1, value: 1, fmt: f1, on: update });
+    w.legend([['blue', 'Graph of f'], ['amber', 'Chord from x₁ to x₂'], ['teal', 'Tangent at t (dashed)']]);
+    function state() {
+      var d = D[tab.get()], a = s1.get(), b = s2.get(), l = sl.get(), t = st.get(), z = l * a + (1 - l) * b, low = Infinity, i, v;
+      for (i = 0; i <= 700; i++) { v = -3.5 + i / 100; low = Math.min(low, d.f(v) - d.f(t) - d.d(t) * (v - t)); }
+      return { d: d, a: a, b: b, l: l, t: t, z: z, fz: d.f(z), cz: l * d.f(a) + (1 - l) * d.f(b), under: low >= -1e-9 };
+    }
+    cv = w.canvas({ height: 340, label: 'Graph with a chord between two points, the mixed point below or above it, and a tangent line', draw: function (ctx, W, H, c) {
+      var q = state(), d = q.d, P = PS.plot(ctx, W, H, c, { x: d.x, y: d.y, xlabel: 'x', ylabel: 'f(x)', xticks: [-3, -2, -1, 0, 1, 2, 3], box: { t: 30 } });
+      P.line(P.L, P.Y(0), P.R, P.Y(0), c.axis, 1);
+      P.clip(function () { P.line(P.X(-4), P.Y(d.f(q.t) + d.d(q.t) * (-4 - q.t)), P.X(4), P.Y(d.f(q.t) + d.d(q.t) * (4 - q.t)), c.teal, 2, [7, 5]); });
+      P.curve(d.f, c.blue, null, undefined, undefined, 2.4);
+      P.clip(function () { P.line(P.X(q.a), P.Y(d.f(q.a)), P.X(q.b), P.Y(d.f(q.b)), c.amber, 2.2); P.line(P.X(q.z), P.Y(q.fz), P.X(q.z), P.Y(q.cz), c.ink, 1.6, [3, 3]); });
+      P.dot(P.X(q.t), P.Y(d.f(q.t)), 5, c.teal);
+      [[q.a, 'x₁'], [q.b, 'x₂']].forEach(function (m) { P.dot(P.X(m[0]), P.Y(d.f(m[0])), 6, c.amber); P.text(m[1], P.X(m[0]) + (m[0] > 0 ? -12 : 12), P.Y(d.f(m[0])) - 9, c.ink); });
+      P.dot(P.X(q.z), P.Y(q.cz), 5, c.amber); P.dot(P.X(q.z), P.Y(q.fz), 5, c.blue);
+      P.vline(q.z, c.axis, 'mixed point ' + fmt(q.z, 2), 0, [2, 4]);
+    } });
+    function update() {
+      var q = state(), gap = q.cz - q.fz, ok = gap >= -1e-9;
+      w.readout([['Mixed point λx₁ + (1 − λ)x₂', fmt(q.z, 3)], ['Graph height there', fmt(q.fz, 4), 'blue'], ['Chord height there', fmt(q.cz, 4), 'amber'], ['Chord − graph', fmt(gap, 4)],
+        ['graph ≤ chord?', ok ? 'holds for this chord' : 'FAILS, so f is not convex', ok ? 'teal' : 'amber'], ['Is the tangent a floor on this window?', q.under ? 'yes' : 'no, the graph dips below it', q.under ? 'teal' : 'amber']]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* 5.5 gradient descent and Newton's method */
+  (function () {
+    var w = PS.widget('w-descent'), cv, timer = null, LIMIT = 1000, MOST = 60, runs;
+    var D = {
+      quad: { y: [-1, 8.5], f: function (x) { return x * x / 2; }, d: function (x) { return x; }, dd: function () { return 1; } },
+      well: { y: [-4, 6.5], f: function (x) { return 0.15 * x * x * x * x - 1.2 * x * x + 0.4 * x; }, d: function (x) { return 0.6 * x * x * x - 2.4 * x + 0.4; }, dd: function (x) { return 1.8 * x * x - 2.4; } },
+      soft: { y: [-0.5, 4.5], f: PS.logTwoCosh, d: Math.tanh, dd: function (x) { var t = Math.tanh(x); return 1 - t * t; } }
+    };
+    var tab = w.tabs({ label: 'Objective', value: 'quad', options: [['quad', '½x²'], ['well', '0.15x⁴ − 1.2x² + 0.4x'], ['soft', 'ln(eˣ + e<sup>−x</sup>)']], on: reset });
+    var meth = w.tabs({ label: 'Method', value: 'gd', options: [['gd', 'Gradient descent'], ['nt', 'Newton'], ['both', 'Both']], on: reset });
+    var sx = w.slider({ label: 'x₀, start', min: -3.5, max: 3.5, step: 0.1, value: 2, fmt: function (v) { return fmt(v, 1); }, on: reset });
+    var se = w.slider({ label: 'η, learning rate', min: 0.05, max: 2.5, step: 0.05, value: 0.5, fmt: function (v) { return fmt(v, 2); }, on: reset });
+    w.button('Step', function () { stop(); step(); }, true);
+    var play = w.button('Play', function () { if (timer) stop(); else if (live()) { play.textContent = 'Pause'; timer = setInterval(function () { step(); if (!live()) stop(); }, 550); } });
+    w.button('Reset', reset);
+    var note = PS.el('p', 'banner'); note.setAttribute('role', 'status'); note.hidden = true; w.host.appendChild(note);
+    w.legend([['blue', 'Gradient descent'], ['teal', 'Newton (dashed)']]);
+    function stop() { if (timer) clearInterval(timer); timer = null; play.textContent = 'Play'; }
+    function using() { return meth.get() === 'both' ? ['gd', 'nt'] : [meth.get()]; }
+    function live() { return using().some(function (m) { return !runs[m].end; }); }
+    function settled(d, x) {
+      if (tab.get() !== 'well') return 'Settled at the global minimum x = 0.';
+      return d.dd(x) < 0 ? 'Settled at x = ' + fmt(x, 4) + ', a local MAXIMUM.' : x < 0 ? 'Settled at the global minimum, x = ' + fmt(x, 4) + '.' : 'Settled at x = ' + fmt(x, 4) + ', a local minimum that is not global.';
+    }
+    function check(m) {
+      var r = runs[m], d = D[tab.get()], xs = r.xs, k = xs.length - 1, x = xs[k];
+      if (m === 'nt' && !r.warn && d.dd(x) < 0) r.warn = 'f″ < 0 at step ' + k + ', so the local parabola opens downward and the next Newton step heads for its peak.';
+      if (Math.abs(x) > LIMIT) { r.end = 'Diverged: |x| passed 1000 at step ' + k + '.'; r.bad = true; }
+      else if (Math.abs(d.d(x)) < 1e-8) r.end = settled(d, x);
+      else if (k > 3 && Math.abs(x - xs[k - 2]) < 1e-9 * (1 + Math.abs(x)) && Math.abs(x - xs[k - 1]) > 1e-3) { r.end = 'Bouncing between ' + fmt(Math.min(x, xs[k - 1]), 3) + ' and ' + fmt(Math.max(x, xs[k - 1]), 3) + ' forever.'; r.bad = true; }
+      else if (k >= MOST) r.end = 'Stopped after ' + MOST + ' steps. The slope is still ' + fmt(d.d(x), 4) + ', so it has not settled yet.';
+    }
+    function step() {
+      var d = D[tab.get()], eta = se.get();
+      using().forEach(function (m) {
+        var r = runs[m]; if (r.end) return;
+        var k = r.xs.length - 1, x = r.xs[k];
+        if (m === 'gd') r.xs.push(x - eta * d.d(x));
+        else {
+          var b = d.dd(x);
+          if (Math.abs(b) < 1e-10) { r.end = 'Diverged: f″ is 0 to ten decimals at step ' + k + ', so the next step would be enormous or undefined.'; r.bad = true; return; }
+          r.xs.push(x - d.d(x) / b);
+        }
+        check(m);
+      });
+      show();
+    }
+    function reset() { stop(); runs = { gd: { xs: [sx.get()] }, nt: { xs: [sx.get()] } }; using().forEach(function (m) { check(m); }); show(); }
+    cv = w.canvas({ height: 350, label: 'Graph of the objective with the points visited by each method', draw: function (ctx, W, H, c) {
+      var d = D[tab.get()], P = PS.plot(ctx, W, H, c, { x: [-4, 4], y: d.y, xlabel: 'x', ylabel: 'f(x)', xticks: [-4, -2, 0, 2, 4], box: { t: 38 } });
+      P.line(P.L, P.Y(0), P.R, P.Y(0), c.axis, 1);
+      P.curve(d.f, c.muted, null, undefined, undefined, 2);
+      using().forEach(function (m) {
+        var xs = runs[m].xs, col = m === 'gd' ? c.blue : c.teal, cap = function (v) { return Math.max(-60, Math.min(60, v)); };
+        P.clip(function () { for (var i = 1; i < xs.length; i++) P.line(P.X(cap(xs[i - 1])), P.Y(d.f(cap(xs[i - 1]))), P.X(cap(xs[i])), P.Y(d.f(cap(xs[i]))), col, 1.6, m === 'nt' ? [5, 4] : null); });
+        xs.forEach(function (x, i) { var y = d.f(x); if (Math.abs(x) <= 4 && y <= d.y[1]) P.dot(P.X(x), P.Y(y), i === xs.length - 1 ? 7 : 4.5, col); });
+        var last = xs[xs.length - 1], y = d.f(last);
+        if (Math.abs(last) > 4 || y > d.y[1]) P.text(m === 'gd' ? 'gradient descent is off the chart' : 'Newton is off the chart', (P.L + P.R) / 2, P.T - (m === 'nt' ? 8 : 24), c.ink);
+        else if (xs.length === 1) P.text('x₀', P.X(last), P.Y(y) - 13, c.ink);
+      });
+    } });
+    var box = PS.el('div'); w.host.appendChild(box);
+    function big(v) { return Math.abs(v) >= 1e5 ? (v < 0 ? '&lt;&nbsp;−99999' : '&gt;&nbsp;99999') : fmt(v, 4); }
+    function show() {
+      var d = D[tab.get()], NAME = { gd: 'Gradient descent', nt: 'Newton' }, says = [], bad = false;
+      using().forEach(function (m) { var r = runs[m], pre = using().length > 1 ? NAME[m] + ': ' : ''; if (r.warn) { says.push(pre + r.warn); bad = true; } if (r.end) { says.push(pre + r.end); bad = bad || r.bad || /MAXIMUM/.test(r.end); } });
+      note.textContent = says.join(' '); note.hidden = !says.length; note.className = 'banner' + (bad ? '' : ' good');
+      var out = [];
+      using().forEach(function (m) {
+        var r = runs[m], k = r.xs.length - 1, x = r.xs[k], pre = using().length > 1 ? NAME[m] + ', ' : '';
+        out.push([pre + 'step k', String(k)], [pre + 'x<sub>k</sub>', big(x), m === 'gd' ? 'blue' : 'teal'], [pre + 'f(x<sub>k</sub>)', big(d.f(x))], [pre + 'f′(x<sub>k</sub>)', big(d.d(x))]);
+        if (m === 'nt') out.push([pre + 'f″(x<sub>k</sub>)', big(d.dd(x)), d.dd(x) <= 0 ? 'amber' : '']);
+        else if (tab.get() === 'quad') out.push([pre + 'factor 1 − ηL', fmt(1 - se.get(), 2)]);
+      });
+      out.push(['Status', says.length ? (bad ? 'see the warning' : 'settled') : 'ready for the next step', bad ? 'amber' : says.length ? 'teal' : '']);
+      w.readout(out);
+      box.innerHTML = using().map(function (m) {
+        var xs = runs[m].xs, from = Math.max(0, xs.length - 6);
+        return '<div class="table-scroll" style="margin-top:12px"><table><caption>' + NAME[m] + (from ? ', last six points' : '') + '</caption><thead><tr><th scope="col">k</th><th scope="col">x<sub>k</sub></th><th scope="col">f(x<sub>k</sub>)</th><th scope="col">f′(x<sub>k</sub>)</th></tr></thead><tbody>' +
+          xs.slice(from).map(function (x, i) { return '<tr>' + [String(from + i), big(x), big(d.f(x)), big(d.d(x))].map(function (t) { return '<td class="f">' + t + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+      }).join('');
+      if (cv) cv.redraw();
+    }
+    reset();
+  })();
+})();
+</script>
+</body>
+</html>

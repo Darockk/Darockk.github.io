@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus and Optimization</title>
+<meta name="description" content="An interactive guide to single-variable calculus and optimization in 38 short topics, from functions to Newton’s method.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body class="home" data-module="0">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / Calculus and Optimization</p>
+<h1>Calculus and Optimization</h1>
+<p class="lede">You start with what a function is, and you finish by running gradient descent and Newton’s method. Everything uses one variable. There are 38 short topics. Each gives you a story, a picture, the exact conditions of every theorem, and one problem worked to the end.</p>
+<div class="overall">
+<strong id="overall-text">0 of 38 topics complete (0%)</strong>
+<div class="meter" role="progressbar" aria-label="Overall completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="overall-bar"></i></div>
+<span>About 7 hours in total, including the worked problems</span>
+</div>
+<div class="svg-scroll"><svg viewBox="0 0 1000 190" style="min-width:780px" role="group" aria-label="Learning path: Module 1 Functions, then Module 2 Limits, then Module 3 Taylor, then Module 4 Extrema, then Module 5 Optimization">
+<defs><marker id="pa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--axis)"/></marker></defs>
+<path d="M130 62H255" class="lx" marker-end="url(#pa)"/><text x="192" y="48" class="mid sm mu">zoom in</text>
+<path d="M335 62H460" class="lx" marker-end="url(#pa)"/><text x="397" y="48" class="mid sm mu">add terms</text>
+<path d="M540 62H665" class="lx" marker-end="url(#pa)"/><text x="602" y="48" class="mid sm mu">read the bend</text>
+<path d="M745 62H870" class="lx" marker-end="url(#pa)"/><text x="807" y="48" class="mid sm mu">go downhill</text>
+<a href="module-1-functions.html"><circle cx="90" cy="62" r="32" class="path-node" data-node="1"/><text x="90" y="70" class="mid b" style="font-size:22px" data-node="1">1</text><text x="90" y="122" class="mid b" style="font-size:16px">Functions</text><text x="90" y="144" class="mid mu">inputs to outputs</text><text x="90" y="168" class="mid sm mu"><tspan data-count="1">0/7</tspan> topics done</text></a>
+<a href="module-2-limits.html"><circle cx="295" cy="62" r="32" class="path-node" data-node="2"/><text x="295" y="70" class="mid b" style="font-size:22px" data-node="2">2</text><text x="295" y="122" class="mid b" style="font-size:16px">Limits</text><text x="295" y="144" class="mid mu">closing in</text><text x="295" y="168" class="mid sm mu"><tspan data-count="2">0/11</tspan> topics done</text></a>
+<a href="module-3-taylor.html"><circle cx="500" cy="62" r="32" class="path-node" data-node="3"/><text x="500" y="70" class="mid b" style="font-size:22px" data-node="3">3</text><text x="500" y="122" class="mid b" style="font-size:16px">Taylor</text><text x="500" y="144" class="mid mu">copying a curve</text><text x="500" y="168" class="mid sm mu"><tspan data-count="3">0/5</tspan> topics done</text></a>
+<a href="module-4-extrema.html"><circle cx="705" cy="62" r="32" class="path-node" data-node="4"/><text x="705" y="70" class="mid b" style="font-size:22px" data-node="4">4</text><text x="705" y="122" class="mid b" style="font-size:16px">Extrema</text><text x="705" y="144" class="mid mu">peaks and valleys</text><text x="705" y="168" class="mid sm mu"><tspan data-count="4">0/7</tspan> topics done</text></a>
+<a href="module-5-optimization.html"><circle cx="910" cy="62" r="32" class="path-node" data-node="5"/><text x="910" y="70" class="mid b" style="font-size:22px" data-node="5">5</text><text x="910" y="122" class="mid b" style="font-size:16px">Optimization</text><text x="910" y="144" class="mid mu">finding the best x</text><text x="910" y="168" class="mid sm mu"><tspan data-count="5">0/8</tspan> topics done</text></a>
+</svg></div>
+<div class="modules">
+<section class="card">
+<h2>Module 1: Functions of a Single Variable</h2>
+<p>You learn to state exactly what goes in, what comes out and what is promised.</p>
+<ol>
+<li data-topic="m1:functions"><a href="module-1-functions.html#functions">Functions: Domain, Codomain &amp; Range</a></li>
+<li data-topic="m1:injective-surjective"><a href="module-1-functions.html#injective-surjective">One-to-One, Onto &amp; Inverse Functions</a></li>
+<li data-topic="m1:symmetry"><a href="module-1-functions.html#symmetry">Even, Odd &amp; Periodic Functions</a></li>
+<li data-topic="m1:monotone"><a href="module-1-functions.html#monotone">Bounded &amp; Monotone Functions</a></li>
+<li data-topic="m1:composition"><a href="module-1-functions.html#composition">Composition &amp; Piecewise Rules</a></li>
+<li data-topic="m1:families"><a href="module-1-functions.html#families">The Function Families You Will Meet</a></li>
+<li data-topic="m1:activations"><a href="module-1-functions.html#activations">Sigmoid, ReLU &amp; Softplus</a></li>
+</ol>
+<div class="foot"><span>About 70 minutes</span><a class="btn primary" href="module-1-functions.html">Open module 1</a></div>
+</section>
+<section class="card">
+<h2>Module 2: Limits, Continuity &amp; Differentiability</h2>
+<p>You close in on a point, and out come limits, continuity and the derivative.</p>
+<ol>
+<li data-topic="m2:limits"><a href="module-2-limits.html#limits">Limits &amp; the ε–δ Definition</a></li>
+<li data-topic="m2:one-sided"><a href="module-2-limits.html#one-sided">One-Sided Limits, Limit Laws &amp; the Squeeze Theorem</a></li>
+<li data-topic="m2:infinity"><a href="module-2-limits.html#infinity">Limits at Infinity &amp; Infinite Limits</a></li>
+<li data-topic="m2:lhopital"><a href="module-2-limits.html#lhopital">Indeterminate Forms &amp; L’Hôpital’s Rule</a></li>
+<li data-topic="m2:continuity"><a href="module-2-limits.html#continuity">Continuity &amp; Types of Discontinuity</a></li>
+<li data-topic="m2:ivt"><a href="module-2-limits.html#ivt">Intermediate Value Theorem &amp; Bisection</a></li>
+<li data-topic="m2:derivative"><a href="module-2-limits.html#derivative">The Derivative: From Secant to Tangent</a></li>
+<li data-topic="m2:differentiability"><a href="module-2-limits.html#differentiability">Differentiable Implies Continuous, Not the Reverse</a></li>
+<li data-topic="m2:rules"><a href="module-2-limits.html#rules">Differentiation Rules &amp; the Chain Rule</a></li>
+<li data-topic="m2:implicit"><a href="module-2-limits.html#implicit">Inverse, Implicit &amp; Logarithmic Differentiation</a></li>
+<li data-topic="m2:mean-value"><a href="module-2-limits.html#mean-value">Rolle’s Theorem &amp; the Mean Value Theorem</a></li>
+</ol>
+<div class="foot"><span>About 120 minutes</span><a class="btn primary" href="module-2-limits.html">Open module 2</a></div>
+</section>
+<section class="card">
+<h2>Module 3: Taylor Series &amp; Local Approximation</h2>
+<p>You copy a curve with a polynomial, then ask how good the copy is and how far it reaches.</p>
+<ol>
+<li data-topic="m3:taylor-polynomial"><a href="module-3-taylor.html#taylor-polynomial">Taylor Polynomials</a></li>
+<li data-topic="m3:remainder"><a href="module-3-taylor.html#remainder">Taylor’s Theorem: How Big Is the Error?</a></li>
+<li data-topic="m3:standard-series"><a href="module-3-taylor.html#standard-series">Standard Maclaurin Series &amp; Where They Converge</a></li>
+<li data-topic="m3:smooth-not-analytic"><a href="module-3-taylor.html#smooth-not-analytic">A Smooth Function Its Series Cannot See</a></li>
+<li data-topic="m3:bridge"><a href="module-3-taylor.html#bridge">The Bridge to Optimization</a></li>
+</ol>
+<div class="foot"><span>About 60 minutes</span><a class="btn primary" href="module-3-taylor.html">Open module 3</a></div>
+</section>
+<section class="card">
+<h2>Module 4: Maxima &amp; Minima</h2>
+<p>You check that extremes exist, list the suspects and test each one.</p>
+<ol>
+<li data-topic="m4:extrema"><a href="module-4-extrema.html#extrema">Local &amp; Global Extrema</a></li>
+<li data-topic="m4:extreme-value"><a href="module-4-extrema.html#extreme-value">Extreme Value Theorem</a></li>
+<li data-topic="m4:critical-points"><a href="module-4-extrema.html#critical-points">Critical Points &amp; Fermat’s Theorem</a></li>
+<li data-topic="m4:first-derivative-test"><a href="module-4-extrema.html#first-derivative-test">First Derivative Test</a></li>
+<li data-topic="m4:second-derivative-test"><a href="module-4-extrema.html#second-derivative-test">Second Derivative Test &amp; Inflection Points</a></li>
+<li data-topic="m4:higher-order-test"><a href="module-4-extrema.html#higher-order-test">Higher-Order Derivative Test</a></li>
+<li data-topic="m4:closed-interval"><a href="module-4-extrema.html#closed-interval">The Closed-Interval Method</a></li>
+</ol>
+<div class="foot"><span>About 80 minutes</span><a class="btn primary" href="module-4-extrema.html">Open module 4</a></div>
+</section>
+<section class="card">
+<h2>Module 5: Single-Variable Optimization</h2>
+<p>You choose the best x, prove it is the best, and watch two algorithms find it.</p>
+<ol>
+<li data-topic="m5:formulation"><a href="module-5-optimization.html#formulation">Setting Up an Optimization Problem</a></li>
+<li data-topic="m5:convexity"><a href="module-5-optimization.html#convexity">Convex Functions: The Chord Test</a></li>
+<li data-topic="m5:convexity-tests"><a href="module-5-optimization.html#convexity-tests">Testing Convexity with Derivatives</a></li>
+<li data-topic="m5:global-optimality"><a href="module-5-optimization.html#global-optimality">Why Convexity Gives Global Answers</a></li>
+<li data-topic="m5:gradient-descent"><a href="module-5-optimization.html#gradient-descent">Gradient Descent &amp; the Step Size</a></li>
+<li data-topic="m5:newton"><a href="module-5-optimization.html#newton">Newton’s Method for Optimization</a></li>
+<li data-topic="m5:box-problem"><a href="module-5-optimization.html#box-problem">Worked Problem: The Best Open Box</a></li>
+<li data-topic="m5:least-squares"><a href="module-5-optimization.html#least-squares">Worked Problem: Least Squares &amp; Regularization</a></li>
+</ol>
+<div class="foot"><span>About 95 minutes</span><a class="btn primary" href="module-5-optimization.html">Open module 5</a></div>
+</section>
+</div>
+<section class="card extra" id="notation" style="margin-top:20px">
+<h2 style="margin-bottom:.6rem">Notation Key</h2>
+<p>Letters are scarce, so a few of them do two jobs. This table lists every job. Each topic also explains its own symbols.</p>
+<dl class="sym key">
+<div><dt>ℝ</dt><dd>All real numbers.</dd></div>
+<div><dt>D, Y</dt><dd>The domain and the codomain of a function f: D → Y.</dd></div>
+<div><dt>[a, b], (a, b)</dt><dd>Intervals. Square brackets include the ends, and round brackets leave them out.</dd></div>
+<div><dt>ε, δ</dt><dd>“Epsilon” and “delta”: small positive tolerances, ε for the output and δ for the input.</dd></div>
+<div><dt>L</dt><dd>A limit in Module 2. In Module 5, L is the curvature of a parabola.</dd></div>
+<div><dt>x → a<sup>−</sup>, a<sup>+</sup></dt><dd>x approaches a from the left, or from the right.</dd></div>
+<div><dt>f′, f″, f<sup>(n)</sup></dt><dd>The first, second and nth derivatives of f.</dd></div>
+<div><dt>h, Δx</dt><dd>A small step away from a point. It may be negative.</dd></div>
+<div><dt>a</dt><dd>A point of interest: where a limit is taken, or the center of a Taylor polynomial. It is also the left end of [a, b].</dd></div>
+<div><dt>c</dt><dd>A special point: a critical point, or the point a theorem promises. In 2.5 it is an unknown constant.</dd></div>
+<div><dt>T<sub>n</sub>, R<sub>n</sub></dt><dd>The Taylor polynomial of degree n, and its remainder.</dd></div>
+<div><dt>ξ</dt><dd>“Xi”: an unknown point strictly between a and x.</dd></div>
+<div><dt>n</dt><dd>A whole number: a degree, an order of a derivative, or the number of data points.</dd></div>
+<div><dt>σ(x)</dt><dd>The sigmoid, 1/(1 + e<sup>−x</sup>). In the statistics guide σ is a standard deviation.</dd></div>
+<div><dt>argmin</dt><dd>The inputs where the minimum is reached. The word min means the height itself.</dd></div>
+<div><dt>S</dt><dd>The feasible set: the inputs you are allowed to choose.</dd></div>
+<div><dt>λ</dt><dd>“Lambda”: the mixing weight of a chord. In 5.8 it is the strength of a penalty.</dd></div>
+<div><dt>η</dt><dd>“Eta”: the step size of gradient descent.</dd></div>
+<div><dt>x<sub>k</sub></dt><dd>The point after k steps of an algorithm. x₀ is the start.</dd></div>
+<div><dt>x*, w*</dt><dd>The best value of x or w.</dd></div>
+<div><dt>DNE</dt><dd>Does not exist.</dd></div>
+<div><dt>⇒</dt><dd>Implies: if the left side is true, so is the right side.</dd></div>
+</dl>
+</section>
+<section class="card" style="margin-top:20px">
+<h2 style="margin-bottom:.6rem">Quick reference</h2>
+<p>Lost on a symbol? Use the <a href="#notation">Notation Key</a> above. Studied this before? Go straight to the <a href="module-3-taylor.html#standard-series">table of standard series</a>, the <a href="module-4-extrema.html#closed-interval">closed-interval method</a>, or the <a href="module-5-optimization.html#cheat-sheet">Formula Cheat-Sheet</a>.</p>
+<p>Tick “Done” on any topic and you will see it counted here. This browser remembers your progress if it allows local storage.</p>
+</section>
+</div>
+</main>
+</body>
+</html>

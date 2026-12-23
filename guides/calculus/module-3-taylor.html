@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Taylor Series &amp; Local Approximation | Calculus and Optimization</title>
+<meta name="description" content="Taylor polynomials, the Lagrange and Peano remainders, standard Maclaurin series with their intervals, and the link to optimization.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="3">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Calculus and Optimization</a> / Module 3 of 5</p>
+<h1>Taylor Series &amp; Local Approximation</h1>
+<p class="lede">Replace a hard function by a polynomial near one point. Then ask the two questions that matter: how good is the copy, and how far does it reach?</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card">
+<h2 style="margin-bottom:.6rem">What you will learn</h2>
+<ul class="goals">
+<li>Build the Taylor polynomial of degree n around any center.</li>
+<li>Bound the error with the Lagrange remainder.</li>
+<li>Quote six standard series with their exact intervals of convergence.</li>
+<li>Explain why a smooth function need not equal its Taylor series.</li>
+<li>Derive gradient descent and Newton’s method from Taylor models.</li>
+</ul>
+</section>
+<section class="card topic" id="taylor-polynomial">
+<header class="topic-head"><span class="num">3.1</span><h2>Taylor Polynomials</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You want to describe a mountain road to a friend by phone. First you give the height where you stand. Then the slope. Then how the slope is bending. Each extra fact makes the sketch in your friend’s head better for longer.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A tangent line copies the height and the slope of f at one point. A Taylor polynomial copies more: the height, the slope, the bend, and so on, up to the nth derivative.</p>
+<p>Polynomials need only addition and multiplication. So this trades a hard function for an easy one, near one point.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-taylor"></div>
+<figcaption>Raise n and the teal copy hugs the blue curve over a wider stretch. Then choose ln(1 + x) and raise n again. Past the dashed line, a higher degree makes the copy worse.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>T<sub>n</sub>(x) = <span class="op"><i>n</i><b>Σ</b><i>k = 0</i></span> <span class="frac"><span>f<sup>(k)</sup>(a)</span><span>k!</span></span> (x − a)<sup>k</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> Add up one term per derivative. Each term is a derivative at a, divided by a factorial, times a power of the distance from a.</p>
+<div class="formula">
+<div>T<sub>2</sub>(x) = f(a) + f′⁠(a)(x − a) + <span class="frac"><span>f″⁠(a)</span><span>2</span></span>(x − a)<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> Height, plus slope times distance, plus half the bend times distance squared.</p>
+<dl class="sym">
+<div><dt>a</dt><dd>The center, where the copy is exact. If a = 0 we call it a Maclaurin polynomial.</dd></div>
+<div><dt>n</dt><dd>The degree you stop at. f must have n derivatives at a.</dd></div>
+<div><dt>f<sup>(k)</sup>(a)</dt><dd>The kth derivative at a. For k = 0 it is f(a) itself.</dd></div>
+<div><dt>k!</dt><dd>k factorial, 1 · 2 · … · k, with 0! = 1.</dd></div>
+</dl>
+<p>Why divide by k!? Differentiate (x − a)<sup>k</sup> exactly k times and you get k!. Dividing by it makes the kth derivative of T<sub>n</sub> at a equal to f<sup>(k)</sup>(a).</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Build T₂ and T₃ for f(x) = e<sup>x</sup> around a = 0. Use them to estimate e<sup>0.5</sup>.</p>
+<ol class="steps">
+<li>Every derivative of e<sup>x</sup> is e<sup>x</sup>, and each equals 1 at 0.</li>
+<li>So T₂(x) = 1 + x + <span class="frac"><span>x<sup>2</sup></span><span>2</span></span> and T₃(x) = T₂(x) + <span class="frac"><span>x<sup>3</sup></span><span>6</span></span>.</li>
+<li>T₂(0.5) = 1 + 0.5 + 0.125 = 1.625.</li>
+<li>T₃(0.5) = 1.625 + 0.125/6 = 1.6458.</li>
+<li>The true value is e<sup>0.5</sup> = 1.6487. The errors are 0.0237 and 0.0029.</li>
+</ol>
+<p class="answer">T₂(0.5) = 1.625 and T₃(0.5) ≈ 1.6458, against a true value of about 1.6487</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Taylor polynomial</b><p>A finite sum. It exists as soon as f has n derivatives at a.</p></div><div><b>Taylor series</b><p>The infinite sum. It may fail to converge, or converge to something other than f.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Write T₃ for sin x around 0.</p>
+<details class="reveal"><summary>Show answer</summary><p>The derivatives at 0 are 0, 1, 0, −1. So T₃(x) = x − x<sup>3</sup>/6.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="remainder">
+<header class="topic-head"><span class="num">3.2</span><h2>Taylor’s Theorem: How Big Is the Error?</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A map is useful only if you know its error. “About 5 kilometers” means little. “5 kilometers, give or take 100 meters” lets you plan. Taylor’s theorem supplies the “give or take”.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The remainder is what the polynomial misses. Lagrange found an exact formula for it. It looks like the next Taylor term, except that the derivative is taken at an unknown point ξ.</p>
+<p>You will not know ξ. You only need the worst case over the interval, and that gives a bound you can trust.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 280" role="img" aria-label="The true error of T2 for e to the x on the interval 0 to 0.5 lies below the bound x cubed over 3.">
+<path d="M80 240H600M80 24V240" class="lx none"/>
+<path d="M176.3 240v5" class="lx"/>
+<text x="176.3" y="258" class="mid sm mu">0.1</text>
+<path d="M272.6 240v5" class="lx"/>
+<text x="272.6" y="258" class="mid sm mu">0.2</text>
+<path d="M368.9 240v5" class="lx"/>
+<text x="368.9" y="258" class="mid sm mu">0.3</text>
+<path d="M465.2 240v5" class="lx"/>
+<text x="465.2" y="258" class="mid sm mu">0.4</text>
+<path d="M561.5 240v5" class="lx"/>
+<text x="561.5" y="258" class="mid sm mu">0.5</text>
+<path d="M80 194h-5" class="lx"/>
+<text x="72" y="198" class="end sm mu">0.01</text>
+<path d="M80 148.1h-5" class="lx"/>
+<text x="72" y="152.1" class="end sm mu">0.02</text>
+<path d="M80 102.1h-5" class="lx"/>
+<text x="72" y="106.1" class="end sm mu">0.03</text>
+<path d="M80 56.2h-5" class="lx"/>
+<text x="72" y="60.2" class="end sm mu">0.04</text>
+<path d="M80 240L85.3 240L90.7 240L96 240L101.4 240L106.7 240L112.1 239.9L117.4 239.9L122.8 239.9L128.1 239.8L133.5 239.7L138.8 239.7L144.2 239.5L149.5 239.4L154.9 239.3L160.2 239.1L165.6 238.9L170.9 238.7L176.3 238.5L181.6 238.2L187 237.9L192.3 237.6L197.7 237.2L203 236.8L208.4 236.4L213.7 235.9L219.1 235.4L224.4 234.8L229.8 234.2L235.1 233.6L240.5 232.9L245.8 232.2L251.2 231.4L256.5 230.6L261.9 229.7L267.2 228.7L272.6 227.7L277.9 226.7L283.3 225.6L288.6 224.4L294 223.2L299.3 221.9L304.7 220.5L310 219.1L315.4 217.6L320.7 216.1L326.1 214.4L331.4 212.7L336.8 211L342.1 209.1L347.5 207.2L352.8 205.2L358.2 203.1L363.5 200.9L368.9 198.6L374.2 196.3L379.6 193.9L384.9 191.4L390.3 188.7L395.6 186.1L401 183.3L406.3 180.4L411.7 177.4L417 174.3L422.4 171.1L427.7 167.9L433.1 164.5L438.4 161L443.8 157.4L449.1 153.7L454.5 149.9L459.8 146L465.2 142L470.5 137.8L475.9 133.6L481.2 129.2L486.6 124.7L491.9 120.1L497.3 115.3L502.6 110.5L508 105.5L513.3 100.4L518.7 95.2L524 89.8L529.4 84.3L534.7 78.7L540.1 72.9L545.4 67L550.8 61L556.1 54.8L561.5 48.5" class="la dash none"/>
+<path d="M80 240L85.3 240L90.7 240L96 240L101.4 240L106.7 240L112.1 240L117.4 240L122.8 239.9L128.1 239.9L133.5 239.9L138.8 239.8L144.2 239.8L149.5 239.7L154.9 239.6L160.2 239.5L165.6 239.4L170.9 239.3L176.3 239.2L181.6 239.1L187 238.9L192.3 238.7L197.7 238.6L203 238.3L208.4 238.1L213.7 237.9L219.1 237.6L224.4 237.3L229.8 237L235.1 236.7L240.5 236.3L245.8 235.9L251.2 235.5L256.5 235.1L261.9 234.6L267.2 234.1L272.6 233.6L277.9 233L283.3 232.4L288.6 231.8L294 231.1L299.3 230.4L304.7 229.7L310 228.9L315.4 228.1L320.7 227.2L326.1 226.4L331.4 225.4L336.8 224.5L342.1 223.4L347.5 222.4L352.8 221.3L358.2 220.1L363.5 218.9L368.9 217.7L374.2 216.4L379.6 215L384.9 213.6L390.3 212.2L395.6 210.7L401 209.1L406.3 207.5L411.7 205.8L417 204.1L422.4 202.3L427.7 200.4L433.1 198.5L438.4 196.5L443.8 194.5L449.1 192.4L454.5 190.2L459.8 188L465.2 185.7L470.5 183.3L475.9 180.8L481.2 178.3L486.6 175.7L491.9 173L497.3 170.3L502.6 167.5L508 164.6L513.3 161.6L518.7 158.5L524 155.4L529.4 152.2L534.7 148.8L540.1 145.4L545.4 142L550.8 138.4L556.1 134.7L561.5 131" class="lb none"/>
+<circle cx="561.5" cy="48.5" r="5" class="fa"/>
+<circle cx="561.5" cy="131" r="5" class="fb"/>
+<text x="549.5" y="50.5" class="end sm ta b">bound x³/3 = 0.0417</text>
+<text x="457.5" y="123" class="end sm tb b">true error 0.0237</text>
+</svg></div>
+<figcaption>The blue curve is the true error of T₂ for e<sup>x</sup>. The dashed curve is the bound from the worked example. The bound stays above.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Taylor’s Theorem with Lagrange remainder</h4>
+<p><b>If</b> f has n + 1 continuous derivatives (f ∈ C<sup>n + 1</sup>) on an open interval that contains a and x, with x <span class="ne">≠</span> a,</p>
+<p><b>then</b> f(x) = T<sub>n</sub>(x) + R<sub>n</sub>(x), where R<sub>n</sub>(x) = <span class="frac"><span>f<sup>(n + 1)</sup>(ξ)</span><span>(n + 1)!</span></span>(x − a)<sup>n + 1</sup> for some ξ <strong>strictly between</strong> a and x.</p>
+</div>
+<p class="inwords"><b>In words:</b> The error is one more Taylor term, with its derivative taken at some point in between.</p>
+<div class="formula">
+<div>|R<sub>n</sub>(x)| ≤ <span class="frac"><span>M</span><span>(n + 1)!</span></span> |x − a|<sup>n + 1</sup>,   if |f<sup>(n + 1)</sup>| ≤ M between a and x</div>
+</div>
+<p class="inwords"><b>In words:</b> Replace the unknown derivative by its worst case M.</p>
+<div class="thm">
+<h4>Taylor’s Theorem with Peano remainder</h4>
+<p><b>If</b> f is n times differentiable at a (this holds whenever f ∈ C<sup>n + 1</sup> near a),</p>
+<p><b>then</b> f(x) = T<sub>n</sub>(x) + o((x − a)<sup>n</sup>) as x → a.</p>
+</div>
+<p class="inwords"><b>In words:</b> Close to a, the error is tiny even when compared with the last power you kept.</p>
+<dl class="sym">
+<div><dt>ξ</dt><dd>“Xi”: a point between a and x. It changes with x and n.</dd></div>
+<div><dt>C<sup>n + 1</sup></dt><dd>Functions whose first n + 1 derivatives exist and are continuous on the interval.</dd></div>
+<div><dt>o((x − a)<sup>n</sup>)</dt><dd>“Little o”: a quantity that goes to 0 even after you divide it by (x − a)<sup>n</sup>.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>How far can T₂(0.5) = 1.625 be from e<sup>0.5</sup>? Find a bound without using the true value.</p>
+<ol class="steps">
+<li>Here a = 0, n = 2 and x = 0.5. The third derivative of e<sup>x</sup> is e<sup>x</sup>.</li>
+<li>For ξ between 0 and 0.5, e<sup>ξ</sup> &lt; e<sup>0.5</sup>. And e &lt; 4, so e<sup>0.5</sup> = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>e</span></span> &lt; <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>4</span></span> = 2. Take M = 2.</li>
+<li>|R₂(0.5)| ≤ <span class="frac"><span>2</span><span>3!</span></span> · 0.5<sup>3</sup> = <span class="frac"><span>2 · 0.125</span><span>6</span></span> = <span class="frac"><span>1</span><span>24</span></span> &lt; 0.0417.</li>
+<li>The true error is 0.0237, safely inside the bound.</li>
+</ol>
+<p class="answer">The error is at most 0.0417, so e<sup>0.5</sup> lies within 0.0417 of 1.625</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Lagrange remainder</b><p>An exact formula at a given x. Use it to get numbers.</p></div><div><b>Peano remainder</b><p>A statement about x → a only. Use it for limits and for tests at a point.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>How accurate is sin(0.1) ≈ 0.1 − 0.1<sup>3</sup>/6?</p>
+<details class="reveal"><summary>Show answer</summary><p>For sin, T₃ and T₄ are the same polynomial, so use n = 4. The error is at most 0.1<sup>5</sup>/120, which is under 8.4 × 10<sup>−8</sup>.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="standard-series">
+<header class="topic-head"><span class="num">3.3</span><h2>Standard Maclaurin Series &amp; Where They Converge</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A recipe can be perfect in one kitchen and fail in another because the oven is different. Each series below comes with the kitchen where it works. Outside it, more terms make the result worse.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Let n run to infinity and the Taylor polynomial becomes a Taylor series. Each series converges within some distance R of its center. R is the radius of convergence.</p>
+<p>Inside that distance, adding terms helps. Outside, it hurts. Exactly at the two ends anything may happen, so we check each end by hand.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 290" role="img" aria-label="Number lines of convergence. The exponential, sine and cosine converge everywhere. 1/(1 minus x) converges between minus 1 and 1 with both ends open. ln(1 + x) includes 1 but not minus 1.">
+<text x="190" y="55" class="end b">eˣ, sin x, cos x</text>
+<path d="M200.5 50H599.5" class="lx"/>
+<path d="M200.5 50H599.5" class="lt" style="stroke-width:6"/>
+<text x="400" y="37" class="mid sm">every real x</text>
+<text x="190" y="113" class="end b">1/(1 − x)</text>
+<path d="M200.5 108H599.5" class="lx"/>
+<path d="M305 108H495" class="lt" style="stroke-width:6"/>
+<circle cx="305" cy="108" r="6" class="fc lt"/>
+<circle cx="495" cy="108" r="6" class="fc lt"/>
+<text x="400" y="95" class="mid sm">|x| &lt; 1</text>
+<text x="190" y="171" class="end b">ln(1 + x)</text>
+<path d="M200.5 166H599.5" class="lx"/>
+<path d="M305 166H495" class="lt" style="stroke-width:6"/>
+<circle cx="305" cy="166" r="6" class="fc lt"/>
+<circle cx="495" cy="166" r="6" class="ft"/>
+<text x="400" y="153" class="mid sm">−1 &lt; x ≤ 1</text>
+<text x="190" y="229" class="end b">√(1 + x)</text>
+<path d="M200.5 224H599.5" class="lx"/>
+<path d="M305 224H495" class="lt" style="stroke-width:6"/>
+<circle cx="305" cy="224" r="6" class="ft"/>
+<circle cx="495" cy="224" r="6" class="ft"/>
+<text x="400" y="211" class="mid sm">−1 ≤ x ≤ 1</text>
+<text x="210" y="262" class="mid sm mu">−2</text>
+<text x="305" y="262" class="mid sm mu">−1</text>
+<text x="400" y="262" class="mid sm mu">0</text>
+<text x="495" y="262" class="mid sm mu">1</text>
+<text x="590" y="262" class="mid sm mu">2</text>
+</svg></div>
+<figcaption>Filled ends belong to the interval, and hollow ends do not. Compare ln(1 + x) with 1/(1 − x) at x = 1.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">Function</th><th scope="col">Maclaurin series</th><th scope="col">Equals f(x) for</th></tr></thead><tbody>
+<tr><th scope="row">e<sup>x</sup></th><td class="f"><span class="op"><i>∞</i><b>Σ</b><i>k = 0</i></span> <span class="frac"><span>x<sup>k</sup></span><span>k!</span></span> = 1 + x + <span class="frac"><span>x<sup>2</sup></span><span>2!</span></span> + <span class="frac"><span>x<sup>3</sup></span><span>3!</span></span> + …</td><td>all x ∈ ℝ (R = ∞)</td></tr>
+<tr><th scope="row">sin x</th><td class="f"><span class="op"><i>∞</i><b>Σ</b><i>k = 0</i></span> <span class="frac"><span>(−1)<sup>k</sup> x<sup>2k + 1</sup></span><span>(2k + 1)!</span></span> = x − <span class="frac"><span>x<sup>3</sup></span><span>3!</span></span> + <span class="frac"><span>x<sup>5</sup></span><span>5!</span></span> − …</td><td>all x ∈ ℝ (R = ∞)</td></tr>
+<tr><th scope="row">cos x</th><td class="f"><span class="op"><i>∞</i><b>Σ</b><i>k = 0</i></span> <span class="frac"><span>(−1)<sup>k</sup> x<sup>2k</sup></span><span>(2k)!</span></span> = 1 − <span class="frac"><span>x<sup>2</sup></span><span>2!</span></span> + <span class="frac"><span>x<sup>4</sup></span><span>4!</span></span> − …</td><td>all x ∈ ℝ (R = ∞)</td></tr>
+<tr><th scope="row"><span class="frac"><span>1</span><span>1 − x</span></span></th><td class="f"><span class="op"><i>∞</i><b>Σ</b><i>k = 0</i></span> x<sup>k</sup> = 1 + x + x<sup>2</sup> + x<sup>3</sup> + …</td><td>|x| &lt; 1 (R = 1), diverges at both ends</td></tr>
+<tr><th scope="row">ln(1 + x)</th><td class="f"><span class="op"><i>∞</i><b>Σ</b><i>k = 1</i></span> <span class="frac"><span>(−1)<sup>k + 1</sup> x<sup>k</sup></span><span>k</span></span> = x − <span class="frac"><span>x<sup>2</sup></span><span>2</span></span> + <span class="frac"><span>x<sup>3</sup></span><span>3</span></span> − …</td><td>−1 &lt; x ≤ 1 (R = 1), diverges at x = −1</td></tr>
+<tr><th scope="row">(1 + x)<sup>α</sup></th><td class="f">1 + αx + <span class="frac"><span>α(α − 1)</span><span>2!</span></span>x<sup>2</sup> + <span class="frac"><span>α(α − 1)(α − 2)</span><span>3!</span></span>x<sup>3</sup> + …</td><td>|x| &lt; 1 (R = 1), with the notes below</td></tr>
+</tbody></table></div>
+<p class="inwords"><b>In words:</b> Each row says which polynomial copies the function near 0, and how far from 0 the copy can be trusted.</p>
+<p><strong>Boundary notes for (1 + x)<sup>α</sup>.</strong> If α is 0, 1, 2, 3, …, the series stops and holds for every x. For any other real α, R = 1. Then at x = 1 the series converges exactly when α &gt; −1. At x = −1 it converges exactly when α &gt; 0.</p>
+<dl class="sym">
+<div><dt>R</dt><dd>The radius of convergence. The series converges when |x| &lt; R and diverges when |x| &gt; R.</dd></div>
+<div><dt>α</dt><dd>Any fixed real exponent, such as ½ or −1.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Estimate ln(1.2) with three terms of the series for ln(1 + x). How good is the answer?</p>
+<ol class="steps">
+<li>Here x = 0.2, which lies in −1 &lt; x ≤ 1. The series may be used.</li>
+<li>Three terms: 0.2 − <span class="frac"><span>0.04</span><span>2</span></span> + <span class="frac"><span>0.008</span><span>3</span></span> = 0.2 − 0.02 + 0.002667 = 0.182667.</li>
+<li>The terms alternate in sign and shrink. So the error is less than the next term, <span class="frac"><span>0.0016</span><span>4</span></span> = 0.0004.</li>
+<li>The true value is 0.182322. The error is 0.000345, as promised.</li>
+</ol>
+<p class="answer">ln(1.2) ≈ 0.182667, with an error below 0.0004</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Domain of ln(1 + x)</b><p>x &gt; −1. The function exists at x = 2.</p></div><div><b>Interval of convergence</b><p>−1 &lt; x ≤ 1. The series at x = 2 diverges, although the function is fine there.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You need ln 3, but x = 2 is too far out. How can the same series still help?</p>
+<details class="reveal"><summary>Show answer</summary><p>Write ln 3 = −ln(1/3) = −ln(1 + x) with x = −2/3. Now |x| &lt; 1, so the series converges.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="smooth-not-analytic">
+<header class="topic-head"><span class="num">3.4</span><h2>A Smooth Function Its Series Cannot See</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Some doors open so slowly that for a while you cannot tell they are moving. You measure the position, the speed, the acceleration, and everything reads zero. Yet the door does open.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>It is tempting to believe that a function with every derivative must equal its Taylor series. That is false.</p>
+<p>The function below is so flat at 0 that every derivative there is 0. So every term of its Maclaurin series is 0. The series converges everywhere, but it meets the function at one point only.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 260" role="img" aria-label="The function e to the minus 1 over x squared is extremely flat near 0. Its Maclaurin series is the horizontal axis.">
+<path d="M60 212.8H600M330 20V225" class="lx none"/>
+<path d="M114 212.8v5" class="lx"/>
+<text x="114" y="230.8" class="mid sm mu">−2</text>
+<path d="M222 212.8v5" class="lx"/>
+<text x="222" y="230.8" class="mid sm mu">−1</text>
+<path d="M438 212.8v5" class="lx"/>
+<text x="438" y="230.8" class="mid sm mu">1</text>
+<path d="M546 212.8v5" class="lx"/>
+<text x="546" y="230.8" class="mid sm mu">2</text>
+<path d="M330 162.1h-5" class="lx"/>
+<text x="322" y="166.1" class="end sm mu">0.25</text>
+<path d="M330 111.3h-5" class="lx"/>
+<text x="322" y="115.3" class="end sm mu">0.5</text>
+<path d="M330 60.6h-5" class="lx"/>
+<text x="322" y="64.6" class="end sm mu">0.75</text>
+<path d="M60 39.9L63.9 40.7L67.7 41.5L71.6 42.4L75.4 43.3L79.3 44.2L83.1 45.2L87 46.2L90.9 47.3L94.7 48.4L98.6 49.6L102.4 50.8L106.3 52L110.1 53.4L114 54.7L117.9 56.2L121.7 57.7L125.6 59.3L129.4 60.9L133.3 62.7L137.1 64.5L141 66.4L144.9 68.4L148.7 70.5L152.6 72.7L156.4 75L160.3 77.4L164.1 80L168 82.7L171.9 85.5L175.7 88.5L179.6 91.6L183.4 94.9L187.3 98.3L191.1 102L195 105.8L198.9 109.8L202.7 114L206.6 118.4L210.4 123.1L214.3 127.9L218.1 132.9L222 138.2L225.9 143.6L229.7 149.2L233.6 154.9L237.4 160.8L241.3 166.7L245.1 172.6L249 178.5L252.9 184.2L256.7 189.7L260.6 194.8L264.4 199.4L268.3 203.3L272.1 206.6L276 209.1L279.9 210.9L283.7 211.9L287.6 212.5L291.4 212.7L295.3 212.8L299.1 212.8L303 212.8L306.9 212.8L310.7 212.8L314.6 212.8L318.4 212.8L322.3 212.8L326.1 212.8L330 212.8L333.9 212.8L337.7 212.8L341.6 212.8L345.4 212.8L349.3 212.8L353.1 212.8L357 212.8L360.9 212.8L364.7 212.8L368.6 212.7L372.4 212.5L376.3 211.9L380.1 210.9L384 209.1L387.9 206.6L391.7 203.3L395.6 199.4L399.4 194.8L403.3 189.7L407.1 184.2L411 178.5L414.9 172.6L418.7 166.7L422.6 160.8L426.4 154.9L430.3 149.2L434.1 143.6L438 138.2L441.9 132.9L445.7 127.9L449.6 123.1L453.4 118.4L457.3 114L461.1 109.8L465 105.8L468.9 102L472.7 98.3L476.6 94.9L480.4 91.6L484.3 88.5L488.1 85.5L492 82.7L495.9 80L499.7 77.4L503.6 75L507.4 72.7L511.3 70.5L515.1 68.4L519 66.4L522.9 64.5L526.7 62.7L530.6 60.9L534.4 59.3L538.3 57.7L542.1 56.2L546 54.7L549.9 53.4L553.7 52L557.6 50.8L561.4 49.6L565.3 48.4L569.1 47.3L573 46.2L576.9 45.2L580.7 44.2L584.6 43.3L588.4 42.4L592.3 41.5L596.1 40.7L600 39.9" class="lb none"/>
+<path d="M60 212.8L600 212.8" class="lt dash"/>
+<circle cx="330" cy="212.8" r="5" class="ft"/>
+<text x="452.6" y="82.7" class="sm tb b">f(x)</text>
+<text x="70.8" y="203.8" class="sm tt b">its Maclaurin series: 0</text>
+</svg></div>
+<figcaption>The teal line is the whole Maclaurin series. It touches the blue curve at 0 and nowhere else.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f(x) = e<sup>−1/x<sup>2</sup></sup>   when x <span class="ne">≠</span> 0</div>
+<div>f(0) = 0</div>
+</div>
+<p class="inwords"><b>In words:</b> As x nears 0, the exponent falls to −∞, and f sinks to 0 faster than any power of x.</p>
+<div class="thm">
+<h4>Fact</h4>
+<p>This f has derivatives of every order on ℝ, and f<sup>(k)</sup>(0) = 0 for every k. So its Maclaurin series is 0 for every x, while f(x) &gt; 0 for every x <span class="ne">≠</span> 0.</p>
+</div>
+<div class="thm">
+<h4>When the series does equal f</h4>
+<p><b>Exactly when</b> R<sub>n</sub>(x) → 0 as n → ∞, for the x you care about.</p>
+<p><b>Enough:</b> One bound M works for <strong>every</strong> derivative between a and x. Then |R<sub>n</sub>(x)| ≤ <span class="frac"><span>M |x − a|<sup>n + 1</sup></span><span>(n + 1)!</span></span> → 0.</p>
+</div>
+<p class="inwords"><b>In words:</b> Do not trust the series until the remainder goes to zero.</p>
+<dl class="sym">
+<div><dt>C<sup>∞</sup></dt><dd>Smooth: derivatives of every order exist.</dd></div>
+<div><dt>analytic</dt><dd>Stronger: near each point, f equals its Taylor series.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Show from the definition that f′⁠(0) = 0 for this function.</p>
+<ol class="steps">
+<li>The difference quotient is <span class="frac"><span>f(h) − f(0)</span><span>h</span></span> = <span class="frac"><span>e<sup>−1/h<sup>2</sup></sup></span><span>h</span></span>.</li>
+<li>Put t = 1/h. The quotient becomes t e<sup>−t<sup>2</sup></sup>. As h → 0, |t| → ∞.</li>
+<li>An exponential beats a power, so t e<sup>−t<sup>2</sup></sup> → 0.</li>
+<li>Numbers agree. At h = 0.5 the quotient is 0.0183/0.5 = 0.0366. At h = 0.2 it is about 0.00000000007.</li>
+</ol>
+<p class="answer">f′⁠(0) = 0</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Smooth (C<sup>∞</sup>)</b><p>All derivatives exist. That is all it says.</p></div><div><b>Analytic</b><p>The Taylor series also gives back the function. e<sup>x</sup>, sin x and cos x pass this test.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>What is the error of the degree 10 Maclaurin polynomial of this f at x = 0.5?</p>
+<details class="reveal"><summary>Show answer</summary><p>Every coefficient is 0, so T₁₀(0.5) = 0. The error is f(0.5) = e<sup>−4</sup> ≈ 0.0183. A higher degree never helps.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="bridge">
+<header class="topic-head"><span class="num">3.5</span><h2>The Bridge to Optimization</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You stand on a hillside in thick fog and want to reach the valley. You feel the slope under your feet. If you also feel how the ground bends, you can guess where the bottom is.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The first-order Taylor model is a line. A line tells you which way is down, but it has no bottom. So you must choose the step size yourself.</p>
+<p>The second-order model is a parabola. When it opens upward it has a lowest point, and you can jump straight there. The first idea is gradient descent. The second is Newton’s method.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 310" role="img" aria-label="The curve x squared minus ln x near x = 1, with its tangent line and its quadratic model. The model has its lowest point at two thirds, close to the true minimum at 0.7071.">
+<path d="M70 275H600M70 20V275" class="lx none"/>
+<path d="M155.1 275v5" class="lx"/>
+<text x="155.1" y="293" class="mid sm mu">0.5</text>
+<path d="M348.5 275v5" class="lx"/>
+<text x="348.5" y="293" class="mid sm mu">1</text>
+<path d="M542 275v5" class="lx"/>
+<text x="542" y="293" class="mid sm mu">1.5</text>
+<path d="M70 266.8h-5" class="lx"/>
+<text x="62" y="270.8" class="end sm mu">0.5</text>
+<path d="M70 184.5h-5" class="lx"/>
+<text x="62" y="188.5" class="end sm mu">1</text>
+<path d="M70 102.3h-5" class="lx"/>
+<text x="62" y="106.3" class="end sm mu">1.5</text>
+<path d="M70 126.7L75.9 134L81.8 140.7L87.7 147L93.6 152.9L99.4 158.3L105.3 163.4L111.2 168.1L117.1 172.5L123 176.5L128.9 180.3L134.8 183.8L140.7 187L146.6 190L152.4 192.7L158.3 195.2L164.2 197.5L170.1 199.5L176 201.4L181.9 203L187.8 204.5L193.7 205.7L199.6 206.8L205.4 207.7L211.3 208.5L217.2 209L223.1 209.4L229 209.7L234.9 209.8L240.8 209.7L246.7 209.5L252.6 209.1L258.4 208.6L264.3 208L270.2 207.2L276.1 206.2L282 205.2L287.9 204L293.8 202.7L299.7 201.2L305.6 199.7L311.4 198L317.3 196.2L323.2 194.2L329.1 192.1L335 190L340.9 187.7L346.8 185.3L352.7 182.7L358.6 180.1L364.4 177.3L370.3 174.5L376.2 171.5L382.1 168.4L388 165.2L393.9 161.9L399.8 158.5L405.7 155L411.6 151.4L417.4 147.7L423.3 143.8L429.2 139.9L435.1 135.9L441 131.7L446.9 127.5L452.8 123.2L458.7 118.7L464.6 114.2L470.4 109.6L476.3 104.8L482.2 100L488.1 95.1L494 90.1L499.9 84.9L505.8 79.7L511.7 74.4L517.6 69L523.4 63.5L529.3 57.9L535.2 52.2L541.1 46.4L547 40.6L552.9 34.6L558.8 28.5L564.7 22.4" class="lb none"/>
+<path d="M140.7 272.9L146.6 270.4L152.4 267.9L158.3 265.4L164.2 262.9L170.1 260.4L176 257.9L181.9 255.4L187.8 252.9L193.7 250.4L199.6 247.9L205.4 245.4L211.3 242.9L217.2 240.4L223.1 237.9L229 235.4L234.9 232.8L240.8 230.3L246.7 227.8L252.6 225.3L258.4 222.8L264.3 220.3L270.2 217.8L276.1 215.3L282 212.8L287.9 210.3L293.8 207.8L299.7 205.3L305.6 202.8L311.4 200.3L317.3 197.8L323.2 195.3L329.1 192.8L335 190.3L340.9 187.8L346.8 185.3L352.7 182.8L358.6 180.3L364.4 177.8L370.3 175.2L376.2 172.7L382.1 170.2L388 167.7L393.9 165.2L399.8 162.7L405.7 160.2L411.6 157.7L417.4 155.2L423.3 152.7L429.2 150.2L435.1 147.7L441 145.2L446.9 142.7L452.8 140.2L458.7 137.7L464.6 135.2L470.4 132.7L476.3 130.2L482.2 127.7L488.1 125.2L494 122.7L499.9 120.2L505.8 117.6L511.7 115.1L517.6 112.6L523.4 110.1L529.3 107.6L535.2 105.1L541.1 102.6L547 100.1L552.9 97.6L558.8 95.1L564.7 92.6L570.6 90.1L576.4 87.6L582.3 85.1L588.2 82.6L594.1 80.1L600 77.6" class="la dash none"/>
+<path d="M70 175L75.9 177.9L81.8 180.6L87.7 183.2L93.6 185.7L99.4 188.1L105.3 190.4L111.2 192.6L117.1 194.6L123 196.6L128.9 198.4L134.8 200.1L140.7 201.7L146.6 203.1L152.4 204.5L158.3 205.7L164.2 206.9L170.1 207.9L176 208.8L181.9 209.6L187.8 210.3L193.7 210.8L199.6 211.3L205.4 211.6L211.3 211.8L217.2 211.9L223.1 211.9L229 211.8L234.9 211.5L240.8 211.2L246.7 210.7L252.6 210.1L258.4 209.4L264.3 208.6L270.2 207.7L276.1 206.7L282 205.5L287.9 204.2L293.8 202.9L299.7 201.4L305.6 199.7L311.4 198L317.3 196.2L323.2 194.2L329.1 192.2L335 190L340.9 187.7L346.8 185.3L352.7 182.7L358.6 180.1L364.4 177.3L370.3 174.5L376.2 171.5L382.1 168.4L388 165.2L393.9 161.8L399.8 158.4L405.7 154.8L411.6 151.2L417.4 147.4L423.3 143.5L429.2 139.5L435.1 135.3L441 131.1L446.9 126.7L452.8 122.3L458.7 117.7L464.6 113L470.4 108.2L476.3 103.2L482.2 98.2L488.1 93L494 87.8L499.9 82.4L505.8 76.9L511.7 71.3L517.6 65.5L523.4 59.7L529.3 53.7L535.2 47.7L541.1 41.5L547 35.2L552.9 28.8L558.8 22.2" class="lt none"/>
+<circle cx="348.5" cy="184.5" r="5" class="fb"/>
+<circle cx="219.6" cy="211.9" r="5" class="ft"/>
+<circle cx="235.2" cy="209.8" r="4" class="fb"/>
+<text x="600" y="135.2" class="end sm ta b">tangent line</text>
+<text x="483.5" y="34.2" class="end sm tt b">quadratic model</text>
+<text x="110.9" y="159.6" class="sm tb b">f</text>
+<text x="81.6" y="231.4" class="sm tt">model minimum at 2/3</text>
+</svg></div>
+<figcaption>At x = 1, the dashed line gives only a direction. The teal parabola gives a direction and a landing point.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f(x + Δx) ≈ f(x) + f′⁠(x)Δx</div>
+</div>
+<p class="inwords"><b>In words:</b> For a small step, the change in height is about slope times step.</p>
+<div class="formula">
+<div>Δx = −η f′⁠(x)   gives   change ≈ −η f′⁠(x)<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> Step against the slope and the height falls, when η &gt; 0 is small and f′⁠(x) <span class="ne">≠</span> 0. This is gradient descent.</p>
+<div class="formula">
+<div>f(x + Δx) ≈ f(x) + f′⁠(x)Δx + <span class="frac"><span>1</span><span>2</span></span>f″⁠(x)(Δx)<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> Add the bend to get a better local copy.</p>
+<div class="formula">
+<div>At f′⁠(c) = 0:   f(c + Δx) − f(c) ≈ <span class="frac"><span>1</span><span>2</span></span>f″⁠(c)(Δx)<sup>2</sup></div>
+<div>Newton step:   Δx = −<span class="frac"><span>f′⁠(x)</span><span>f″⁠(x)</span></span>,   when f″⁠(x) &gt; 0</div>
+<div>(so the local parabola opens upward and has a minimum)</div>
+</div>
+<p class="inwords"><b>In words:</b> Where the slope is 0, the sign of the bend decides between valley and peak. Elsewhere, jump to the bottom of the parabola.</p>
+<dl class="sym">
+<div><dt>Δx</dt><dd>The step you take from x.</dd></div>
+<div><dt>η</dt><dd>“Eta”: the step-size factor, also called the learning rate. It is positive.</dd></div>
+</dl>
+<p>The second derivative test in Module 4 and both methods in Module 5 grow from these formulas.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Take f(x) = x<sup>2</sup> − ln x for x &gt; 0, and stand at x = 1. Make one gradient step with η = 0.1 and one Newton step.</p>
+<ol class="steps">
+<li>Derivatives: f′⁠(x) = 2x − <span class="frac"><span>1</span><span>x</span></span> and f″⁠(x) = 2 + <span class="frac"><span>1</span><span>x<sup>2</sup></span></span>. So f(1) = 1, f′⁠(1) = 1 and f″⁠(1) = 3.</li>
+<li>Gradient step: Δx = −0.1 · 1 = −0.1, so x = 0.9.</li>
+<li>The line predicts a change of −0.1. The parabola predicts −0.1 + ½ · 3 · 0.01 = −0.085.</li>
+<li>The true change is f(0.9) − f(1) = 0.9154 − 1 = −0.0846. The parabola is closer.</li>
+<li>Newton step: Δx = −<span class="frac"><span>1</span><span>3</span></span>, so x = 0.6667. The true minimum is at 1/<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2</span></span> = 0.7071.</li>
+</ol>
+<p class="answer">The gradient step lands at 0.9, and the Newton step lands at about 0.6667</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>First-order model</b><p>A line. It gives a direction but no step length.</p></div><div><b>Second-order model</b><p>A parabola. If f″⁠(x) &gt; 0, it gives a direction and a length.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>At some x, f′⁠(x) = 2. About how much does f change after a gradient step with η = 0.05?</p>
+<details class="reveal"><summary>Show answer</summary><p>The step is −0.05 · 2 = −0.1. The change is about 2 · (−0.1) = −0.2.</p></details>
+</div>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-2-limits.html">← Module 2</a><a class="btn primary" href="module-4-extrema.html">Module 4 →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 3.1 Taylor polynomial against the true function */
+  (function () {
+    var w = PS.widget('w-taylor'), cv, f2 = function (v) { return fmt(v, 2); };
+    var D = {
+      exp: { f: Math.exp, x: [-3, 3], y: [-2, 10], a: [-2, 2], name: 'eˣ' },
+      sin: { f: Math.sin, x: [-7, 7], y: [-2.5, 2.5], a: [-3, 3], name: 'sin x' },
+      cos: { f: Math.cos, x: [-7, 7], y: [-2.5, 2.5], a: [-3, 3], name: 'cos x' },
+      log: { f: function (x) { return Math.log(1 + x); }, x: [-1.5, 3.5], y: [-3, 3], a: [-0.5, 1], name: 'ln(1 + x)', p: [-0.95, 3.5] }
+    };
+    var tab = w.tabs({ label: 'Function', value: 'exp', options: [['exp', 'eˣ'], ['sin', 'sin x'], ['cos', 'cos x'], ['log', 'ln(1 + x)']], on: function (k) { limits(k); sa.set(0); sp.set(k === 'exp' ? 0.5 : k === 'log' ? 0.2 : 1); update(); } });
+    var sn = w.slider({ label: 'n, degree', min: 0, max: 10, step: 1, value: 2, on: update });
+    var sa = w.slider({ label: 'a, center', min: -2, max: 2, step: 0.25, value: 0, fmt: f2, on: update });
+    var sp = w.slider({ label: 'x, probe point', min: -3, max: 3, step: 0.05, value: 0.5, fmt: f2, on: update });
+    function limits(k) { var d = D[k], p = d.p || d.x; sa.input.min = d.a[0]; sa.input.max = d.a[1]; sp.input.min = p[0]; sp.input.max = p[1]; }
+    w.legend([['blue', 'f(x)'], ['teal', 'Taylor polynomial Tₙ(x), dashed'], ['amber', 'error at the probe point']]);
+    /* four decimals, or powers of ten when that would hide the number */
+    function sci(v) {
+      if (v === 0) return '0'; if (Math.abs(v) >= 0.0001 && Math.abs(v) < 1e5) return fmt(v, 4);
+      if (Math.abs(v) < 1e-14) return 'below 10<sup>−14</sup>';
+      var e = Math.floor(Math.log(Math.abs(v)) / Math.LN10 + 1e-12); return fmt(v / Math.pow(10, e), 1) + ' × 10<sup>' + String(e).replace('-', '−') + '</sup>';
+    }
+    function poly(c, a, n) {
+      var t = a === 0 ? 'x' : '(x ' + (a > 0 ? '− ' : '+ ') + String(+Math.abs(a).toFixed(2)) + ')', s = '';
+      c.slice(0, Math.min(n, 4) + 1).forEach(function (q, k) {
+        if (Math.abs(q) < 1e-12) return;
+        var m = String(+Math.abs(q).toFixed(4)); if (m === '1' && k) m = '';
+        s += (s ? (q < 0 ? ' − ' : ' + ') : (q < 0 ? '−' : '')) + m + (k ? t + (k > 1 ? '<sup>' + k + '</sup>' : '') : '');
+      });
+      return (s || '0') + (n > 4 ? ' + … up to degree ' + n : '');
+    }
+    function state() {
+      var k = tab.get(), d = D[k], n = sn.get(), a = sa.get(), x = sp.get(), c = PS.taylorCoeffs(k, a, n);
+      return { k: k, d: d, n: n, a: a, x: x, c: c, T: function (v) { return PS.polyAt(c, v - a); } };
+    }
+    cv = w.canvas({ height: 360, label: 'Graph of the chosen function with its Taylor polynomial, the center and a probe point', draw: function (ctx, W, H, c) {
+      var q = state(), d = q.d, P = PS.plot(ctx, W, H, c, { x: d.x, y: d.y, xlabel: 'x', ylabel: 'y', box: { t: 34 } }), span = d.y[1] - d.y[0];
+      function soft(g) { return function (v) { return Math.max(d.y[0] - span, Math.min(d.y[1] + span, g(v))); }; }
+      if (q.k === 'log') {
+        var edge = 1 + 2 * q.a;
+        ctx.save(); ctx.fillStyle = c.amber; ctx.globalAlpha = 0.09;
+        ctx.fillRect(P.L, P.T, P.X(-1) - P.L, P.B - P.T); ctx.fillRect(P.X(edge), P.T, P.R - P.X(edge), P.B - P.T); ctx.restore();
+        P.vline(-1, c.axis, null, 0, [3, 3]); P.vline(edge, c.amber, 'series diverges past x = ' + String(+edge.toFixed(2)), 0, [6, 4]);
+      }
+      P.line(P.L, P.Y(0), P.R, P.Y(0), c.axis, 1); P.line(P.X(0), P.T, P.X(0), P.B, c.axis, 1);
+      P.curve(soft(d.f), c.blue, null, q.k === 'log' ? -0.9999 : undefined, undefined, 2.4);
+      P.curve(soft(q.T), c.teal, [7, 5], undefined, undefined, 2.4);
+      P.clip(function () { P.line(P.X(q.x), P.Y(soft(d.f)(q.x)), P.X(q.x), P.Y(soft(q.T)(q.x)), c.amber, 3); });
+      [[d.f(q.x), c.blue], [q.T(q.x), c.teal]].forEach(function (z) { if (z[0] >= d.y[0] && z[0] <= d.y[1]) P.dot(P.X(q.x), P.Y(z[0]), 4.5, z[1]); });
+      if (d.f(q.a) >= d.y[0] && d.f(q.a) <= d.y[1]) { P.dot(P.X(q.a), P.Y(d.f(q.a)), 6, c.ink); P.text('(a, f(a))', P.X(q.a) + (q.a > d.x[1] * 0.4 ? -10 : 10), P.Y(d.f(q.a)) + 20, c.ink, q.a > d.x[1] * 0.4 ? 'right' : 'left'); }
+    } });
+    function update() {
+      var q = state(), t = q.T(q.x), y = q.d.f(q.x), edge = 1 + 2 * q.a, r = q.k !== 'log' ? 'yes, for every x' : q.x <= edge + 1e-9 ? 'yes: −1 < x ≤ ' + String(+edge.toFixed(2)) : 'no: x > ' + String(+edge.toFixed(2));
+      w.readout([['f(x) at the probe', sci(y), 'blue'], ['Tₙ(x)', sci(t), 'teal'], ['Error |f(x) − Tₙ(x)|', sci(Math.abs(y - t)), 'amber'], ['Does the full series converge at x?', r, r.charAt(0) === 'n' ? 'amber' : ''], ['Tₙ(x) as a formula', poly(q.c, q.a, q.n)]]);
+      cv.redraw();
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>

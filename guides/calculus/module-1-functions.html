@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Functions of a Single Variable | Calculus and Optimization</title>
+<meta name="description" content="Domain, codomain and range, one-to-one and onto maps, symmetry, monotone functions, composition, sigmoid, ReLU and softplus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Calculus and Optimization</a> / Module 1 of 5</p>
+<h1>Functions of a Single Variable</h1>
+<p class="lede">Every curve in this guide is a function. Learn to say exactly what goes in, what comes out, and what is promised in between.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card">
+<h2 style="margin-bottom:.6rem">What you will learn</h2>
+<ul class="goals">
+<li>Tell the codomain of a function from its range.</li>
+<li>Decide whether a function is one-to-one, onto or both, and invert it when you can.</li>
+<li>Recognize even, odd, periodic, bounded and monotone functions from their definitions.</li>
+<li>Track the domain through a composition or a piecewise rule.</li>
+<li>Sketch the standard families, and sigmoid, ReLU and softplus.</li>
+</ul>
+</section>
+<section class="card topic" id="functions">
+<header class="topic-head"><span class="num">1.1</span><h2>Functions: Domain, Codomain &amp; Range</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Press button 7 on a snack machine and the same snack drops every time. One button never drops two different snacks. That reliability is the whole idea of a function.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A function takes an input and returns exactly one output. The domain is the set of inputs you may use. The codomain is the set where the outputs are promised to live.</p>
+<p>The range is the set of outputs that really appear. So the codomain is a promise, and the range is what is delivered. In the picture, 2 and 3 are promised but never delivered.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 280" role="img" aria-label="Arrow diagram of f(x) = x squared from the inputs minus 1, 0, 1, 2 to the codomain 0 to 4. The outputs reached are 0, 1 and 4.">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--blue)"/></marker></defs>
+<text x="320" y="24" class="mid b">f(x) = x²</text>
+<ellipse cx="215" cy="145" rx="38" ry="98" class="fs lx"/>
+<ellipse cx="425" cy="145" rx="38" ry="98" class="fs lx"/>
+<path d="M224 94L414 111" class="lb" marker-end="url(#ar)"/>
+<path d="M224 128L414 77" class="lb" marker-end="url(#ar)"/>
+<path d="M224 162L414 111" class="lb" marker-end="url(#ar)"/>
+<path d="M224 196L414 213" class="lb" marker-end="url(#ar)"/>
+<circle cx="215" cy="94" r="5" class="fb"/>
+<text x="203" y="99" class="end sm">−1</text>
+<circle cx="215" cy="128" r="5" class="fb"/>
+<text x="203" y="133" class="end sm">0</text>
+<circle cx="215" cy="162" r="5" class="fb"/>
+<text x="203" y="167" class="end sm">1</text>
+<circle cx="215" cy="196" r="5" class="fb"/>
+<text x="203" y="201" class="end sm">2</text>
+<circle cx="425" cy="77" r="5" class="ft"/>
+<text x="437" y="82" class="sm">0</text>
+<circle cx="425" cy="111" r="5" class="ft"/>
+<text x="437" y="116" class="sm">1</text>
+<circle cx="425" cy="145" r="5" class="fc lx"/>
+<text x="437" y="150" class="sm">2</text>
+<circle cx="425" cy="179" r="5" class="fc lx"/>
+<text x="437" y="184" class="sm">3</text>
+<circle cx="425" cy="213" r="5" class="ft"/>
+<text x="437" y="218" class="sm">4</text>
+<text x="320" y="268" class="mid sm mu">Filled dots on the right are reached. Hollow dots are not.</text>
+<text x="150" y="50" class="end sm mu">domain D</text>
+<text x="490" y="50" class="sm mu">codomain Y</text>
+</svg></div>
+<figcaption>Follow each arrow. Two inputs may share an output, as −1 and 1 do. One input may never have two arrows.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Definition: function</h4>
+<p>A function f: D → Y assigns to <strong>every</strong> x in D <strong>exactly one</strong> element y of Y. We write y = f(x).</p>
+</div>
+<p class="inwords"><b>In words:</b> Every input gets an answer, and only one answer.</p>
+<div class="formula">
+<div>range of f = f(D) = { f(x) : x ∈ D } ⊆ Y</div>
+</div>
+<p class="inwords"><b>In words:</b> Collect every output you can really get. That collection sits inside the codomain.</p>
+<dl class="sym">
+<div><dt>D, Y</dt><dd>The domain and the codomain. Both are part of the definition of f.</dd></div>
+<div><dt>x ∈ D</dt><dd>x is a member of the set D.</dd></div>
+<div><dt>{ … : … }</dt><dd>“The collection of all … such that …”</dd></div>
+<div><dt>⊆</dt><dd>Is contained in, and may be equal to.</dd></div>
+<div><dt>ℝ</dt><dd>All real numbers.</dd></div>
+<div><dt>[a, b], (a, b)</dt><dd>All numbers from a to b. Square brackets include the ends, and round brackets leave them out.</dd></div>
+</dl>
+<p>When only a formula is given, we take the natural domain: every real x for which the formula makes sense.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Let f(x) = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>4 − x<sup>2</sup></span></span>, with codomain ℝ. Find the natural domain and the range.</p>
+<ol class="steps">
+<li>A real square root needs 4 − x<sup>2</sup> ≥ 0. So x<sup>2</sup> ≤ 4, which means −2 ≤ x ≤ 2.</li>
+<li>On that domain, x<sup>2</sup> runs from 0 to 4. So 4 − x<sup>2</sup> also runs from 4 down to 0.</li>
+<li>Take square roots: 0 ≤ f(x) ≤ 2.</li>
+<li>Is every y in [0, 2] reached? Put x = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>4 − y<sup>2</sup></span></span>. Then f(x) = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>4 − (4 − y<sup>2</sup>)</span></span> = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>y<sup>2</sup></span></span> = y, because y ≥ 0. Yes.</li>
+</ol>
+<p class="answer">The domain is [−2, 2] and the range is [0, 2]. The codomain is still ℝ.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Codomain</b><p>The set you declare in advance. For x<sup>2</sup> on the reals you may declare ℝ.</p></div><div><b>Range</b><p>The set of outputs that occur. For x<sup>2</sup> on the reals it is [0, ∞).</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Does x<sup>2</sup> + y<sup>2</sup> = 4 make y a function of x on [−2, 2]?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. At x = 0 both y = 2 and y = −2 solve it, so one input has two outputs. A vertical line meets the circle twice.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="injective-surjective">
+<header class="topic-head"><span class="num">1.2</span><h2>One-to-One, Onto &amp; Inverse Functions</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A theater cloakroom gives every coat its own numbered hook. No hook holds two coats, and no hook stays empty. At the end of the night, each hook number leads back to one coat.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Injective, or one-to-one, means different inputs give different outputs. Surjective, or onto, means every element of the codomain is reached. Bijective means both at once.</p>
+<p>A bijection can be run backward. Each output came from one known input, so an inverse function exists.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 290" style="min-width:760px" role="img" aria-label="Three arrow diagrams. The first is one-to-one but misses an output. The second is onto but two inputs share an output. The third is both.">
+<text x="150" y="24" class="mid b">Injective, not surjective</text>
+<ellipse cx="75" cy="145" rx="38" ry="98" class="fs lx"/>
+<ellipse cx="225" cy="145" rx="38" ry="98" class="fs lx"/>
+<path d="M84 111L214 94" class="lb" marker-end="url(#ar)"/>
+<path d="M84 145L214 128" class="lb" marker-end="url(#ar)"/>
+<path d="M84 179L214 196" class="lb" marker-end="url(#ar)"/>
+<circle cx="75" cy="111" r="5" class="fb"/>
+<text x="63" y="116" class="end sm">1</text>
+<circle cx="75" cy="145" r="5" class="fb"/>
+<text x="63" y="150" class="end sm">2</text>
+<circle cx="75" cy="179" r="5" class="fb"/>
+<text x="63" y="184" class="end sm">3</text>
+<circle cx="225" cy="94" r="5" class="ft"/>
+<text x="237" y="99" class="sm">a</text>
+<circle cx="225" cy="128" r="5" class="ft"/>
+<text x="237" y="133" class="sm">b</text>
+<circle cx="225" cy="162" r="5" class="fc lx"/>
+<text x="237" y="167" class="sm">c</text>
+<circle cx="225" cy="196" r="5" class="ft"/>
+<text x="237" y="201" class="sm">d</text>
+<text x="150" y="268" class="mid sm mu">c is never reached</text>
+<text x="450" y="24" class="mid b">Surjective, not injective</text>
+<ellipse cx="375" cy="145" rx="38" ry="98" class="fs lx"/>
+<ellipse cx="525" cy="145" rx="38" ry="98" class="fs lx"/>
+<path d="M384 111L514 128" class="lb" marker-end="url(#ar)"/>
+<path d="M384 145L514 128" class="lb" marker-end="url(#ar)"/>
+<path d="M384 179L514 162" class="lb" marker-end="url(#ar)"/>
+<circle cx="375" cy="111" r="5" class="fb"/>
+<text x="363" y="116" class="end sm">1</text>
+<circle cx="375" cy="145" r="5" class="fb"/>
+<text x="363" y="150" class="end sm">2</text>
+<circle cx="375" cy="179" r="5" class="fb"/>
+<text x="363" y="184" class="end sm">3</text>
+<circle cx="525" cy="128" r="5" class="ft"/>
+<text x="537" y="133" class="sm">a</text>
+<circle cx="525" cy="162" r="5" class="ft"/>
+<text x="537" y="167" class="sm">b</text>
+<text x="450" y="268" class="mid sm mu">1 and 2 share a</text>
+<text x="750" y="24" class="mid b">Bijective</text>
+<ellipse cx="675" cy="145" rx="38" ry="98" class="fs lx"/>
+<ellipse cx="825" cy="145" rx="38" ry="98" class="fs lx"/>
+<path d="M684 111L814 145" class="lb" marker-end="url(#ar)"/>
+<path d="M684 145L814 111" class="lb" marker-end="url(#ar)"/>
+<path d="M684 179L814 179" class="lb" marker-end="url(#ar)"/>
+<circle cx="675" cy="111" r="5" class="fb"/>
+<text x="663" y="116" class="end sm">1</text>
+<circle cx="675" cy="145" r="5" class="fb"/>
+<text x="663" y="150" class="end sm">2</text>
+<circle cx="675" cy="179" r="5" class="fb"/>
+<text x="663" y="184" class="end sm">3</text>
+<circle cx="825" cy="111" r="5" class="ft"/>
+<text x="837" y="116" class="sm">a</text>
+<circle cx="825" cy="145" r="5" class="ft"/>
+<text x="837" y="150" class="sm">b</text>
+<circle cx="825" cy="179" r="5" class="ft"/>
+<text x="837" y="184" class="sm">c</text>
+<text x="750" y="268" class="mid sm mu">every arrow can be reversed</text>
+</svg></div>
+<figcaption>Try to reverse the arrows. Only the third picture gives every element on the right exactly one arrow back.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Injective:  f(x₁) = f(x₂)  ⇒  x₁ = x₂</div>
+</div>
+<p class="inwords"><b>In words:</b> If two outputs agree, the inputs were the same input.</p>
+<div class="formula">
+<div>Surjective:  for every y ∈ Y there is an x ∈ D with f(x) = y</div>
+</div>
+<p class="inwords"><b>In words:</b> The range fills the whole codomain.</p>
+<div class="thm">
+<h4>Theorem: when an inverse exists</h4>
+<p>A function f: D → Y has an inverse f<sup>−1</sup>: Y → D <strong>exactly when</strong> f is bijective. Then f<sup>−1</sup>(f(x)) = x for every x in D, and f(f<sup>−1</sup>(y)) = y for every y in Y.</p>
+</div>
+<p class="inwords"><b>In words:</b> You can undo f when no output is shared and no output is missing.</p>
+<dl class="sym">
+<div><dt>⇒</dt><dd>“Implies”: if the left side is true, so is the right side.</dd></div>
+<div><dt>f<sup>−1</sup></dt><dd>The inverse function. Read it “f inverse”.</dd></div>
+<div><dt>x₁, x₂</dt><dd>Any two inputs from D.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Let f(x) = <span class="frac"><span>2x + 1</span><span>x − 3</span></span> on D = ℝ without 3. Take Y = ℝ without 2. Show that f is a bijection and find f<sup>−1</sup>.</p>
+<ol class="steps">
+<li>Write y = <span class="frac"><span>2x + 1</span><span>x − 3</span></span> and clear the fraction: y(x − 3) = 2x + 1.</li>
+<li>Collect the x terms: xy − 2x = 3y + 1, so x(y − 2) = 3y + 1.</li>
+<li>For y <span class="ne">≠</span> 2, divide: x = <span class="frac"><span>3y + 1</span><span>y − 2</span></span>. Each y in Y gives exactly one x.</li>
+<li>That x is allowed. If x were 3, then 3y + 1 = 3y − 6, which is impossible.</li>
+<li>Check with x = 4: f(4) = <span class="frac"><span>9</span><span>1</span></span> = 9, and f<sup>−1</sup>(9) = <span class="frac"><span>28</span><span>7</span></span> = 4.</li>
+</ol>
+<p class="answer">f is a bijection from D to Y, and f<sup>−1</sup>(y) = (3y + 1)/(y − 2) for y <span class="ne">≠</span> 2</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>f<sup>−1</sup>(x)</b><p>The inverse function. It undoes f. For f(x) = 2x it is x/2.</p></div><div><b>1/f(x)</b><p>The reciprocal. It divides 1 by the output. For f(x) = 2x it is 1/(2x).</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Is f(x) = x<sup>2</sup> injective on ℝ? Can you repair it?</p>
+<details class="reveal"><summary>Show answer</summary><p>No, because f(−2) = f(2) = 4. Restrict it to [0, ∞) → [0, ∞) and it becomes a bijection. Its inverse there is the square root.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="symmetry">
+<header class="topic-head"><span class="num">1.3</span><h2>Even, Odd &amp; Periodic Functions</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Fold a sheet of graph paper along the vertical axis and hold it to the light. For some graphs the two halves land exactly on each other. You then need only half the graph.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>An even function is a mirror image across the vertical axis. An odd function looks the same after a half turn about the origin.</p>
+<p>A periodic function repeats. Learn one full cycle and you know the whole graph.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 270" style="min-width:760px" role="img" aria-label="Three graphs. x squared is a mirror image across the vertical axis. x cubed is unchanged by a half turn. sin x repeats every 2 pi.">
+<path d="M30 227.2H270M150 40V245" class="lx none"/>
+<path d="M90 227.2v5" class="lx"/>
+<text x="90" y="245.2" class="mid sm mu">−1</text>
+<path d="M210 227.2v5" class="lx"/>
+<text x="210" y="245.2" class="mid sm mu">1</text>
+<path d="M150 182.6h-5" class="lx"/>
+<text x="142" y="186.6" class="end sm mu">1</text>
+<path d="M150 48.9h-5" class="lx"/>
+<text x="142" y="52.9" class="end sm mu">4</text>
+<text x="150" y="30" class="mid b">Even: x²</text>
+<path d="M30 48.9L32.7 56.7L35.3 64.4L38 71.9L40.7 79.2L43.3 86.3L46 93.3L48.7 100.1L51.3 106.7L54 113.1L56.7 119.3L59.3 125.4L62 131.3L64.7 137L67.3 142.6L70 147.9L72.7 153.1L75.3 158.2L78 163L80.7 167.7L83.3 172.2L86 176.5L88.7 180.6L91.3 184.6L94 188.4L96.7 192L99.3 195.4L102 198.7L104.7 201.7L107.3 204.6L110 207.4L112.7 209.9L115.3 212.3L118 214.5L120.7 216.5L123.3 218.4L126 220L128.7 221.5L131.3 222.9L134 224L136.7 225L139.3 225.8L142 226.4L144.7 226.8L147.3 227.1L150 227.2L152.7 227.1L155.3 226.8L158 226.4L160.7 225.8L163.3 225L166 224L168.7 222.9L171.3 221.5L174 220L176.7 218.4L179.3 216.5L182 214.5L184.7 212.3L187.3 209.9L190 207.4L192.7 204.6L195.3 201.7L198 198.7L200.7 195.4L203.3 192L206 188.4L208.7 184.6L211.3 180.6L214 176.5L216.7 172.2L219.3 167.7L222 163L224.7 158.2L227.3 153.1L230 147.9L232.7 142.6L235.3 137L238 131.3L240.7 125.4L243.3 119.3L246 113.1L248.7 106.7L251.3 100.1L254 93.3L256.7 86.3L259.3 79.2L262 71.9L264.7 64.4L267.3 56.7L270 48.9" class="lb none"/>
+<path d="M60 126.9L240 126.9" class="la dash"/>
+<circle cx="60" cy="126.9" r="5" class="fa"/>
+<circle cx="240" cy="126.9" r="5" class="fa"/>
+<text x="150" y="118.9" class="mid sm">same height</text>
+<path d="M330 142.5H570M450 40V245" class="lx none"/>
+<path d="M375 142.5v5" class="lx"/>
+<text x="375" y="160.5" class="mid sm mu">−1</text>
+<path d="M525 142.5v5" class="lx"/>
+<text x="525" y="160.5" class="mid sm mu">1</text>
+<text x="450" y="30" class="mid b">Odd: x³</text>
+<path d="M335.3 244.3L338 237.3L340.7 230.7L343.3 224.4L346 218.4L348.7 212.7L351.3 207.3L354 202.2L356.7 197.4L359.3 192.8L362 188.5L364.7 184.4L367.3 180.6L370 177.1L372.7 173.7L375.3 170.6L378 167.7L380.7 165L383.3 162.5L386 160.2L388.7 158.1L391.3 156.1L394 154.4L396.7 152.7L399.3 151.3L402 150L404.7 148.8L407.3 147.7L410 146.8L412.7 146L415.3 145.3L418 144.7L420.7 144.2L423.3 143.8L426 143.4L428.7 143.2L431.3 142.9L434 142.8L436.7 142.7L439.3 142.6L442 142.5L444.7 142.5L447.3 142.5L450 142.5L452.7 142.5L455.3 142.5L458 142.5L460.7 142.4L463.3 142.3L466 142.2L468.7 142.1L471.3 141.8L474 141.6L476.7 141.2L479.3 140.8L482 140.3L484.7 139.7L487.3 139L490 138.2L492.7 137.3L495.3 136.2L498 135L500.7 133.7L503.3 132.3L506 130.6L508.7 128.9L511.3 126.9L514 124.8L516.7 122.5L519.3 120L522 117.3L524.7 114.4L527.3 111.3L530 107.9L532.7 104.4L535.3 100.6L538 96.5L540.7 92.2L543.3 87.6L546 82.8L548.7 77.7L551.3 72.3L554 66.6L556.7 60.6L559.3 54.3L562 47.7L564.7 40.7" class="lb none"/>
+<path d="M345 220.6L555 64.4" class="la dash"/>
+<circle cx="345" cy="220.6" r="5" class="fa"/>
+<circle cx="555" cy="64.4" r="5" class="fa"/>
+<text x="546" y="68.4" class="end sm">f(x)</text>
+<text x="354" y="224.6" class="sm">−f(x)</text>
+<path d="M630 142.5H880M755 40V245" class="lx none"/>
+<path d="M648.6 142.5v5" class="lx"/>
+<text x="648.6" y="160.5" class="mid sm mu">−2π</text>
+<path d="M861.4 142.5v5" class="lx"/>
+<text x="861.4" y="160.5" class="mid sm mu">2π</text>
+<text x="755" y="30" class="mid b">Periodic: sin x</text>
+<path d="M653.9 123.9L655.4 119.1L656.8 114.4L658.3 110L659.7 105.8L661.2 101.8L662.6 98.2L664 94.9L665.5 91.9L666.9 89.3L668.4 87.1L669.8 85.2L671.3 83.8L672.7 82.9L674.1 82.3L675.6 82.2L677 82.6L678.5 83.3L679.9 84.5L681.4 86.1L682.8 88.2L684.3 90.6L685.7 93.4L687.1 96.6L688.6 100.1L690 103.9L691.5 107.9L692.9 112.3L694.4 116.8L695.8 121.6L697.2 126.5L698.7 131.5L700.1 136.6L701.6 141.7L703 146.8L704.5 151.9L705.9 157L707.4 161.9L708.8 166.7L710.2 171.3L711.7 175.7L713.1 179.9L714.6 183.8L716 187.4L717.5 190.6L718.9 193.6L720.3 196.1L721.8 198.3L723.2 200L724.7 201.3L726.1 202.2L727.6 202.7L729 202.8L730.5 202.4L731.9 201.5L733.3 200.2L734.8 198.6L736.2 196.5L737.7 194L739.1 191.1L740.6 187.9L742 184.4L743.4 180.5L744.9 176.4L746.3 172L747.8 167.4L749.2 162.7L750.7 157.8L752.1 152.7L753.6 147.6L755 142.5L756.4 137.4L757.9 132.3L759.3 127.2L760.8 122.3L762.2 117.6L763.7 113L765.1 108.6L766.6 104.5L768 100.6L769.4 97.1L770.9 93.9L772.3 91L773.8 88.5L775.2 86.4L776.7 84.8L778.1 83.5L779.5 82.6L781 82.2L782.4 82.3L783.9 82.8L785.3 83.7L786.8 85L788.2 86.7L789.7 88.9L791.1 91.4L792.5 94.4L794 97.6L795.4 101.2L796.9 105.1L798.3 109.3L799.8 113.7L801.2 118.3L802.6 123.1L804.1 128L805.5 133.1L807 138.2L808.4 143.3L809.9 148.4L811.3 153.5L812.8 158.5L814.2 163.4L815.6 168.2L817.1 172.7L818.5 177.1L820 181.1L821.4 184.9L822.9 188.4L824.3 191.6L825.7 194.4L827.2 196.8L828.6 198.9L830.1 200.5L831.5 201.7L833 202.4L834.4 202.8L835.9 202.7L837.3 202.1L838.7 201.2L840.2 199.8L841.6 197.9L843.1 195.7L844.5 193.1L846 190.1L847.4 186.8L848.8 183.2L850.3 179.2L851.7 175L853.2 170.6L854.6 165.9L856.1 161.1" class="lb none"/>
+<path d="M675.2 67.1L781.6 67.1" class="la"/>
+<circle cx="675.2" cy="82.2" r="4" class="fa"/>
+<circle cx="781.6" cy="82.2" r="4" class="fa"/>
+<text x="728.4" y="60.1" class="mid sm">period 2π</text>
+</svg></div>
+<figcaption>On the left, opposite inputs give equal heights. In the middle, they give opposite heights. On the right, a shift by 2π changes nothing.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Both need:  −x ∈ D  whenever x ∈ D</div>
+<div>Even:  f(−x) = f(x)  for every x ∈ D</div>
+<div>Odd:   f(−x) = −f(x)  for every x ∈ D</div>
+</div>
+<p class="inwords"><b>In words:</b> First check that the domain is symmetric about 0. Then flip the sign of the input. An even output stays the same, and an odd output flips too.</p>
+<div class="formula">
+<div>Periodic, for some T &gt; 0:</div>
+<div>x + T ∈ D  whenever x ∈ D</div>
+<div>f(x + T) = f(x)  for every x ∈ D</div>
+</div>
+<p class="inwords"><b>In words:</b> Step T to the right. You are still in the domain, and you meet the same value again.</p>
+<dl class="sym">
+<div><dt>−x ∈ D</dt><dd>The mirror point is in the domain too. So x<sup>2</sup> on [−1, 2] is not even, because 2 is allowed and −2 is not.</dd></div>
+<div><dt>T</dt><dd>A period. The smallest positive one, when it exists, is the fundamental period.</dd></div>
+</dl>
+<p>If f is odd and 0 is in its domain, then f(0) = −f(0), so f(0) = 0.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Split f(x) = e<sup>x</sup> into an even part plus an odd part. Check the split at x = 1.</p>
+<ol class="steps">
+<li>Try E(x) = <span class="frac"><span>f(x) + f(−x)</span><span>2</span></span> and O(x) = <span class="frac"><span>f(x) − f(−x)</span><span>2</span></span>. Their sum is f(x).</li>
+<li>Replace x by −x. E does not change, and O changes sign. So E is even and O is odd.</li>
+<li>For e<sup>x</sup>: E(x) = <span class="frac"><span>e<sup>x</sup> + e<sup>−x</sup></span><span>2</span></span> and O(x) = <span class="frac"><span>e<sup>x</sup> − e<sup>−x</sup></span><span>2</span></span>.</li>
+<li>At x = 1: E = (2.7183 + 0.3679)/2 = 1.5431, and O = (2.7183 − 0.3679)/2 = 1.1752.</li>
+<li>Add them: 1.5431 + 1.1752 = 2.7183, which is e.</li>
+</ol>
+<p class="answer">e<sup>x</sup> = E(x) + O(x), with E(1) ≈ 1.5431 and O(1) ≈ 1.1752</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Odd</b><p>f(−x) = −f(x) for every x. Example: x<sup>3</sup>.</p></div><div><b>Not even</b><p>The even rule fails somewhere. Example: x<sup>2</sup> + x, which is neither. It gives 2 at x = 1 and 0 at x = −1.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>What is the fundamental period of cos(4x)?</p>
+<details class="reveal"><summary>Show answer</summary><p>cos repeats when 4x grows by 2π. So x grows by 2π/4 = π/2.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="monotone">
+<header class="topic-head"><span class="num">1.4</span><h2>Bounded &amp; Monotone Functions</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Walk a trail from the car park to a hut. One trail climbs at every step. Another never goes down, but it has flat stretches. Your legs know the difference, and so must your definitions.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Monotone means the graph never changes its mind about direction. Strictly increasing bans flat stretches. Non-decreasing allows them.</p>
+<p>Bounded is a different question. It asks whether the graph fits between two horizontal lines.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 270" style="min-width:760px" role="img" aria-label="Three graphs. One always climbs. One climbs, rests on a flat stretch, then climbs again. One stays between minus one half and one half.">
+<path d="M30 142.5H270M150 40V245" class="lx none"/>
+<path d="M90 142.5v5" class="lx"/>
+<text x="90" y="160.5" class="mid sm mu">−1</text>
+<path d="M210 142.5v5" class="lx"/>
+<text x="210" y="160.5" class="mid sm mu">1</text>
+<text x="150" y="30" class="mid b">Strictly increasing</text>
+<path d="M30 237.1L32.7 233.3L35.3 229.6L38 226.1L40.7 222.6L43.3 219.2L46 216L48.7 212.8L51.3 209.8L54 206.8L56.7 204L59.3 201.2L62 198.5L64.7 195.9L67.3 193.4L70 191L72.7 188.6L75.3 186.3L78 184.1L80.7 182L83.3 179.9L86 177.9L88.7 176L91.3 174.1L94 172.3L96.7 170.5L99.3 168.8L102 167.1L104.7 165.5L107.3 163.9L110 162.4L112.7 160.9L115.3 159.4L118 158L120.7 156.6L123.3 155.2L126 153.9L128.7 152.5L131.3 151.2L134 150L136.7 148.7L139.3 147.4L142 146.2L144.7 145L147.3 143.7L150 142.5L152.7 141.3L155.3 140L158 138.8L160.7 137.6L163.3 136.3L166 135L168.7 133.8L171.3 132.5L174 131.1L176.7 129.8L179.3 128.4L182 127L184.7 125.6L187.3 124.1L190 122.6L192.7 121.1L195.3 119.5L198 117.9L200.7 116.2L203.3 114.5L206 112.7L208.7 110.9L211.3 109L214 107.1L216.7 105.1L219.3 103L222 100.9L224.7 98.7L227.3 96.4L230 94L232.7 91.6L235.3 89.1L238 86.5L240.7 83.8L243.3 81L246 78.2L248.7 75.2L251.3 72.2L254 69L256.7 65.8L259.3 62.4L262 58.9L264.7 55.4L267.3 51.7L270 47.9" class="lb none"/>
+<path d="M330 142.5H570M450 40V245" class="lx none"/>
+<path d="M390 142.5v5" class="lx"/>
+<text x="390" y="160.5" class="mid sm mu">−1</text>
+<path d="M510 142.5v5" class="lx"/>
+<text x="510" y="160.5" class="mid sm mu">1</text>
+<text x="450" y="30" class="mid b">Non-decreasing</text>
+<path d="M330 224.5L332.7 221.7L335.3 218.9L338 216.1L340.7 213.3L343.3 210.5L346 207.7L348.7 204.9L351.3 202.1L354 199.3L356.7 196.5L359.3 193.7L362 190.9L364.7 188.1L367.3 185.3L370 182.4L372.7 179.6L375.3 176.8L378 174L380.7 171.2L383.3 168.4L386 165.6L388.7 162.8L391.3 160L394 157.2L396.7 154.4L399.3 151.6L402 148.8L404.7 146L407.3 143.2L410 142.5L412.7 142.5L415.3 142.5L418 142.5L420.7 142.5L423.3 142.5L426 142.5L428.7 142.5L431.3 142.5L434 142.5L436.7 142.5L439.3 142.5L442 142.5L444.7 142.5L447.3 142.5L450 142.5L452.7 142.5L455.3 142.5L458 142.5L460.7 142.5L463.3 142.5L466 142.5L468.7 142.5L471.3 142.5L474 142.5L476.7 142.5L479.3 142.5L482 142.5L484.7 142.5L487.3 142.5L490 142.5L492.7 141.8L495.3 139L498 136.2L500.7 133.4L503.3 130.6L506 127.8L508.7 125L511.3 122.2L514 119.4L516.7 116.6L519.3 113.8L522 111L524.7 108.2L527.3 105.4L530 102.6L532.7 99.7L535.3 96.9L538 94.1L540.7 91.3L543.3 88.5L546 85.7L548.7 82.9L551.3 80.1L554 77.3L556.7 74.5L559.3 71.7L562 68.9L564.7 66.1L567.3 63.3L570 60.5" class="lt none"/>
+<text x="450" y="132.5" class="mid sm">flat is allowed</text>
+<path d="M630 142.5H880M755 40V245" class="lx none"/>
+<path d="M734.2 142.5v5" class="lx"/>
+<text x="734.2" y="160.5" class="mid sm mu">−1</text>
+<path d="M775.8 142.5v5" class="lx"/>
+<text x="775.8" y="160.5" class="mid sm mu">1</text>
+<text x="755" y="30" class="mid b">Bounded: x/(1 + x²)</text>
+<path d="M630 163.3L631.9 163.6L633.8 163.9L635.8 164.2L637.7 164.6L639.6 164.9L641.5 165.3L643.5 165.6L645.4 166L647.3 166.4L649.2 166.8L651.2 167.2L653.1 167.6L655 168.1L656.9 168.5L658.8 169L660.8 169.5L662.7 170L664.6 170.5L666.5 171.1L668.5 171.7L670.4 172.2L672.3 172.9L674.2 173.5L676.2 174.1L678.1 174.8L680 175.5L681.9 176.3L683.8 177.1L685.8 177.9L687.7 178.7L689.6 179.6L691.5 180.5L693.5 181.4L695.4 182.4L697.3 183.4L699.2 184.5L701.2 185.6L703.1 186.8L705 188L706.9 189.2L708.8 190.5L710.8 191.9L712.7 193.3L714.6 194.7L716.5 196.2L718.5 197.6L720.4 199.1L722.3 200.6L724.2 202L726.2 203.3L728.1 204.5L730 205.5L731.9 206.2L733.8 206.6L735.8 206.4L737.7 205.5L739.6 203.7L741.5 200.9L743.5 196.8L745.4 191.2L747.3 184.1L749.2 175.5L751.2 165.4L753.1 154.2L755 142.5L756.9 130.8L758.8 119.6L760.8 109.5L762.7 100.9L764.6 93.7L766.5 88.2L768.5 84.1L770.4 81.3L772.3 79.5L774.2 78.6L776.2 78.4L778.1 78.8L780 79.5L781.9 80.5L783.8 81.7L785.8 83L787.7 84.4L789.6 85.9L791.5 87.4L793.5 88.8L795.4 90.3L797.3 91.7L799.2 93.1L801.2 94.5L803.1 95.8L805 97L806.9 98.2L808.8 99.4L810.8 100.5L812.7 101.6L814.6 102.6L816.5 103.6L818.5 104.5L820.4 105.4L822.3 106.3L824.2 107.1L826.2 107.9L828.1 108.7L830 109.5L831.9 110.2L833.8 110.9L835.8 111.5L837.7 112.1L839.6 112.8L841.5 113.3L843.5 113.9L845.4 114.5L847.3 115L849.2 115.5L851.2 116L853.1 116.5L855 116.9L856.9 117.4L858.8 117.8L860.8 118.2L862.7 118.6L864.6 119L866.5 119.4L868.5 119.7L870.4 120.1L872.3 120.4L874.2 120.8L876.2 121.1L878.1 121.4L880 121.7" class="lb none"/>
+<path d="M630 78.4L880 78.4" class="la dash"/>
+<path d="M630 206.6L880 206.6" class="la dash"/>
+<text x="880" y="72.4" class="end sm">½</text>
+<text x="630" y="222.6" class="sm">−½</text>
+</svg></div>
+<figcaption>Compare the first two graphs. Both never fall, but only the first never rests.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Strictly increasing:  x₁ &lt; x₂  ⇒  f(x₁) &lt; f(x₂)</div>
+<div>Non-decreasing:       x₁ &lt; x₂  ⇒  f(x₁) ≤ f(x₂)</div>
+<div>Strictly decreasing:  x₁ &lt; x₂  ⇒  f(x₁) &gt; f(x₂)</div>
+<div>Non-increasing:       x₁ &lt; x₂  ⇒  f(x₁) ≥ f(x₂)</div>
+</div>
+<p class="inwords"><b>In words:</b> Move right. The four rules say up, never down, down, and never up.</p>
+<div class="formula">
+<div>Bounded:  there is a number M with |f(x)| ≤ M for every x ∈ D</div>
+</div>
+<p class="inwords"><b>In words:</b> One fixed ceiling and one fixed floor hold the whole graph.</p>
+<dl class="sym">
+<div><dt>x₁, x₂</dt><dd>Any two points of the domain, or of the interval you are studying.</dd></div>
+<div><dt>M</dt><dd>A bound. It may not depend on x.</dd></div>
+<div><dt>|…|</dt><dd>Absolute value: the distance from 0.</dd></div>
+</dl>
+<p>A strictly monotone function is always injective, because two different inputs can never tie.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Show that f(x) = <span class="frac"><span>x</span><span>1 + x<sup>2</sup></span></span> is bounded on ℝ and strictly increasing on [−1, 1]. Use algebra only.</p>
+<ol class="steps">
+<li>A square is never negative: (1 − |x|)<sup>2</sup> ≥ 0. Expand it: 1 + x<sup>2</sup> ≥ 2|x|.</li>
+<li>Divide by 2(1 + x<sup>2</sup>), which is positive: |f(x)| = <span class="frac"><span>|x|</span><span>1 + x<sup>2</sup></span></span> ≤ <span class="frac"><span>1</span><span>2</span></span>.</li>
+<li>The bound is reached: f(1) = <span class="frac"><span>1</span><span>2</span></span> and f(−1) = −<span class="frac"><span>1</span><span>2</span></span>.</li>
+<li>Take x₁ &lt; x₂ in [−1, 1]. Then f(x₂) − f(x₁) = <span class="frac"><span>(x₂ − x₁)(1 − x₁x₂)</span><span>(1 + x₁<sup>2</sup>)(1 + x₂<sup>2</sup>)</span></span>.</li>
+<li>Here x₂ − x₁ &gt; 0. Also x₁x₂ &lt; 1, because the two points differ and lie in [−1, 1]. So the difference is positive.</li>
+</ol>
+<p class="answer">|f(x)| ≤ 1/2 for every real x, and f is strictly increasing on [−1, 1]</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Strictly increasing</b><p>No ties at all. x<sup>3</sup> qualifies, even though it looks flat near 0.</p></div><div><b>Non-decreasing</b><p>Ties are allowed. A constant function qualifies.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Is 1/x strictly decreasing on its whole domain?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. It decreases on (−∞, 0) and on (0, ∞) separately. Across the gap the rule breaks: −1 &lt; 1, but f(−1) = −1 is less than f(1) = 1.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="composition">
+<header class="topic-head"><span class="num">1.5</span><h2>Composition &amp; Piecewise Rules</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A factory line has two machines. The first shapes the part and the second paints it. If the first machine hands over a part that does not fit, the second machine stops.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Composition feeds the output of one function into the next. The inner function works first.</p>
+<p>Watch the hand-over. An input is allowed only if g accepts it and f accepts g(x). A piecewise function is different: it has several rules, and the input decides which one applies.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 220" role="img" aria-label="Two machines in a row. Input 0.6 goes through 1 minus x squared to give 0.64, then the square root gives 0.8. Input 2 gives minus 3, and the square root rejects it.">
+<defs><marker id="ap" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--axis)"/></marker></defs>
+<text x="36" y="75" class="mid b">0.6</text>
+<path d="M58 70H110" class="lx" marker-end="url(#ap)"/>
+<rect x="115" y="44" width="150" height="52" rx="8" class="fb o2 lb"/>
+<text x="190" y="75" class="mid">g(x) = 1 − x²</text>
+<path d="M265 70H365" class="lx" marker-end="url(#ap)"/>
+<text x="315" y="61" class="mid b">0.64</text>
+<rect x="370" y="44" width="130" height="52" rx="8" class="ft o2 lt"/>
+<text x="435" y="75" class="mid">f(x) = √x</text>
+<path d="M500 70H550" class="lx" marker-end="url(#ap)"/>
+<text x="592" y="75" class="mid b tt">0.8</text>
+<text x="36" y="165" class="mid b">2</text>
+<path d="M58 160H110" class="lx" marker-end="url(#ap)"/>
+<rect x="115" y="134" width="150" height="52" rx="8" class="fb o2 lb"/>
+<text x="190" y="165" class="mid">g(x) = 1 − x²</text>
+<path d="M265 160H365" class="lx" marker-end="url(#ap)"/>
+<text x="315" y="151" class="mid b ta">−3</text>
+<rect x="370" y="134" width="130" height="52" rx="8" class="fa o2 la"/>
+<text x="435" y="165" class="mid">f(x) = √x</text>
+<path d="M500 160H550" class="la dash"/>
+<text x="592" y="165" class="mid b ta">rejected</text>
+</svg></div>
+<figcaption>Follow the top line, then the bottom one. The input 2 is fine for g, but the square root cannot accept −3.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>(f ∘ g)(x) = f(g(x))</div>
+</div>
+<p class="inwords"><b>In words:</b> Do g first, then f. Read it “f after g”.</p>
+<div class="formula">
+<div>domain of f ∘ g = { x ∈ D<sub>g</sub> : g(x) ∈ D<sub>f</sub> }</div>
+</div>
+<p class="inwords"><b>In words:</b> Keep the inputs that g accepts and whose results f accepts.</p>
+<div class="formula">
+<div>|x| =  x   when x ≥ 0</div>
+<div>|x| = −x   when x &lt; 0</div>
+</div>
+<p class="inwords"><b>In words:</b> Two rules, and exactly one of them applies to each x.</p>
+<dl class="sym">
+<div><dt>f ∘ g</dt><dd>The composition. The small circle is not multiplication.</dd></div>
+<div><dt>D<sub>f</sub>, D<sub>g</sub></dt><dd>The domains of f and g.</dd></div>
+</dl>
+<p>A piecewise rule must cover each input once. If two pieces both claim a point, they must give the same value there.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Let f(x) = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>x</span></span> on [0, ∞) and g(x) = 1 − x<sup>2</sup> on ℝ. Find f ∘ g and g ∘ f, with their domains.</p>
+<ol class="steps">
+<li>Inner function g first: f(g(x)) = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>1 − x<sup>2</sup></span></span>.</li>
+<li>The square root needs 1 − x<sup>2</sup> ≥ 0. So the domain is [−1, 1].</li>
+<li>Check a value: f(g(0.6)) = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>1 − 0.36</span></span> = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>0.64</span></span> = 0.8.</li>
+<li>Now the other order: g(f(x)) = 1 − f(x)<sup>2</sup> = 1 − x.</li>
+<li>The square root still acts first, so x ≥ 0. The formula 1 − x hides that condition.</li>
+</ol>
+<p class="answer">(f ∘ g)(x) = √(1 − x²) on [−1, 1], and (g ∘ f)(x) = 1 − x on [0, ∞)</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>f ∘ g</b><p>Apply g, then f. Order matters: here it gives √(1 − x²).</p></div><div><b>f · g</b><p>Multiply the two outputs: √x · (1 − x²). Order does not matter.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Are ln(x<sup>2</sup>) and 2 ln x the same function?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. ln(x<sup>2</sup>) accepts every x <span class="ne">≠</span> 0. But 2 ln x accepts only x &gt; 0. They agree only where both exist.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="families">
+<header class="topic-head"><span class="num">1.6</span><h2>The Function Families You Will Meet</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A cook does not memorize ten thousand dishes. A cook learns a few base sauces and combines them. Most functions in this guide are built from the six bases below.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Learn the shape, the domain and the range of each family. Then most new functions look familiar.</p>
+<p>Polynomials are smooth and defined everywhere. Rational functions can blow up where the denominator is zero. The exponential e<sup>x</sup> grows faster than any power of x, and the logarithm undoes it.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 470" style="min-width:760px" role="img" aria-label="Six small graphs: a cubic polynomial, the rational function 1/x, the exponential, the natural logarithm, sine with cosine, and absolute value.">
+<path d="M30 131.5H270M150 38V225" class="lx none"/>
+<path d="M100 131.5v5" class="lx"/>
+<text x="100" y="149.5" class="mid sm mu">−1</text>
+<path d="M200 131.5v5" class="lx"/>
+<text x="200" y="149.5" class="mid sm mu">1</text>
+<text x="150" y="28" class="mid b">Polynomial: x³ − 3x</text>
+<path d="M40.7 222.6L43.3 208.8L46 196L48.7 184L51.3 172.7L54 162.3L56.7 152.6L59.3 143.7L62 135.5L64.7 128L67.3 121.2L70 115L72.7 109.5L75.3 104.6L78 100.3L80.7 96.6L83.3 93.4L86 90.8L88.7 88.6L91.3 87L94 85.8L96.7 85.1L99.3 84.8L102 84.9L104.7 85.3L107.3 86.2L110 87.4L112.7 88.9L115.3 90.7L118 92.7L120.7 95.1L123.3 97.6L126 100.4L128.7 103.4L131.3 106.5L134 109.8L136.7 113.2L139.3 116.8L142 120.4L144.7 124L147.3 127.8L150 131.5L152.7 135.2L155.3 139L158 142.6L160.7 146.2L163.3 149.8L166 153.2L168.7 156.5L171.3 159.6L174 162.6L176.7 165.4L179.3 167.9L182 170.3L184.7 172.3L187.3 174.1L190 175.6L192.7 176.8L195.3 177.7L198 178.1L200.7 178.2L203.3 177.9L206 177.2L208.7 176L211.3 174.4L214 172.2L216.7 169.6L219.3 166.4L222 162.7L224.7 158.4L227.3 153.5L230 148L232.7 141.8L235.3 135L238 127.5L240.7 119.3L243.3 110.4L246 100.7L248.7 90.3L251.3 79L254 67L256.7 54.2L259.3 40.4" class="lb none"/>
+<path d="M330 131.5H570M450 38V225" class="lx none"/>
+<path d="M410 131.5v5" class="lx"/>
+<text x="410" y="149.5" class="mid sm mu">−1</text>
+<path d="M490 131.5v5" class="lx"/>
+<text x="490" y="149.5" class="mid sm mu">1</text>
+<text x="450" y="28" class="mid b">Rational: 1/x</text>
+<path d="M330 139.3L331.2 139.4L332.5 139.5L333.7 139.5L335 139.6L336.2 139.7L337.5 139.8L338.7 139.9L340 140L341.2 140.1L342.4 140.2L343.7 140.3L344.9 140.4L346.2 140.5L347.4 140.6L348.7 140.7L349.9 140.8L351.2 141L352.4 141.1L353.6 141.2L354.9 141.3L356.1 141.5L357.4 141.6L358.6 141.7L359.9 141.9L361.1 142L362.4 142.2L363.6 142.3L364.8 142.5L366.1 142.6L367.3 142.8L368.6 143L369.8 143.2L371.1 143.3L372.3 143.5L373.6 143.7L374.8 143.9L376 144.1L377.3 144.4L378.5 144.6L379.8 144.8L381 145.1L382.3 145.3L383.5 145.6L384.8 145.8L386 146.1L387.2 146.4L388.5 146.7L389.7 147L391 147.3L392.2 147.7L393.5 148L394.7 148.4L396 148.8L397.2 149.2L398.4 149.6L399.7 150.1L400.9 150.6L402.2 151.1L403.4 151.6L404.7 152.1L405.9 152.7L407.2 153.3L408.4 154L409.6 154.7L410.9 155.4L412.1 156.2L413.4 157L414.6 157.9L415.9 158.9L417.1 159.9L418.4 161L419.6 162.3L420.8 163.6L422.1 165L423.3 166.6L424.6 168.3L425.8 170.2L427.1 172.3L428.3 174.6L429.6 177.2L430.8 180.2L432 183.6L433.3 187.5L434.5 192L435.8 197.2L437 203.5L438.3 211.2L439.5 220.6" class="lb none"/>
+<path d="M460.5 42.4L461.7 51.8L463 59.5L464.2 65.8L465.5 71L466.7 75.5L468 79.4L469.2 82.8L470.4 85.8L471.7 88.4L472.9 90.7L474.2 92.8L475.4 94.7L476.7 96.4L477.9 98L479.2 99.4L480.4 100.7L481.6 102L482.9 103.1L484.1 104.1L485.4 105.1L486.6 106L487.9 106.8L489.1 107.6L490.4 108.3L491.6 109L492.8 109.7L494.1 110.3L495.3 110.9L496.6 111.4L497.8 111.9L499.1 112.4L500.3 112.9L501.6 113.4L502.8 113.8L504 114.2L505.3 114.6L506.5 115L507.8 115.3L509 115.7L510.3 116L511.5 116.3L512.8 116.6L514 116.9L515.2 117.2L516.5 117.4L517.7 117.7L519 117.9L520.2 118.2L521.5 118.4L522.7 118.6L524 118.9L525.2 119.1L526.4 119.3L527.7 119.5L528.9 119.7L530.2 119.8L531.4 120L532.7 120.2L533.9 120.4L535.2 120.5L536.4 120.7L537.6 120.8L538.9 121L540.1 121.1L541.4 121.3L542.6 121.4L543.9 121.5L545.1 121.7L546.4 121.8L547.6 121.9L548.8 122L550.1 122.2L551.3 122.3L552.6 122.4L553.8 122.5L555.1 122.6L556.3 122.7L557.6 122.8L558.8 122.9L560 123L561.3 123.1L562.5 123.2L563.8 123.3L565 123.4L566.3 123.5L567.5 123.5L568.8 123.6L570 123.7" class="lb none"/>
+<path d="M630 201.6H870M750 38V225" class="lx none"/>
+<path d="M710 201.6v5" class="lx"/>
+<text x="710" y="219.6" class="mid sm mu">−1</text>
+<path d="M790 201.6v5" class="lx"/>
+<text x="790" y="219.6" class="mid sm mu">1</text>
+<text x="750" y="28" class="mid b">Exponential: eˣ</text>
+<path d="M630 200.5L632.7 200.4L635.3 200.3L638 200.2L640.7 200.1L643.3 200L646 199.9L648.7 199.8L651.3 199.6L654 199.5L656.7 199.4L659.3 199.2L662 199L664.7 198.9L667.3 198.7L670 198.5L672.7 198.2L675.3 198L678 197.8L680.7 197.5L683.3 197.2L686 196.9L688.7 196.6L691.3 196.2L694 195.9L696.7 195.5L699.3 195L702 194.6L704.7 194.1L707.3 193.6L710 193L712.7 192.4L715.3 191.8L718 191.1L720.7 190.4L723.3 189.6L726 188.8L728.7 187.9L731.3 187L734 186L736.7 184.9L739.3 183.7L742 182.5L744.7 181.2L747.3 179.8L750 178.2L752.7 176.6L755.3 174.9L758 173.1L760.7 171.1L763.3 169L766 166.8L768.7 164.3L771.3 161.8L774 159L776.7 156.1L779.3 153L782 149.6L784.7 146L787.3 142.2L790 138.1L792.7 133.7L795.3 129L798 124L800.7 118.7L803.3 112.9L806 106.8L808.7 100.3L811.3 93.3L814 85.8L816.7 77.9L819.3 69.3L822 60.2L824.7 50.5L827.3 40" class="lb none"/>
+<path d="M30 366.5H270M64.3 273V460" class="lx none"/>
+<path d="M98.6 366.5v5" class="lx"/>
+<text x="98.6" y="384.5" class="mid sm mu">1</text>
+<text x="150" y="263" class="mid b">Logarithm: ln x</text>
+<path d="M67.1 444.4L68.4 432.7L69.7 424.3L70.9 417.6L72.2 412.2L73.5 407.5L74.8 403.5L76 399.9L77.3 396.7L78.6 393.7L79.9 391.1L81.1 388.6L82.4 386.4L83.7 384.2L85 382.3L86.2 380.4L87.5 378.6L88.8 377L90.1 375.4L91.4 373.9L92.6 372.4L93.9 371.1L95.2 369.7L96.5 368.5L97.7 367.3L99 366.1L100.3 365L101.6 363.9L102.8 362.8L104.1 361.8L105.4 360.8L106.7 359.9L107.9 359L109.2 358.1L110.5 357.2L111.8 356.4L113 355.5L114.3 354.7L115.6 353.9L116.9 353.2L118.1 352.4L119.4 351.7L120.7 351L122 350.3L123.3 349.6L124.5 348.9L125.8 348.3L127.1 347.6L128.4 347L129.6 346.4L130.9 345.8L132.2 345.2L133.5 344.6L134.7 344.1L136 343.5L137.3 342.9L138.6 342.4L139.8 341.9L141.1 341.4L142.4 340.8L143.7 340.3L144.9 339.8L146.2 339.3L147.5 338.9L148.8 338.4L150 337.9L151.3 337.5L152.6 337L153.9 336.6L155.2 336.1L156.4 335.7L157.7 335.3L159 334.8L160.3 334.4L161.5 334L162.8 333.6L164.1 333.2L165.4 332.8L166.6 332.4L167.9 332L169.2 331.6L170.5 331.3L171.7 330.9L173 330.5L174.3 330.2L175.6 329.8L176.8 329.5L178.1 329.1L179.4 328.8L180.7 328.4L182 328.1L183.2 327.7L184.5 327.4L185.8 327.1L187.1 326.7L188.3 326.4L189.6 326.1L190.9 325.8L192.2 325.5L193.4 325.2L194.7 324.9L196 324.6L197.3 324.3L198.5 324L199.8 323.7L201.1 323.4L202.4 323.1L203.6 322.8L204.9 322.5L206.2 322.2L207.5 321.9L208.7 321.7L210 321.4L211.3 321.1L212.6 320.9L213.9 320.6L215.1 320.3L216.4 320.1L217.7 319.8L219 319.5L220.2 319.3L221.5 319L222.8 318.8L224.1 318.5L225.3 318.3L226.6 318L227.9 317.8L229.2 317.6L230.4 317.3L231.7 317.1L233 316.8L234.3 316.6L235.5 316.4L236.8 316.1L238.1 315.9L239.4 315.7L240.7 315.5L241.9 315.2L243.2 315L244.5 314.8L245.8 314.6L247 314.3L248.3 314.1L249.6 313.9L250.9 313.7L252.1 313.5L253.4 313.3L254.7 313.1L256 312.9L257.2 312.7L258.5 312.4L259.8 312.2L261.1 312L262.3 311.8L263.6 311.6L264.9 311.4L266.2 311.2L267.4 311L268.7 310.9L270 310.7" class="lb none"/>
+<path d="M330 366.5H570M450 273V460" class="lx none"/>
+<path d="M370 366.5v5" class="lx"/>
+<text x="370" y="384.5" class="mid sm mu">−π</text>
+<path d="M530 366.5v5" class="lx"/>
+<text x="530" y="384.5" class="mid sm mu">π</text>
+<text x="450" y="263" class="mid b">sin x (solid), cos x (dashed)</text>
+<path d="M330 314.6L332.7 314.8L335.3 315.7L338 317.1L340.7 319L343.3 321.5L346 324.5L348.7 327.9L351.3 331.7L354 336L356.7 340.5L359.3 345.4L362 350.4L364.7 355.7L367.3 361.1L370 366.5L372.7 371.9L375.3 377.3L378 382.6L380.7 387.6L383.3 392.5L386 397L388.7 401.3L391.3 405.1L394 408.5L396.7 411.5L399.3 414L402 415.9L404.7 417.3L407.3 418.2L410 418.4L412.7 418.2L415.3 417.3L418 415.9L420.7 414L423.3 411.5L426 408.5L428.7 405.1L431.3 401.3L434 397L436.7 392.5L439.3 387.6L442 382.6L444.7 377.3L447.3 371.9L450 366.5L452.7 361.1L455.3 355.7L458 350.4L460.7 345.4L463.3 340.5L466 336L468.7 331.7L471.3 327.9L474 324.5L476.7 321.5L479.3 319L482 317.1L484.7 315.7L487.3 314.8L490 314.6L492.7 314.8L495.3 315.7L498 317.1L500.7 319L503.3 321.5L506 324.5L508.7 327.9L511.3 331.7L514 336L516.7 340.5L519.3 345.4L522 350.4L524.7 355.7L527.3 361.1L530 366.5L532.7 371.9L535.3 377.3L538 382.6L540.7 387.6L543.3 392.5L546 397L548.7 401.3L551.3 405.1L554 408.5L556.7 411.5L559.3 414L562 415.9L564.7 417.3L567.3 418.2L570 418.4" class="lb none"/>
+<path d="M330 366.5L332.7 371.9L335.3 377.3L338 382.6L340.7 387.6L343.3 392.5L346 397L348.7 401.3L351.3 405.1L354 408.5L356.7 411.5L359.3 414L362 415.9L364.7 417.3L367.3 418.2L370 418.4L372.7 418.2L375.3 417.3L378 415.9L380.7 414L383.3 411.5L386 408.5L388.7 405.1L391.3 401.3L394 397L396.7 392.5L399.3 387.6L402 382.6L404.7 377.3L407.3 371.9L410 366.5L412.7 361.1L415.3 355.7L418 350.4L420.7 345.4L423.3 340.5L426 336L428.7 331.7L431.3 327.9L434 324.5L436.7 321.5L439.3 319L442 317.1L444.7 315.7L447.3 314.8L450 314.6L452.7 314.8L455.3 315.7L458 317.1L460.7 319L463.3 321.5L466 324.5L468.7 327.9L471.3 331.7L474 336L476.7 340.5L479.3 345.4L482 350.4L484.7 355.7L487.3 361.1L490 366.5L492.7 371.9L495.3 377.3L498 382.6L500.7 387.6L503.3 392.5L506 397L508.7 401.3L511.3 405.1L514 408.5L516.7 411.5L519.3 414L522 415.9L524.7 417.3L527.3 418.2L530 418.4L532.7 418.2L535.3 417.3L538 415.9L540.7 414L543.3 411.5L546 408.5L548.7 405.1L551.3 401.3L554 397L556.7 392.5L559.3 387.6L562 382.6L564.7 377.3L567.3 371.9L570 366.5" class="lt dash none"/>
+<path d="M630 422.6H870M750 273V460" class="lx none"/>
+<path d="M710 422.6v5" class="lx"/>
+<text x="710" y="440.6" class="mid sm mu">−1</text>
+<path d="M790 422.6v5" class="lx"/>
+<text x="790" y="440.6" class="mid sm mu">1</text>
+<text x="750" y="263" class="mid b">Absolute value: |x|</text>
+<path d="M630 310.4L632 312.3L634 314.1L636 316L638 317.9L640 319.8L642 321.6L644 323.5L646 325.4L648 327.2L650 329.1L652 331L654 332.8L656 334.7L658 336.6L660 338.4L662 340.3L664 342.2L666 344.1L668 345.9L670 347.8L672 349.7L674 351.5L676 353.4L678 355.3L680 357.1L682 359L684 360.9L686 362.8L688 364.6L690 366.5L692 368.4L694 370.2L696 372.1L698 374L700 375.9L702 377.7L704 379.6L706 381.5L708 383.3L710 385.2L712 387.1L714 388.9L716 390.8L718 392.7L720 394.6L722 396.4L724 398.3L726 400.2L728 402L730 403.9L732 405.8L734 407.6L736 409.5L738 411.4L740 413.2L742 415.1L744 417L746 418.9L748 420.7L750 422.6L752 420.7L754 418.9L756 417L758 415.1L760 413.2L762 411.4L764 409.5L766 407.6L768 405.8L770 403.9L772 402L774 400.2L776 398.3L778 396.4L780 394.6L782 392.7L784 390.8L786 388.9L788 387.1L790 385.2L792 383.3L794 381.5L796 379.6L798 377.7L800 375.9L802 374L804 372.1L806 370.2L808 368.4L810 366.5L812 364.6L814 362.8L816 360.9L818 359L820 357.1L822 355.3L824 353.4L826 351.5L828 349.7L830 347.8L832 345.9L834 344.1L836 342.2L838 340.3L840 338.4L842 336.6L844 334.7L846 332.8L848 331L850 329.1L852 327.2L854 325.4L856 323.5L858 321.6L860 319.8L862 317.9L864 316L866 314.1L868 312.3L870 310.4" class="lb none"/>
+</svg></div>
+<figcaption>Look for three things in each graph: where it is defined, what heights it reaches, and whether it repeats.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>p(x) = a<sub>n</sub>x<sup>n</sup> + … + a₁x + a₀,   a<sub>n</sub> <span class="ne">≠</span> 0</div>
+<div>r(x) = <span class="frac"><span>p(x)</span><span>q(x)</span></span>,   where q(x) <span class="ne">≠</span> 0</div>
+</div>
+<p class="inwords"><b>In words:</b> A polynomial adds multiples of powers. A rational function divides two polynomials, away from the zeros of the denominator.</p>
+<div class="formula">
+<div>e<sup>a + b</sup> = e<sup>a</sup> · e<sup>b</sup>  for all a, b</div>
+<div>ln(ab) = ln a + ln b  for a, b &gt; 0</div>
+<div>ln(e<sup>x</sup>) = x  for all x,   e<sup>ln x</sup> = x  for x &gt; 0</div>
+</div>
+<p class="inwords"><b>In words:</b> Exponentials turn sums into products. Logarithms turn products into sums, and the two undo each other.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Family</th><th scope="col">Natural domain</th><th scope="col">Range</th></tr></thead><tbody>
+<tr><th scope="row">x<sup>n</sup>, n odd (n ≥ 1)</th><td>ℝ</td><td>ℝ</td></tr>
+<tr><th scope="row">x<sup>n</sup>, n even (n ≥ 2)</th><td>ℝ</td><td>[0, ∞)</td></tr>
+<tr><th scope="row">1/x</th><td>x <span class="ne">≠</span> 0</td><td>y <span class="ne">≠</span> 0</td></tr>
+<tr><th scope="row">e<sup>x</sup></th><td>ℝ</td><td>(0, ∞)</td></tr>
+<tr><th scope="row">ln x</th><td>(0, ∞)</td><td>ℝ</td></tr>
+<tr><th scope="row">sin x, cos x</th><td>ℝ</td><td>[−1, 1]</td></tr>
+<tr><th scope="row">tan x</th><td>x <span class="ne">≠</span> π/2 + kπ, k an integer</td><td>ℝ</td></tr>
+<tr><th scope="row">|x|</th><td>ℝ</td><td>[0, ∞)</td></tr>
+</tbody></table></div>
+<p>sin and cos have period 2π, and tan has period π. For a &gt; 0, a<sup>x</sup> means e<sup>x ln a</sup>.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find the natural domain of r(x) = <span class="frac"><span>x<sup>2</sup> − 4</span><span>x<sup>2</sup> − x − 2</span></span>, then simplify it. What happens at each excluded point?</p>
+<ol class="steps">
+<li>Factor the denominator: x<sup>2</sup> − x − 2 = (x − 2)(x + 1). It is zero at x = 2 and x = −1.</li>
+<li>So the domain is every real x except −1 and 2.</li>
+<li>Factor the top and cancel: r(x) = <span class="frac"><span>(x − 2)(x + 2)</span><span>(x − 2)(x + 1)</span></span> = <span class="frac"><span>x + 2</span><span>x + 1</span></span>, still with x <span class="ne">≠</span> 2.</li>
+<li>Near x = 2 the values approach <span class="frac"><span>4</span><span>3</span></span>. The graph has one missing point there, a hole.</li>
+<li>Near x = −1 the top approaches 1 and the bottom approaches 0. The graph shoots off, so x = −1 is a vertical asymptote.</li>
+</ol>
+<p class="answer">The domain is all real x except −1 and 2. There is a hole at (2, 4/3) and a vertical asymptote at x = −1.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Power x<sup>n</sup></b><p>The variable is in the base. At x = 10, x<sup>2</sup> = 100.</p></div><div><b>Exponential a<sup>x</sup></b><p>The variable is in the exponent. At x = 10, 2<sup>x</sup> = 1024.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Solve 2<sup>x</sup> = 10.</p>
+<details class="reveal"><summary>Show answer</summary><p>Take logarithms: x ln 2 = ln 10. So x = <span class="frac"><span>ln 10</span><span>ln 2</span></span> ≈ 3.3219.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="activations">
+<header class="topic-head"><span class="num">1.7</span><h2>Sigmoid, ReLU &amp; Softplus</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A dimmer switch turns smoothly from off to on. A one-way valve stays shut, then opens in proportion to the pressure. Neural networks use both kinds of switch millions of times.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The sigmoid squeezes any number into the open interval (0, 1). ReLU cuts negatives to 0 and leaves positives alone. Softplus is a smooth version of ReLU.</p>
+<p>Sigmoid and softplus have no corners. ReLU has one corner, at 0. That corner will matter in Module 2.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 720 280" style="min-width:620px" role="img" aria-label="Left: the sigmoid climbs from 0 toward 1 and passes one half at 0. Right: ReLU is flat, then climbs with slope 1. Softplus is a smooth curve just above it.">
+<path d="M40 221.6H340M190 42V245" class="lx none"/>
+<path d="M90 221.6v5" class="lx"/>
+<text x="90" y="239.6" class="mid sm mu">−4</text>
+<path d="M140 221.6v5" class="lx"/>
+<text x="140" y="239.6" class="mid sm mu">−2</text>
+<path d="M240 221.6v5" class="lx"/>
+<text x="240" y="239.6" class="mid sm mu">2</text>
+<path d="M290 221.6v5" class="lx"/>
+<text x="290" y="239.6" class="mid sm mu">4</text>
+<path d="M190 143.5h-5" class="lx"/>
+<text x="182" y="147.5" class="end sm mu">0.5</text>
+<path d="M190 65.4h-5" class="lx"/>
+<text x="182" y="69.4" class="end sm mu">1</text>
+<text x="190" y="32" class="mid b">Sigmoid σ(x)</text>
+<path d="M40 221.2L43.3 221.1L46.7 221.1L50 221L53.3 220.9L56.7 220.8L60 220.7L63.3 220.6L66.7 220.5L70 220.3L73.3 220.1L76.7 219.9L80 219.7L83.3 219.4L86.7 219.1L90 218.8L93.3 218.4L96.7 217.9L100 217.4L103.3 216.8L106.7 216.2L110 215.5L113.3 214.6L116.7 213.7L120 212.6L123.3 211.4L126.7 210.1L130 208.6L133.3 206.9L136.7 205L140 203L143.3 200.7L146.7 198.1L150 195.3L153.3 192.3L156.7 189L160 185.4L163.3 181.6L166.7 177.5L170 173.2L173.3 168.6L176.7 163.8L180 158.9L183.3 153.8L186.7 148.7L190 143.5L193.3 138.3L196.7 133.2L200 128.1L203.3 123.2L206.7 118.4L210 113.8L213.3 109.5L216.7 105.4L220 101.6L223.3 98L226.7 94.7L230 91.7L233.3 88.9L236.7 86.3L240 84L243.3 82L246.7 80.1L250 78.4L253.3 76.9L256.7 75.6L260 74.4L263.3 73.3L266.7 72.4L270 71.5L273.3 70.8L276.7 70.2L280 69.6L283.3 69.1L286.7 68.6L290 68.2L293.3 67.9L296.7 67.6L300 67.3L303.3 67.1L306.7 66.9L310 66.7L313.3 66.5L316.7 66.4L320 66.3L323.3 66.2L326.7 66.1L330 66L333.3 65.9L336.7 65.9L340 65.8" class="lb none"/>
+<path d="M190 65.4L340 65.4" class="lx dash"/>
+<circle cx="190" cy="143.5" r="4" class="fa"/>
+<path d="M395 221.5H700M547.5 42V245" class="lx none"/>
+<path d="M471.2 221.5v5" class="lx"/>
+<text x="471.2" y="239.5" class="mid sm mu">−2</text>
+<path d="M623.8 221.5v5" class="lx"/>
+<text x="623.8" y="239.5" class="mid sm mu">2</text>
+<path d="M547.5 136h-5" class="lx"/>
+<text x="539.5" y="140" class="end sm mu">2</text>
+<path d="M547.5 50.5h-5" class="lx"/>
+<text x="539.5" y="54.5" class="end sm mu">4</text>
+<text x="547.5" y="32" class="mid b">ReLU (solid), softplus (dashed)</text>
+<path d="M395 221.5L396.9 221.5L398.8 221.5L400.7 221.5L402.6 221.5L404.5 221.5L406.4 221.5L408.3 221.5L410.2 221.5L412.2 221.5L414.1 221.5L416 221.5L417.9 221.5L419.8 221.5L421.7 221.5L423.6 221.5L425.5 221.5L427.4 221.5L429.3 221.5L431.2 221.5L433.1 221.5L435 221.5L436.9 221.5L438.8 221.5L440.8 221.5L442.7 221.5L444.6 221.5L446.5 221.5L448.4 221.5L450.3 221.5L452.2 221.5L454.1 221.5L456 221.5L457.9 221.5L459.8 221.5L461.7 221.5L463.6 221.5L465.5 221.5L467.4 221.5L469.3 221.5L471.2 221.5L473.2 221.5L475.1 221.5L477 221.5L478.9 221.5L480.8 221.5L482.7 221.5L484.6 221.5L486.5 221.5L488.4 221.5L490.3 221.5L492.2 221.5L494.1 221.5L496 221.5L497.9 221.5L499.8 221.5L501.8 221.5L503.7 221.5L505.6 221.5L507.5 221.5L509.4 221.5L511.3 221.5L513.2 221.5L515.1 221.5L517 221.5L518.9 221.5L520.8 221.5L522.7 221.5L524.6 221.5L526.5 221.5L528.4 221.5L530.3 221.5L532.2 221.5L534.2 221.5L536.1 221.5L538 221.5L539.9 221.5L541.8 221.5L543.7 221.5L545.6 221.5L547.5 221.5L549.4 219.4L551.3 217.2L553.2 215.1L555.1 212.9L557 210.8L558.9 208.7L560.8 206.5L562.8 204.4L564.7 202.3L566.6 200.1L568.5 198L570.4 195.9L572.3 193.7L574.2 191.6L576.1 189.4L578 187.3L579.9 185.2L581.8 183L583.7 180.9L585.6 178.8L587.5 176.6L589.4 174.5L591.3 172.3L593.2 170.2L595.2 168.1L597.1 165.9L599 163.8L600.9 161.7L602.8 159.5L604.7 157.4L606.6 155.3L608.5 153.1L610.4 151L612.3 148.8L614.2 146.7L616.1 144.6L618 142.4L619.9 140.3L621.8 138.2L623.8 136L625.7 133.9L627.6 131.7L629.5 129.6L631.4 127.5L633.3 125.3L635.2 123.2L637.1 121.1L639 118.9L640.9 116.8L642.8 114.7L644.7 112.5L646.6 110.4L648.5 108.2L650.4 106.1L652.3 104L654.2 101.8L656.2 99.7L658.1 97.6L660 95.4L661.9 93.3L663.8 91.1L665.7 89L667.6 86.9L669.5 84.7L671.4 82.6L673.3 80.5L675.2 78.3L677.1 76.2L679 74.1L680.9 71.9L682.8 69.8L684.8 67.6L686.7 65.5L688.6 63.4L690.5 61.2L692.4 59.1L694.3 57L696.2 54.8L698.1 52.7L700 50.5" class="lb none"/>
+<path d="M395 220.7L398.4 220.6L401.8 220.6L405.2 220.5L408.6 220.4L411.9 220.3L415.3 220.2L418.7 220.1L422.1 219.9L425.5 219.8L428.9 219.6L432.3 219.5L435.7 219.3L439.1 219.1L442.4 218.9L445.8 218.6L449.2 218.4L452.6 218.1L456 217.8L459.4 217.5L462.8 217.1L466.2 216.7L469.6 216.3L472.9 215.8L476.3 215.3L479.7 214.8L483.1 214.3L486.5 213.6L489.9 213L493.3 212.3L496.7 211.5L500.1 210.7L503.4 209.8L506.8 208.9L510.2 207.8L513.6 206.8L517 205.6L520.4 204.4L523.8 203.1L527.2 201.8L530.6 200.3L533.9 198.8L537.3 197.2L540.7 195.5L544.1 193.7L547.5 191.9L550.9 189.9L554.3 187.9L557.7 185.8L561.1 183.6L564.4 181.3L567.8 179L571.2 176.5L574.6 174L578 171.4L581.4 168.8L584.8 166.1L588.2 163.3L591.6 160.4L594.9 157.5L598.3 154.5L601.7 151.5L605.1 148.4L608.5 145.3L611.9 142.1L615.3 138.8L618.7 135.6L622.1 132.3L625.4 128.9L628.8 125.5L632.2 122.1L635.6 118.7L639 115.2L642.4 111.7L645.8 108.2L649.2 104.7L652.6 101.1L655.9 97.5L659.3 93.9L662.7 90.3L666.1 86.7L669.5 83L672.9 79.4L676.3 75.7L679.7 72L683.1 68.3L686.4 64.6L689.8 60.9L693.2 57.2L696.6 53.5L700 49.8" class="lt dash none"/>
+<path d="M547.5 221.5L547.5 191.9" class="la"/>
+<text x="539.5" y="192.5" class="end sm">gap ln 2</text>
+</svg></div>
+<figcaption>The sigmoid approaches 0 and 1 but never reaches them. Softplus stays above ReLU, and the gap is largest at 0.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>σ(x) = <span class="frac"><span>1</span><span>1 + e<sup>−x</sup></span></span>,   and   σ(−x) = 1 − σ(x)</div>
+</div>
+<p class="inwords"><b>In words:</b> A score becomes a number between 0 and 1. Opposite scores give shares that add to 1.</p>
+<div class="formula">
+<div>ReLU(x) = max(0, x)</div>
+</div>
+<p class="inwords"><b>In words:</b> Keep x if it is positive. Otherwise return 0.</p>
+<div class="formula">
+<div>softplus(x) = ln(1 + e<sup>x</sup>)</div>
+<div>softplus(x) = max(0, x) + ln(1 + e<sup>−|x|</sup>)</div>
+</div>
+<p class="inwords"><b>In words:</b> Softplus is ReLU plus a small positive correction that fades as x moves away from 0.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Function</th><th scope="col">Range</th><th scope="col">Shape</th></tr></thead><tbody>
+<tr><th scope="row">σ(x)</th><td>(0, 1)</td><td>bounded, strictly increasing</td></tr>
+<tr><th scope="row">ReLU(x)</th><td>[0, ∞)</td><td>unbounded above, non-decreasing</td></tr>
+<tr><th scope="row">softplus(x)</th><td>(0, ∞)</td><td>unbounded above, strictly increasing</td></tr>
+</tbody></table></div>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Compute all three functions at x = 2. Then find the gap between softplus and ReLU.</p>
+<ol class="steps">
+<li>e<sup>−2</sup> = 0.1353. So σ(2) = <span class="frac"><span>1</span><span>1.1353</span></span> = 0.8808.</li>
+<li>ReLU(2) = max(0, 2) = 2.</li>
+<li>e<sup>2</sup> = 7.3891. So softplus(2) = ln(8.3891) = 2.1269.</li>
+<li>The gap is 2.1269 − 2 = 0.1269. The formula agrees: ln(1 + e<sup>−2</sup>) = ln(1.1353) = 0.1269.</li>
+</ol>
+<p class="answer">σ(2) ≈ 0.8808, ReLU(2) = 2, softplus(2) ≈ 2.1269, and the gap is about 0.1269</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Sigmoid</b><p>Bounded. Large inputs all land close to 1, so it saturates.</p></div><div><b>ReLU</b><p>Not bounded above. It is not injective either, because every negative input gives 0.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Which input gives σ(x) = 0.9?</p>
+<details class="reveal"><summary>Show answer</summary><p>Solve 1 + e<sup>−x</sup> = 1/0.9. Then e<sup>−x</sup> = 1/9, so x = ln 9 ≈ 2.1972.</p></details>
+</div>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="index.html">← Course home</a><a class="btn primary" href="module-2-limits.html">Module 2 →</a></nav>
+</div>
+</main>
+</div>
+</body>
+</html>

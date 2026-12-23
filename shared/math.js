@@ -122,6 +122,19 @@
     var m = mean(a), ss = a.reduce(function (s, x) { return s + (x - m) * (x - m); }, 0);
     return Math.sqrt(ss / (population ? a.length : a.length - 1));
   }
+  /* Taylor coefficients c[k] = (kth derivative at a) / k! for 'exp', 'sin', 'cos' and 'log', where 'log' is ln(1 + x) with a > -1 */
+  function taylorCoeffs(name, a, n) {
+    var s = Math.sin(a), c = Math.cos(a), out = [];
+    for (var k = 0; k <= n; k++) {
+      if (name === 'log') out.push(k === 0 ? Math.log(1 + a) : (k % 2 ? 1 : -1) / (k * Math.pow(1 + a, k)));
+      else out.push((name === 'exp' ? Math.exp(a) : (name === 'sin' ? [s, c, -s, -c] : [c, -s, -c, s])[k % 4]) / factorial(k));
+    }
+    return out;
+  }
+  /* c[0] + c[1] u + c[2] u^2 + ... by Horner's rule */
+  function polyAt(c, u) { var r = 0; for (var k = c.length - 1; k >= 0; k--) r = r * u + c[k]; return r; }
+  /* ln(e^x + e^-x) without overflow */
+  function logTwoCosh(x) { x = Math.abs(x); return x + Math.log(1 + Math.exp(-2 * x)); }
   function fmt(x, d) {
     if (!isFinite(x)) return x > 0 ? '∞' : x < 0 ? '−∞' : '–';
     var s = x.toFixed(d === undefined ? 4 : d);
@@ -134,6 +147,7 @@
     factorial: factorial, nCr: nCr, nPr: nPr, lgamma: lgamma, erf: erf, normalPDF: normalPDF, normalCDF: normalCDF,
     normalInv: normalInv, tPDF: tPDF, tCDF: tCDF, tInv: tInv, chi2PDF: chi2PDF, chi2CDF: chi2CDF, chi2SF: chi2SF,
     chi2Inv: chi2Inv, poissonPMF: poissonPMF, binomialPMF: binomialPMF, rng: rng, gaussian: gaussian, mean: mean, sd: sd,
+    taylorCoeffs: taylorCoeffs, polyAt: polyAt, logTwoCosh: logTwoCosh,
     fmt: fmt, fmtP: fmtP
   };
 })();

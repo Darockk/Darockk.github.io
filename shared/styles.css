@@ -193,6 +193,15 @@ details.reveal > p { margin-top: .6rem; }
 .op { display: inline-flex; flex-direction: column; vertical-align: middle; align-items: center; line-height: 1; margin: 0 .22em; }
 .op i { font: normal .68em/1.25 var(--mono); }
 .op b { font: 400 1.65em/1 var(--serif); }
+.op.lim b { font: inherit; line-height: 1.25; }
+.thm { background: var(--blue-soft); border-radius: 9px; padding: 14px 18px; margin: 0 0 10px; } /* definition or theorem, conditions first */
+.thm h4 { font: 600 1.02rem/1.35 var(--serif); margin: 0 0 .45rem; }
+.thm p, .thm li { margin: 0 0 .35rem; line-height: 1.8; max-width: 68ch; }
+.thm > :last-child { margin-bottom: 0; }
+.thm ol { margin: 0 0 .35rem; padding-left: 1.6rem; }
+.math > .table-scroll { margin-bottom: 14px; }
+.goals { margin: 0; padding-left: 1.3rem; max-width: 68ch; }
+.goals li { margin-bottom: 4px; }
 .rt { display: inline-flex; align-items: stretch; vertical-align: middle; margin: 0 .1em; line-height: 1.35; }
 .rt > svg { width: .7em; height: auto; flex: none; align-self: stretch; overflow: visible; }
 .rt > svg path { fill: none; stroke: currentColor; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
@@ -255,6 +264,9 @@ svg .tb { fill: var(--blue); } svg .tt { fill: var(--teal); } svg .ta { fill: va
 .readout div { font-size: .88rem; color: var(--muted); }
 .readout b { display: block; font: 600 1.05rem/1.4 var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
 .readout .blue { color: var(--blue); } .readout .teal { color: var(--teal); } .readout .amber { color: var(--amber); }
+.banner { margin: 0 0 12px; background: var(--amber-soft); border-radius: 8px; padding: 9px 14px; font-size: .95rem; font-weight: 600; } /* widget warning */
+.banner.good { background: var(--teal-soft); }
+.banner[hidden] { display: none; }
 .tip { position: absolute; pointer-events: none; z-index: 5; background: var(--ink); color: var(--card); font: .82rem/1.4 var(--mono);
   padding: 4px 9px; border-radius: 6px; white-space: nowrap; }
 .tip[hidden] { display: none; }
@@ -351,6 +363,7 @@ svg text.on-done { fill: var(--on-accent); }
   .key > div { grid-template-columns: 76px 1fr; gap: 10px; }
   .key > div:nth-child(2) { border-top: 1px solid var(--border); }
   .inwords { padding: 0 12px; }
+  .thm { padding: 12px; }
   .ctl { flex-basis: 100%; max-width: none; }
   th, td { padding: 7px 8px; }
   .formula { padding: 10px 12px; font-size: .98rem; }
@@ -378,7 +391,7 @@ svg text.on-done { fill: var(--on-accent); }
   main { padding: 0; }
   .wrap, .home main .wrap { max-width: none; }
   .card { border: 0; border-top: 1px solid #999; border-radius: 0; box-shadow: none; padding: 14px 0; }
-  .part.confuse, .part.check, .versus > div, .sym > div, .formula, .answer, .widget, .svg-scroll, table, .steps li { break-inside: avoid; }
+  .part.confuse, .part.check, .thm, .versus > div, .sym > div, .formula, .answer, .widget, .svg-scroll, table, .steps li { break-inside: avoid; }
   .formula, .topic-head { break-after: avoid; }
   .answer, figcaption { break-before: avoid; }
   p { orphans: 3; widows: 3; }

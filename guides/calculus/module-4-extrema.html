@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: Maxima &amp; Minima | Calculus and Optimization</title>
+<meta name="description" content="Local and global extrema, the Extreme Value Theorem, critical points, derivative tests and the closed-interval method.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="4">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Calculus and Optimization</a> / Module 4 of 5</p>
+<h1>Maxima &amp; Minima</h1>
+<p class="lede">Where is the highest point, and where is the lowest? First make sure they exist. Then list the suspects, and test each one.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card">
+<h2 style="margin-bottom:.6rem">What you will learn</h2>
+<ul class="goals">
+<li>Separate local from global extrema, and strict from non-strict ones.</li>
+<li>Say when the Extreme Value Theorem applies, and what breaks without it.</li>
+<li>Find every critical point, including those where no derivative exists.</li>
+<li>Choose among the first, second and higher-order derivative tests.</li>
+<li>Keep stationary, critical and inflection points apart.</li>
+<li>Find global extrema on a closed interval.</li>
+</ul>
+</section>
+<section class="card topic" id="extrema">
+<header class="topic-head"><span class="num">4.1</span><h2>Local &amp; Global Extrema</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Your school’s fastest runner wins every race in town. At the national finals the same runner comes tenth. “Best” means nothing until you say: best among whom?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A local extremum beats its neighbors. A global extremum beats everyone in the domain. Every global extremum is also local, because beating everyone includes beating the neighbors.</p>
+<p>Keep two questions apart. Where is the lowest point, and how low is it? The first answer is an x. The second is a height.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 290" role="img" aria-label="The graph of x to the fourth minus 2 x squared. Two equal lowest points at minus 1 and 1, and a local peak at 0.">
+<path d="M60 180H600M330 16V262" class="lx none"/>
+<path d="M187.9 180v5" class="lx"/>
+<text x="187.9" y="198" class="mid sm mu">−1</text>
+<path d="M472.1 180v5" class="lx"/>
+<text x="472.1" y="198" class="mid sm mu">1</text>
+<path d="M330 128.8h-5" class="lx"/>
+<text x="322" y="132.8" class="end sm mu">1</text>
+<path d="M330 77.5h-5" class="lx"/>
+<text x="322" y="81.5" class="end sm mu">2</text>
+<path d="M330 26.3h-5" class="lx"/>
+<text x="322" y="30.3" class="end sm mu">3</text>
+<path d="M82.5 19.3L87 41.5L91.5 62.1L96 81.1L100.5 98.7L105 114.9L109.5 129.7L114 143.2L118.5 155.6L123 166.7L127.5 176.8L132 185.8L136.5 193.9L141 201L145.5 207.2L150 212.5L154.5 217.1L159 221L163.5 224.1L168 226.6L172.5 228.6L177 230L181.5 230.8L186 231.2L190.5 231.2L195 230.8L199.5 230L204 228.9L208.5 227.5L213 225.9L217.5 224.1L222 222.1L226.5 220L231 217.7L235.5 215.3L240 212.9L244.5 210.4L249 207.9L253.5 205.4L258 202.9L262.5 200.5L267 198.2L271.5 195.9L276 193.7L280.5 191.7L285 189.8L289.5 188L294 186.4L298.5 184.9L303 183.6L307.5 182.5L312 181.6L316.5 180.9L321 180.4L325.5 180.1L330 180L334.5 180.1L339 180.4L343.5 180.9L348 181.6L352.5 182.5L357 183.6L361.5 184.9L366 186.4L370.5 188L375 189.8L379.5 191.7L384 193.7L388.5 195.9L393 198.2L397.5 200.5L402 202.9L406.5 205.4L411 207.9L415.5 210.4L420 212.9L424.5 215.3L429 217.7L433.5 220L438 222.1L442.5 224.1L447 225.9L451.5 227.5L456 228.9L460.5 230L465 230.8L469.5 231.2L474 231.2L478.5 230.8L483 230L487.5 228.6L492 226.6L496.5 224.1L501 221L505.5 217.1L510 212.5L514.5 207.2L519 201L523.5 193.9L528 185.8L532.5 176.8L537 166.7L541.5 155.6L546 143.2L550.5 129.7L555 114.9L559.5 98.7L564 81.1L568.5 62.1L573 41.5L577.5 19.3" class="lb none"/>
+<circle cx="187.9" cy="231.2" r="6" class="ft"/>
+<circle cx="472.1" cy="231.2" r="6" class="ft"/>
+<circle cx="330" cy="180" r="6" class="fb"/>
+<text x="187.9" y="255.2" class="mid sm b">global min, value −1</text>
+<text x="472.1" y="255.2" class="mid sm b">global min, value −1</text>
+<text x="339" y="168" class="sm b">local max, value 0</text>
+<text x="560.4" y="38.7" class="end sm mu">no global max</text>
+</svg></div>
+<figcaption>Two different inputs share the lowest height. The graph climbs forever on both sides, so nothing is highest.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Definition: global (absolute) extremum at c ∈ D</h4>
+<p><b>Minimum:</b> f(c) ≤ f(x) for <strong>every</strong> x ∈ D.</p>
+<p><b>Maximum:</b> f(c) ≥ f(x) for <strong>every</strong> x ∈ D.</p>
+</div>
+<div class="thm">
+<h4>Definition: local (relative) extremum at c ∈ D</h4>
+<p><b>Minimum:</b> there is a δ &gt; 0 with f(c) ≤ f(x) for every x ∈ D such that |x − c| &lt; δ.</p>
+<p><b>Maximum:</b> the same with ≥.</p>
+<p><b>Strict:</b> f(c) &lt; f(x), or f(c) &gt; f(x), whenever x <span class="ne">≠</span> c. So ties are not allowed.</p>
+</div>
+<p class="inwords"><b>In words:</b> Local means the best within some small window. Global means the best in the whole domain.</p>
+<dl class="sym">
+<div><dt>extremum</dt><dd>A maximum or a minimum. The plural is extrema.</dd></div>
+<div><dt>δ</dt><dd>The half-width of the window. Any positive size will do.</dd></div>
+</dl>
+<p>This definition lets an endpoint of D be a local extremum, because the window only looks inside D. Some books do not count endpoints.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find all extrema of f(x) = x<sup>4</sup> − 2x<sup>2</sup> on ℝ, using algebra only.</p>
+<ol class="steps">
+<li>Complete the square: x<sup>4</sup> − 2x<sup>2</sup> = (x<sup>2</sup> − 1)<sup>2</sup> − 1.</li>
+<li>A square is at least 0, so f(x) ≥ −1. Equality needs x<sup>2</sup> = 1, so x = −1 or x = 1.</li>
+<li>So −1 is the global minimum value. It is reached twice, so neither point is a strict global minimum. Each is a strict local one.</li>
+<li>Near 0: f(x) = x<sup>2</sup>(x<sup>2</sup> − 2) &lt; 0 when 0 &lt; |x| &lt; <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2</span></span>. And f(0) = 0. So 0 is a strict local maximum.</li>
+<li>It is not global: f(2) = 16 − 8 = 8 &gt; 0. In fact f grows without bound, so there is no global maximum.</li>
+</ol>
+<p class="answer">The global minimum value is −1, at x = −1 and x = 1. There is a local maximum value 0 at x = 0, and no global maximum.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Minimum value</b><p>A height on the vertical axis. Here it is −1.</p></div><div><b>Minimizer</b><p>The input where that height occurs. Here there are two: −1 and 1.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Let f(x) = 5 for every real x. Which points are global minima? Which are strict?</p>
+<details class="reveal"><summary>Show answer</summary><p>Every point is a global minimum, and a global maximum too. None is strict, because every other point ties with it.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="extreme-value">
+<header class="topic-head"><span class="num">4.2</span><h2>Extreme Value Theorem</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You walk along a fenced path from one post to another without jumping. Somewhere on that walk you stood at your highest point. Remove the end posts, or allow a jump, and that promise is gone.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Before you search for a maximum, ask whether one exists. The Extreme Value Theorem gives a clean guarantee under two conditions.</p>
+<p>The function must be continuous. The interval must be closed and bounded, so it includes both ends and does not run to infinity. Drop one condition and the guarantee disappears.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 250" style="min-width:760px" role="img" aria-label="Three graphs with no maximum. The first leaves out its endpoints, the second drops at the end, the third runs on forever.">
+<path d="M30 193.8H270M64.3 40V215" class="lx none"/>
+<path d="M201.4 193.8v5" class="lx"/>
+<text x="201.4" y="211.8" class="mid sm mu">1</text>
+<path d="M64.3 87.7h-5" class="lx"/>
+<text x="56.3" y="91.7" class="end sm mu">1</text>
+<text x="150" y="30" class="mid b">Not closed: x on (0, 1)</text>
+<path d="M64.3 193.8L65.8 192.6L67.3 191.4L68.9 190.3L70.4 189.1L71.9 187.9L73.4 186.7L75 185.5L76.5 184.4L78 183.2L79.5 182L81 180.8L82.6 179.6L84.1 178.5L85.6 177.3L87.1 176.1L88.7 174.9L90.2 173.8L91.7 172.6L93.2 171.4L94.8 170.2L96.3 169L97.8 167.9L99.3 166.7L100.9 165.5L102.4 164.3L103.9 163.1L105.4 162L107 160.8L108.5 159.6L110 158.4L111.5 157.3L113 156.1L114.6 154.9L116.1 153.7L117.6 152.5L119.1 151.4L120.7 150.2L122.2 149L123.7 147.8L125.2 146.6L126.8 145.5L128.3 144.3L129.8 143.1L131.3 141.9L132.9 140.8L134.4 139.6L135.9 138.4L137.4 137.2L139 136L140.5 134.9L142 133.7L143.5 132.5L145 131.3L146.6 130.2L148.1 129L149.6 127.8L151.1 126.6L152.7 125.4L154.2 124.3L155.7 123.1L157.2 121.9L158.8 120.7L160.3 119.5L161.8 118.4L163.3 117.2L164.9 116L166.4 114.8L167.9 113.7L169.4 112.5L171 111.3L172.5 110.1L174 108.9L175.5 107.8L177 106.6L178.6 105.4L180.1 104.2L181.6 103L183.1 101.9L184.7 100.7L186.2 99.5L187.7 98.3L189.2 97.2L190.8 96L192.3 94.8L193.8 93.6L195.3 92.4L196.9 91.3L198.4 90.1L199.9 88.9L201.4 87.7" class="lb none"/>
+<circle cx="64.3" cy="193.8" r="5" class="fc lb"/>
+<circle cx="201.4" cy="87.7" r="5" class="fc lb"/>
+<path d="M330 193.8H570M364.3 40V215" class="lx none"/>
+<path d="M501.4 193.8v5" class="lx"/>
+<text x="501.4" y="211.8" class="mid sm mu">1</text>
+<path d="M364.3 87.7h-5" class="lx"/>
+<text x="356.3" y="91.7" class="end sm mu">1</text>
+<text x="450" y="30" class="mid b">Not continuous on [0, 1]</text>
+<path d="M364.3 193.8L365.8 192.6L367.3 191.4L368.9 190.3L370.4 189.1L371.9 187.9L373.4 186.7L375 185.5L376.5 184.4L378 183.2L379.5 182L381 180.8L382.6 179.6L384.1 178.5L385.6 177.3L387.1 176.1L388.7 174.9L390.2 173.8L391.7 172.6L393.2 171.4L394.8 170.2L396.3 169L397.8 167.9L399.3 166.7L400.9 165.5L402.4 164.3L403.9 163.1L405.4 162L407 160.8L408.5 159.6L410 158.4L411.5 157.3L413 156.1L414.6 154.9L416.1 153.7L417.6 152.5L419.1 151.4L420.7 150.2L422.2 149L423.7 147.8L425.2 146.6L426.8 145.5L428.3 144.3L429.8 143.1L431.3 141.9L432.9 140.8L434.4 139.6L435.9 138.4L437.4 137.2L439 136L440.5 134.9L442 133.7L443.5 132.5L445 131.3L446.6 130.2L448.1 129L449.6 127.8L451.1 126.6L452.7 125.4L454.2 124.3L455.7 123.1L457.2 121.9L458.8 120.7L460.3 119.5L461.8 118.4L463.3 117.2L464.9 116L466.4 114.8L467.9 113.7L469.4 112.5L471 111.3L472.5 110.1L474 108.9L475.5 107.8L477 106.6L478.6 105.4L480.1 104.2L481.6 103L483.1 101.9L484.7 100.7L486.2 99.5L487.7 98.3L489.2 97.2L490.8 96L492.3 94.8L493.8 93.6L495.3 92.4L496.9 91.3L498.4 90.1L499.9 88.9L501.4 87.7" class="lb none"/>
+<circle cx="364.3" cy="193.8" r="5" class="fb"/>
+<circle cx="501.4" cy="87.7" r="5" class="fc lb"/>
+<circle cx="501.4" cy="193.8" r="5" class="fb"/>
+<path d="M630 198.3H870M651.8 40V215" class="lx none"/>
+<path d="M706.4 198.3v5" class="lx"/>
+<text x="706.4" y="216.3" class="mid sm mu">1</text>
+<path d="M760.9 198.3v5" class="lx"/>
+<text x="760.9" y="216.3" class="mid sm mu">2</text>
+<path d="M815.5 198.3v5" class="lx"/>
+<text x="815.5" y="216.3" class="mid sm mu">3</text>
+<path d="M651.8 156.7h-5" class="lx"/>
+<text x="643.8" y="160.7" class="end sm mu">1</text>
+<path d="M651.8 115h-5" class="lx"/>
+<text x="643.8" y="119" class="end sm mu">2</text>
+<path d="M651.8 73.3h-5" class="lx"/>
+<text x="643.8" y="77.3" class="end sm mu">3</text>
+<text x="750" y="30" class="mid b">Not bounded: x on [0, ∞)</text>
+<path d="M651.8 198.3L654.1 196.6L656.3 194.9L658.5 193.2L660.8 191.5L663 189.8L665.3 188.1L667.5 186.3L669.8 184.6L672 182.9L674.2 181.2L676.5 179.5L678.7 177.8L681 176.1L683.2 174.4L685.5 172.6L687.7 170.9L689.9 169.2L692.2 167.5L694.4 165.8L696.7 164.1L698.9 162.4L701.2 160.6L703.4 158.9L705.6 157.2L707.9 155.5L710.1 153.8L712.4 152.1L714.6 150.4L716.8 148.7L719.1 146.9L721.3 145.2L723.6 143.5L725.8 141.8L728.1 140.1L730.3 138.4L732.5 136.7L734.8 135L737 133.2L739.3 131.5L741.5 129.8L743.8 128.1L746 126.4L748.2 124.7L750.5 123L752.7 121.2L755 119.5L757.2 117.8L759.5 116.1L761.7 114.4L763.9 112.7L766.2 111L768.4 109.3L770.7 107.5L772.9 105.8L775.2 104.1L777.4 102.4L779.6 100.7L781.9 99L784.1 97.3L786.4 95.6L788.6 93.8L790.8 92.1L793.1 90.4L795.3 88.7L797.6 87L799.8 85.3L802.1 83.6L804.3 81.9L806.5 80.1L808.8 78.4L811 76.7L813.3 75L815.5 73.3L817.8 71.6L820 69.9L822.2 68.1L824.5 66.4L826.7 64.7L829 63L831.2 61.3L833.5 59.6L835.7 57.9L837.9 56.2L840.2 54.4L842.4 52.7L844.7 51L846.9 49.3L849.2 47.6L851.4 45.9L853.6 44.2" class="lb none"/>
+<circle cx="651.8" cy="198.3" r="5" class="fb"/>
+<text x="855.6" y="50.2" class="sm b">→</text>
+<text x="450" y="242" class="mid sm mu">In each picture, name any height on the graph and there is a higher one.</text>
+</svg></div>
+<figcaption>Each graph breaks one condition. In the first two, heights get as close to 1 as you like but never reach it. The third climbs forever.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Extreme Value Theorem (EVT)</h4>
+<p><b>If</b> f is <strong>continuous</strong> on a <strong>closed and bounded</strong> interval [a, b],</p>
+<p><b>then</b> f attains a global maximum and a global minimum on [a, b]. That is, there are points c and d in [a, b] with f(c) ≤ f(x) ≤ f(d) for every x in [a, b].</p>
+</div>
+<p class="inwords"><b>In words:</b> No breaks, both ends included, finite length: then a highest point and a lowest point must exist.</p>
+<dl class="sym">
+<div><dt>attains</dt><dd>The extreme height is really reached at some x, not only approached.</dd></div>
+<div><dt>closed</dt><dd>The ends a and b belong to the interval.</dd></div>
+<div><dt>bounded</dt><dd>The interval has finite length.</dd></div>
+</dl>
+<p>In the middle picture, f(x) = x for 0 ≤ x &lt; 1 and f(1) = 0. The interval is fine, but the jump at 1 removes the maximum.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Use the EVT for f(x) = x<sup>2</sup> − 2x on [0, 3]. Then find both extrema by completing the square.</p>
+<ol class="steps">
+<li>f is a polynomial, so it is continuous. [0, 3] is closed and bounded. So both extrema exist.</li>
+<li>Complete the square: f(x) = (x − 1)<sup>2</sup> − 1.</li>
+<li>The square is smallest, 0, at x = 1. So the minimum value is −1.</li>
+<li>On [0, 3], the distance from 1 is largest at x = 3. There f(3) = 4 − 1 = 3.</li>
+</ol>
+<p class="answer">The global minimum value is −1 at x = 1, and the global maximum value is 3 at x = 3</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>What the EVT promises</b><p>If both conditions hold, a global maximum and a global minimum exist.</p></div><div><b>What it does not say</b><p>It does not say that extrema are impossible once a condition is broken. x<sup>2</sup> on all of ℝ still has a minimum at 0.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Does f(x) = 1/x attain a maximum and a minimum on (0, 1]?</p>
+<details class="reveal"><summary>Show answer</summary><p>Minimum: yes, f(1) = 1. Maximum: no, because f grows without bound near 0. The interval is not closed, so the EVT promised nothing.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="critical-points">
+<header class="topic-head"><span class="num">4.3</span><h2>Critical Points &amp; Fermat’s Theorem</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You lost your keys on the way home. You do not search the whole city. You list the few places where you stopped, and you check those. Critical points are that list.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>At a smooth peak or valley, the tangent is level. So an interior extremum can hide in only two kinds of place: where the slope is 0, or where the slope does not exist.</p>
+<p>The list is a list of suspects, not of winners. Some critical points turn out to be nothing at all.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 310" role="img" aria-label="The graph of x to the two thirds times x minus 5. It has a sharp peak at 0 and a smooth valley at x = 2.">
+<path d="M60 103.7H600M195 16V290" class="lx none"/>
+<path d="M127.5 103.7v5" class="lx"/>
+<text x="127.5" y="121.7" class="mid sm mu">−1</text>
+<path d="M330 103.7v5" class="lx"/>
+<text x="330" y="121.7" class="mid sm mu">2</text>
+<path d="M532.5 103.7v5" class="lx"/>
+<text x="532.5" y="121.7" class="mid sm mu">5</text>
+<path d="M195 191.4h-5" class="lx"/>
+<text x="187" y="195.4" class="end sm mu">−4</text>
+<path d="M195 59.8h-5" class="lx"/>
+<text x="187" y="63.8" class="end sm mu">2</text>
+<path d="M95.4 287.6L97.1 284.8L98.8 282L100.5 279.2L102.2 276.5L103.9 273.7L105.6 270.9L107.2 268.2L108.9 265.4L110.6 262.7L112.3 259.9L114 257.1L115.7 254.4L117.4 251.7L119.1 248.9L120.8 246.2L122.4 243.4L124.1 240.7L125.8 237.9L127.5 235.2L129.2 232.5L130.9 229.7L132.6 227L134.2 224.2L135.9 221.5L137.6 218.7L139.3 216L141 213.2L142.7 210.5L144.4 207.7L146.1 205L147.8 202.2L149.4 199.4L151.1 196.6L152.8 193.8L154.5 191L156.2 188.2L157.9 185.3L159.6 182.5L161.2 179.6L162.9 176.7L164.6 173.8L166.3 170.9L168 167.9L169.7 164.9L171.4 161.9L173.1 158.9L174.8 155.7L176.4 152.6L178.1 149.3L179.8 146L181.5 142.7L183.2 139.2L184.9 135.5L186.6 131.8L188.2 127.8L189.9 123.5L191.6 118.7L193.3 113.1L195 103.7L196.7 113L198.4 118.4L200.1 122.9L201.8 126.8L203.4 130.4L205.1 133.7L206.8 136.8L208.5 139.7L210.2 142.4L211.9 145L213.6 147.5L215.2 149.8L216.9 152.1L218.6 154.3L220.3 156.4L222 158.4L223.7 160.4L225.4 162.2L227.1 164.1L228.8 165.8L230.4 167.5L232.1 169.2L233.8 170.8L235.5 172.3L237.2 173.8L238.9 175.2L240.6 176.6L242.2 178L243.9 179.3L245.6 180.6L247.3 181.8L249 183L250.7 184.2L252.4 185.3L254.1 186.4L255.8 187.5L257.4 188.5L259.1 189.5L260.8 190.4L262.5 191.4L264.2 192.3L265.9 193.1L267.6 194L269.2 194.8L270.9 195.6L272.6 196.3L274.3 197L276 197.7L277.7 198.4L279.4 199.1L281.1 199.7L282.8 200.3L284.4 200.9L286.1 201.4L287.8 201.9L289.5 202.4L291.2 202.9L292.9 203.4L294.6 203.8L296.2 204.2L297.9 204.6L299.6 205L301.3 205.3L303 205.6L304.7 205.9L306.4 206.2L308.1 206.5L309.8 206.7L311.4 206.9L313.1 207.1L314.8 207.3L316.5 207.5L318.2 207.6L319.9 207.7L321.6 207.8L323.2 207.9L324.9 208L326.6 208L328.3 208.1L330 208.1L331.7 208.1L333.4 208L335.1 208L336.8 207.9L338.4 207.8L340.1 207.7L341.8 207.6L343.5 207.5L345.2 207.4L346.9 207.2L348.6 207L350.2 206.8L351.9 206.6L353.6 206.4L355.3 206.1L357 205.8L358.7 205.6L360.4 205.3L362.1 205L363.8 204.6L365.4 204.3L367.1 203.9L368.8 203.5L370.5 203.2L372.2 202.7L373.9 202.3L375.6 201.9L377.2 201.4L378.9 201L380.6 200.5L382.3 200L384 199.5L385.7 199L387.4 198.4L389.1 197.9L390.8 197.3L392.4 196.7L394.1 196.1L395.8 195.5L397.5 194.9L399.2 194.2L400.9 193.6L402.6 192.9L404.2 192.2L405.9 191.5L407.6 190.8L409.3 190.1L411 189.4L412.7 188.6L414.4 187.8L416.1 187.1L417.8 186.3L419.4 185.5L421.1 184.7L422.8 183.8L424.5 183L426.2 182.1L427.9 181.3L429.6 180.4L431.2 179.5L432.9 178.6L434.6 177.6L436.3 176.7L438 175.8L439.7 174.8L441.4 173.8L443.1 172.8L444.8 171.8L446.4 170.8L448.1 169.8L449.8 168.8L451.5 167.7L453.2 166.7L454.9 165.6L456.6 164.5L458.2 163.4L459.9 162.3L461.6 161.2L463.3 160.1L465 158.9L466.7 157.8L468.4 156.6L470.1 155.4L471.8 154.2L473.4 153L475.1 151.8L476.8 150.6L478.5 149.3L480.2 148.1L481.9 146.8L483.6 145.5L485.2 144.3L486.9 143L488.6 141.6L490.3 140.3L492 139L493.7 137.7L495.4 136.3L497.1 134.9L498.8 133.6L500.4 132.2L502.1 130.8L503.8 129.4L505.5 127.9L507.2 126.5L508.9 125.1L510.6 123.6L512.2 122.1L513.9 120.7L515.6 119.2L517.3 117.7L519 116.2L520.7 114.6L522.4 113.1L524.1 111.6L525.8 110L527.4 108.4L529.1 106.9L530.8 105.3L532.5 103.7L534.2 102.1L535.9 100.5L537.6 98.8L539.2 97.2L540.9 95.5L542.6 93.9L544.3 92.2L546 90.5L547.7 88.8L549.4 87.1L551.1 85.4L552.8 83.7L554.4 82L556.1 80.2L557.8 78.5L559.5 76.7L561.2 74.9L562.9 73.1L564.6 71.3L566.2 69.5L567.9 67.7L569.6 65.9L571.3 64.1L573 62.2L574.7 60.3L576.4 58.5L578.1 56.6L579.8 54.7L581.4 52.8L583.1 50.9L584.8 49L586.5 47.1L588.2 45.1L589.9 43.2L591.6 41.2L593.2 39.3L594.9 37.3L596.6 35.3L598.3 33.3L600 31.3" class="lb none"/>
+<circle cx="195" cy="103.7" r="6" class="fa"/>
+<circle cx="330" cy="208.1" r="6" class="ft"/>
+<text x="207" y="89.7" class="sm b">singular: f′(0) does not exist</text>
+<text x="330" y="232.1" class="mid sm b">stationary: f′(2) = 0</text>
+</svg></div>
+<figcaption>This curve has two critical points of different kinds. The peak at 0 is a sharp point, so a search for zero slope alone would miss it.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Definition: critical point</h4>
+<p>Let c be an <strong>interior</strong> point of the domain of f. Then c is a critical point if <strong>f′⁠(c) = 0, or f′⁠(c) does not exist</strong>.</p>
+<p><b>Stationary</b> means f′⁠(c) = 0.</p>
+<p><b>Singular</b> means f′⁠(c) does not exist.</p>
+</div>
+<p class="inwords"><b>In words:</b> A critical point has a level tangent or no derivative.</p>
+<div class="thm">
+<h4>Fermat’s Theorem</h4>
+<p><b>If</b> f has a local extremum at an <strong>interior</strong> point c, <strong>and</strong> f′⁠(c) exists,</p>
+<p><b>then</b> f′⁠(c) = 0.</p>
+</div>
+<p class="inwords"><b>In words:</b> A smooth interior peak or valley is always level.</p>
+<p>Why? At a local minimum, slopes of secants to the right are ≥ 0, and slopes to the left are ≤ 0. If both settle on one number, it must be 0.</p>
+<p><strong>This condition is necessary, not sufficient.</strong> x<sup>3</sup> has f′⁠(0) = 0, yet 0 is neither a maximum nor a minimum.</p>
+<dl class="sym">
+<div><dt>interior</dt><dd>Some open interval around c lies inside the domain. So endpoints are never critical points here.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find all critical points of f(x) = x<sup>2/3</sup>(x − 5) on ℝ.</p>
+<ol class="steps">
+<li>Expand: f(x) = x<sup>5/3</sup> − 5x<sup>2/3</sup>. The domain is all of ℝ.</li>
+<li>For x <span class="ne">≠</span> 0: f′⁠(x) = <span class="frac"><span>5</span><span>3</span></span>x<sup>2/3</sup> − <span class="frac"><span>10</span><span>3</span></span>x<sup>−1/3</sup> = <span class="frac"><span>5(x − 2)</span><span>3x<sup>1/3</sup></span></span>.</li>
+<li>f′⁠(x) = 0 only at x = 2. So 2 is a stationary point.</li>
+<li>At x = 0, the quotient <span class="frac"><span>f(h) − f(0)</span><span>h</span></span> = <span class="frac"><span>h − 5</span><span>h<sup>1/3</sup></span></span> has no finite limit. So f′⁠(0) does not exist, and 0 is in the domain. It is a singular point.</li>
+<li>Heights: f(0) = 0 and f(2) = 2<sup>2/3</sup> · (−3) = −4.7622.</li>
+</ol>
+<p class="answer">The critical points are x = 0 (singular) and x = 2 (stationary)</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Stationary point</b><p>f′⁠(c) = 0. It is a statement about slope.</p></div><div><b>Inflection point</b><p>The bending changes direction at c. It is a statement about concavity, and the slope there can be anything.</p></div></div>
+<p>Every stationary point is critical. A critical point need not be stationary. An inflection point need not be either.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>What are the critical points of 1/x?</p>
+<details class="reveal"><summary>Show answer</summary><p>None. Its derivative −1/x<sup>2</sup> is never 0. The derivative fails to exist at 0, but 0 is not in the domain.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="first-derivative-test">
+<header class="topic-head"><span class="num">4.4</span><h2>First Derivative Test</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You walk over a pass with your eyes closed. You were climbing, and now you are going down. You do not need to see the summit to know that you crossed one.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Look at the sign of the slope on each side of a critical point. Down then up means a valley. Up then down means a peak. The same direction on both sides means neither.</p>
+<p>This test never uses f′⁠(c) itself. So it still works at a corner, where f′⁠(c) does not exist. It does need f to be continuous at c.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 250" role="img" aria-label="Sign chart. The slope is positive left of 0, negative between 0 and 2, and positive right of 2. So there is a peak at 0 and a valley at 2.">
+<defs><marker id="as" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--axis)"/></marker></defs>
+<path d="M60 125H600" class="lx"/>
+<path d="M235 30V185" class="lx dash"/>
+<text x="235" y="205" class="mid b">x = 0</text>
+<path d="M425 30V185" class="lx dash"/>
+<text x="425" y="205" class="mid b">x = 2</text>
+<text x="147" y="150" class="mid b tb">f′ > 0</text>
+<text x="330" y="150" class="mid b ta">f′ &lt; 0</text>
+<text x="512" y="150" class="mid b tb">f′ > 0</text>
+<path d="M95 105L200 45" class="li" marker-end="url(#as)"/>
+<path d="M270 45L390 105" class="li" marker-end="url(#as)"/>
+<path d="M460 105L565 45" class="li" marker-end="url(#as)"/>
+<text x="235" y="232" class="mid sm">+ to −: local max</text>
+<text x="425" y="232" class="mid sm">− to +: local min</text>
+</svg></div>
+<figcaption>This is the sign chart for the worked example. The arrows show which way the graph moves on each stretch.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: first derivative test</h4>
+<p><b>If both hold</b></p>
+<ol><li>f is <strong>continuous at c</strong>.</li><li>For some δ &gt; 0, f is differentiable on (c − δ, c) and on (c, c + δ).</li></ol>
+<p><b>− to +:</b> If f′ &lt; 0 on (c − δ, c) and f′ &gt; 0 on (c, c + δ), then f has a strict local minimum at c.</p>
+<p><b>+ to −:</b> If f′ &gt; 0 on (c − δ, c) and f′ &lt; 0 on (c, c + δ), then f has a strict local maximum at c.</p>
+<p><b>No change:</b> If f′ has the same strict sign on both intervals, then f has no extremum at c.</p>
+</div>
+<p class="inwords"><b>In words:</b> Watch the slope change sign as you walk past c from left to right.</p>
+<dl class="sym">
+<div><dt>δ</dt><dd>A small distance. Only the signs immediately to the left and right of c matter, not the signs far away.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Classify both critical points of f(x) = x<sup>2/3</sup>(x − 5), where f′⁠(x) = <span class="frac"><span>5(x − 2)</span><span>3x<sup>1/3</sup></span></span>.</p>
+<ol class="steps">
+<li>The sign of f′ can change only at x = 0 and x = 2. Test one point in each stretch.</li>
+<li>x = −1: f′ = <span class="frac"><span>5 · (−3)</span><span>3 · (−1)</span></span> = 5 &gt; 0. The graph rises.</li>
+<li>x = 1: f′ = <span class="frac"><span>5 · (−1)</span><span>3 · 1</span></span> = −1.6667 &lt; 0. The graph falls.</li>
+<li>x = 8: f′ = <span class="frac"><span>5 · 6</span><span>3 · 2</span></span> = 5 &gt; 0. The graph rises.</li>
+<li>f is continuous everywhere. So 0 is a peak, + to −, and 2 is a valley, − to +.</li>
+</ol>
+<p class="answer">f has a strict local maximum at 0, with value 0, and a strict local minimum at 2, with value about −4.7622</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Continuous at c</b><p>|x| at 0. Slopes go from −1 to 1, and 0 is a minimum. The test works, though f′⁠(0) does not exist.</p></div><div><b>Not continuous at c</b><p>Take |x| but set f(0) = 1. The slopes still go from −1 to 1, yet 0 is now a local maximum. The test does not apply.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Classify x = 1 for f(x) = |x − 1|.</p>
+<details class="reveal"><summary>Show answer</summary><p>f is continuous at 1. Its slope is −1 on the left and 1 on the right. So 1 is a strict local minimum, with no derivative needed.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="second-derivative-test">
+<header class="topic-head"><span class="num">4.5</span><h2>Second Derivative Test &amp; Inflection Points</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Set a bowl on the table and it holds water. Turn it over and water runs off. At a level point, the way the surface bends tells you whether you are at a bottom or a top.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The second derivative measures bending. Where f″ &gt; 0 the graph is concave up, like a bowl. Where f″ &lt; 0 it is concave down, like a dome.</p>
+<p>So at a stationary point, look at the sign of f″. If f″ is 0, the test gives no answer. It does not say “inflection point”.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-critical"></div>
+<figcaption>Move the crosshair and read the three graphs together. Compare x³ with x⁴ at 0. In both, the slope and the bend are 0, but only one of them has a minimum there.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: second derivative test</h4>
+<p><b>If</b> f′⁠(c) = 0 and f″⁠(c) exists,</p>
+<p><b>then</b> f″⁠(c) &gt; 0 gives a <strong>strict local minimum</strong> at c, and f″⁠(c) &lt; 0 gives a <strong>strict local maximum</strong> at c.</p>
+<p><b>But</b> f″⁠(c) = 0 is <strong>inconclusive</strong>. Anything can happen.</p>
+</div>
+<p class="inwords"><b>In words:</b> Level and bending up is a valley. Level and bending down is a peak. Level with no bend needs another test.</p>
+<div class="thm">
+<h4>Definition: inflection point</h4>
+<p>f is continuous at c, and its concavity <strong>changes</strong> at c: up on one side and down on the other.</p>
+</div>
+<p>If f″ exists at an inflection point, then f″⁠(c) = 0. The reverse is false. You must check that f″ changes sign.</p>
+<dl class="sym">
+<div><dt>f″⁠(c)</dt><dd>The second derivative: the slope of f′ at c.</dd></div>
+<div><dt>concave up</dt><dd>f′ is strictly increasing there, as for x<sup>4</sup>. Many books say strictly convex.</dd></div>
+<div><dt>concave down</dt><dd>f′ is strictly decreasing there.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Classify the stationary points of f(x) = x<sup>3</sup> − 3x, and find its inflection point.</p>
+<ol class="steps">
+<li>f′⁠(x) = 3x<sup>2</sup> − 3 = 3(x − 1)(x + 1). So the stationary points are −1 and 1.</li>
+<li>f″⁠(x) = 6x.</li>
+<li>f″⁠(−1) = −6 &lt; 0. So −1 is a strict local maximum, with f(−1) = −1 + 3 = 2.</li>
+<li>f″⁠(1) = 6 &gt; 0. So 1 is a strict local minimum, with f(1) = 1 − 3 = −2.</li>
+<li>f″ changes sign at 0, from − to +. So 0 is an inflection point. It is not stationary, because f′⁠(0) = −3.</li>
+</ol>
+<p class="answer">There is a local maximum value 2 at x = −1, a local minimum value −2 at x = 1, and an inflection point at (0, 0)</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>x<sup>3</sup> at 0</b><p>f′⁠(0) = f″⁠(0) = 0. The bending changes sign, so 0 is an inflection point and not an extremum.</p></div><div><b>x<sup>4</sup> at 0</b><p>f′⁠(0) = f″⁠(0) = 0. The bending is up on both sides, so 0 is a strict minimum and not an inflection point.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Classify x = π/2 for f(x) = sin x.</p>
+<details class="reveal"><summary>Show answer</summary><p>f′⁠(π/2) = cos(π/2) = 0 and f″⁠(π/2) = −sin(π/2) = −1 &lt; 0. So it is a strict local maximum, with value 1.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="higher-order-test">
+<header class="topic-head"><span class="num">4.6</span><h2>Higher-Order Derivative Test</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Two radio signals look silent at first. Turn up the volume, and one of them has a voice. When f″⁠(c) = 0, you turn up the volume by taking more derivatives until one of them speaks.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Near c, the first nonzero Taylor term wins, because every later term is smaller. So the graph behaves like a multiple of (x − c)<sup>n</sup>.</p>
+<p>An even power has the same sign on both sides, which gives a valley or a peak. An odd power changes sign, so the graph passes straight through.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 250" style="min-width:760px" role="img" aria-label="x cubed passes through level at 0. x to the fourth has a flat valley. Minus x to the fourth has a flat peak.">
+<path d="M30 126H270M150 40V212" class="lx none"/>
+<path d="M64.3 126v5" class="lx"/>
+<text x="64.3" y="144" class="mid sm mu">−1</text>
+<path d="M235.7 126v5" class="lx"/>
+<text x="235.7" y="144" class="mid sm mu">1</text>
+<text x="150" y="30" class="mid b">n = 3, odd: x³</text>
+<path d="M40 208.6L42 204.2L44 199.9L46 195.8L48 191.9L50 188.1L52 184.4L54 180.9L56 177.6L58 174.3L60 171.3L62 168.3L64 165.5L66 162.8L68 160.2L70 157.8L72 155.5L74 153.2L76 151.2L78 149.2L80 147.3L82 145.5L84 143.8L86 142.3L88 140.8L90 139.4L92 138.1L94 136.9L96 135.8L98 134.7L100 133.8L102 132.9L104 132L106 131.3L108 130.6L110 130L112 129.4L114 128.9L116 128.4L118 128L120 127.7L122 127.4L124 127.1L126 126.9L128 126.7L130 126.5L132 126.4L134 126.3L136 126.2L138 126.1L140 126.1L142 126L144 126L146 126L148 126L150 126L152 126L154 126L156 126L158 126L160 125.9L162 125.9L164 125.8L166 125.7L168 125.6L170 125.5L172 125.3L174 125.1L176 124.9L178 124.6L180 124.3L182 124L184 123.6L186 123.1L188 122.6L190 122L192 121.4L194 120.7L196 120L198 119.1L200 118.2L202 117.3L204 116.2L206 115.1L208 113.9L210 112.6L212 111.2L214 109.7L216 108.2L218 106.5L220 104.7L222 102.8L224 100.8L226 98.8L228 96.5L230 94.2L232 91.8L234 89.2L236 86.5L238 83.7L240 80.7L242 77.7L244 74.4L246 71.1L248 67.6L250 63.9L252 60.1L254 56.2L256 52.1L258 47.8L260 43.4" class="lb none"/>
+<circle cx="150" cy="126" r="5" class="fa"/>
+<text x="150" y="240" class="mid sm b">no extremum</text>
+<path d="M330 188.5H570M450 40V212" class="lx none"/>
+<path d="M364.3 188.5v5" class="lx"/>
+<text x="364.3" y="206.5" class="mid sm mu">−1</text>
+<path d="M535.7 188.5v5" class="lx"/>
+<text x="535.7" y="206.5" class="mid sm mu">1</text>
+<text x="450" y="30" class="mid b">n = 4, positive: x⁴</text>
+<path d="M332 48.1L334 57.4L336 66.2L338 74.6L340 82.5L342 90L344 97.1L346 103.8L348 110.2L350 116.1L352 121.7L354 127L356 132L358 136.7L360 141L362 145.1L364 148.9L366 152.5L368 155.8L370 158.9L372 161.7L374 164.4L376 166.8L378 169.1L380 171.2L382 173.1L384 174.8L386 176.4L388 177.8L390 179.2L392 180.3L394 181.4L396 182.4L398 183.3L400 184L402 184.7L404 185.3L406 185.8L408 186.3L410 186.7L412 187L414 187.3L416 187.6L418 187.8L420 188L422 188.1L424 188.2L426 188.3L428 188.4L430 188.4L432 188.5L434 188.5L436 188.5L438 188.5L440 188.5L442 188.5L444 188.5L446 188.5L448 188.5L450 188.5L452 188.5L454 188.5L456 188.5L458 188.5L460 188.5L462 188.5L464 188.5L466 188.5L468 188.5L470 188.4L472 188.4L474 188.3L476 188.2L478 188.1L480 188L482 187.8L484 187.6L486 187.3L488 187L490 186.7L492 186.3L494 185.8L496 185.3L498 184.7L500 184L502 183.3L504 182.4L506 181.4L508 180.3L510 179.2L512 177.8L514 176.4L516 174.8L518 173.1L520 171.2L522 169.1L524 166.8L526 164.4L528 161.7L530 158.9L532 155.8L534 152.5L536 148.9L538 145.1L540 141L542 136.7L544 132L546 127L548 121.7L550 116.1L552 110.2L554 103.8L556 97.1L558 90L560 82.5L562 74.6L564 66.2L566 57.4L568 48.1" class="lb none"/>
+<circle cx="450" cy="188.5" r="5" class="ft"/>
+<text x="450" y="240" class="mid sm b">strict local minimum</text>
+<path d="M630 63.5H870M750 40V212" class="lx none"/>
+<path d="M664.3 63.5v5" class="lx"/>
+<text x="664.3" y="81.5" class="mid sm mu">−1</text>
+<path d="M835.7 63.5v5" class="lx"/>
+<text x="835.7" y="81.5" class="mid sm mu">1</text>
+<text x="750" y="30" class="mid b">n = 4, negative: −x⁴</text>
+<path d="M632 203.9L634 194.6L636 185.8L638 177.4L640 169.5L642 162L644 154.9L646 148.2L648 141.8L650 135.9L652 130.3L654 125L656 120L658 115.3L660 111L662 106.9L664 103.1L666 99.5L668 96.2L670 93.1L672 90.3L674 87.6L676 85.2L678 82.9L680 80.8L682 78.9L684 77.2L686 75.6L688 74.2L690 72.8L692 71.7L694 70.6L696 69.6L698 68.7L700 68L702 67.3L704 66.7L706 66.2L708 65.7L710 65.3L712 65L714 64.7L716 64.4L718 64.2L720 64L722 63.9L724 63.8L726 63.7L728 63.6L730 63.6L732 63.5L734 63.5L736 63.5L738 63.5L740 63.5L742 63.5L744 63.5L746 63.5L748 63.5L750 63.5L752 63.5L754 63.5L756 63.5L758 63.5L760 63.5L762 63.5L764 63.5L766 63.5L768 63.5L770 63.6L772 63.6L774 63.7L776 63.8L778 63.9L780 64L782 64.2L784 64.4L786 64.7L788 65L790 65.3L792 65.7L794 66.2L796 66.7L798 67.3L800 68L802 68.7L804 69.6L806 70.6L808 71.7L810 72.8L812 74.2L814 75.6L816 77.2L818 78.9L820 80.8L822 82.9L824 85.2L826 87.6L828 90.3L830 93.1L832 96.2L834 99.5L836 103.1L838 106.9L840 111L842 115.3L844 120L846 125L848 130.3L850 135.9L852 141.8L854 148.2L856 154.9L858 162L860 169.5L862 177.4L864 185.8L866 194.6L868 203.9" class="lb none"/>
+<circle cx="750" cy="63.5" r="5" class="fb"/>
+<text x="750" y="240" class="mid sm b">strict local maximum</text>
+</svg></div>
+<figcaption>The first two derivatives are 0 at the origin in all three graphs. The third or fourth derivative decides.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: higher-order derivative test</h4>
+<p><b>If</b> n ≥ 2, f′⁠(c) = f″⁠(c) = … = f<sup>(n − 1)</sup>(c) = 0, and f<sup>(n)</sup>(c) exists and is <strong>not 0</strong>,</p>
+<p><b>n even:</b> f<sup>(n)</sup>(c) &gt; 0 gives a strict local minimum, and f<sup>(n)</sup>(c) &lt; 0 gives a strict local maximum.</p>
+<p><b>n odd:</b> f has no extremum at c. It is a stationary inflection point.</p>
+</div>
+<p class="inwords"><b>In words:</b> Find the first derivative that is not 0. Its order decides even or odd, and its sign decides valley or peak.</p>
+<div class="formula">
+<div>f(x) − f(c) = <span class="frac"><span>f<sup>(n)</sup>(c)</span><span>n!</span></span>(x − c)<sup>n</sup> + o((x − c)<sup>n</sup>)</div>
+</div>
+<p class="inwords"><b>In words:</b> This is Taylor’s theorem with the Peano remainder. All the terms in between are 0.</p>
+<dl class="sym">
+<div><dt>n</dt><dd>The order of the first nonzero derivative at c. For n = 2 this is the second derivative test.</dd></div>
+</dl>
+<p>If every derivative at c is 0, the test is silent. e<sup>−1/x<sup>2</sup></sup>, with value 0 at 0, has a strict minimum there that no derivative can detect.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Classify x = 0 for f(x) = cos x − 1 + <span class="frac"><span>x<sup>2</sup></span><span>2</span></span>.</p>
+<ol class="steps">
+<li>f′⁠(x) = −sin x + x, so f′⁠(0) = 0.</li>
+<li>f″⁠(x) = −cos x + 1, so f″⁠(0) = 0. The second derivative test is inconclusive.</li>
+<li>f‴⁠(x) = sin x, so f‴⁠(0) = 0. Keep going.</li>
+<li>f<sup>(4)</sup>(x) = cos x, so f<sup>(4)</sup>(0) = 1 &gt; 0. The first nonzero order is n = 4, which is even.</li>
+<li>Check a value: f(0.5) = 0.8776 − 1 + 0.125 = 0.0026 &gt; 0 = f(0). Near 0, f(x) is about x<sup>4</sup>/24.</li>
+</ol>
+<p class="answer">x = 0 is a strict local minimum</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>n even</b><p>x<sup>2</sup>, x<sup>4</sup>, x<sup>6</sup>. Both sides move the same way, so there is an extremum.</p></div><div><b>n odd, n ≥ 3</b><p>x<sup>3</sup>, x<sup>5</sup>. The two sides move opposite ways, so there is no extremum.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Classify x = 0 for f(x) = x<sup>5</sup>.</p>
+<details class="reveal"><summary>Show answer</summary><p>The first nonzero derivative at 0 is f<sup>(5)</sup>(0) = 120, and 5 is odd. So there is no extremum. It is a stationary inflection point.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="closed-interval">
+<header class="topic-head"><span class="num">4.7</span><h2>The Closed-Interval Method</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You want the highest point on a stretch of road. Check every summit on the way. Then check the two places where the stretch begins and ends. People forget the ends.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>On a closed interval, a continuous function must have a highest and a lowest point. They can sit only at interior critical points or at the two endpoints.</p>
+<p>So make a short list, compute the heights, and compare. You need no second derivatives, because the biggest number wins.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 310" role="img" aria-label="x cubed minus 3x on the interval from minus 2 to 2.5, with four candidates marked. The highest is the right endpoint.">
+<path d="M60 213.6H600M306.3 14V290" class="lx none"/>
+<path d="M116.8 213.6v5" class="lx"/>
+<text x="116.8" y="231.6" class="mid sm mu">−2</text>
+<path d="M211.6 213.6v5" class="lx"/>
+<text x="211.6" y="231.6" class="mid sm mu">−1</text>
+<path d="M401.1 213.6v5" class="lx"/>
+<text x="401.1" y="231.6" class="mid sm mu">1</text>
+<path d="M495.8 213.6v5" class="lx"/>
+<text x="495.8" y="231.6" class="mid sm mu">2</text>
+<path d="M306.3 171.1h-5" class="lx"/>
+<text x="298.3" y="175.1" class="end sm mu">2</text>
+<path d="M306.3 128.6h-5" class="lx"/>
+<text x="298.3" y="132.6" class="end sm mu">4</text>
+<path d="M306.3 86.2h-5" class="lx"/>
+<text x="298.3" y="90.2" class="end sm mu">6</text>
+<path d="M306.3 43.7h-5" class="lx"/>
+<text x="298.3" y="47.7" class="end sm mu">8</text>
+<path d="M116.8 256L121.6 246.8L126.3 238.2L131.1 230.2L135.8 222.7L140.5 215.9L145.3 209.6L150 203.8L154.7 198.6L159.5 193.9L164.2 189.7L168.9 185.9L173.7 182.7L178.4 179.8L183.2 177.4L187.9 175.4L192.6 173.8L197.4 172.6L202.1 171.8L206.8 171.3L211.6 171.1L216.3 171.3L221.1 171.7L225.8 172.5L230.5 173.5L235.3 174.8L240 176.3L244.7 178L249.5 179.9L254.2 182.1L258.9 184.4L263.7 186.8L268.4 189.5L273.2 192.2L277.9 195L282.6 198L287.4 201L292.1 204.1L296.8 207.2L301.6 210.4L306.3 213.6L311.1 216.8L315.8 219.9L320.5 223.1L325.3 226.1L330 229.2L334.7 232.1L339.5 235L344.2 237.7L348.9 240.3L353.7 242.8L358.4 245.1L363.2 247.2L367.9 249.1L372.6 250.9L377.4 252.4L382.1 253.7L386.8 254.7L391.6 255.4L396.3 255.9L401.1 256L405.8 255.9L410.5 255.4L415.3 254.5L420 253.3L424.7 251.7L429.5 249.7L434.2 247.3L438.9 244.5L443.7 241.2L448.4 237.5L453.2 233.2L457.9 228.5L462.6 223.3L467.4 217.5L472.1 211.2L476.8 204.4L481.6 197L486.3 189L491.1 180.3L495.8 171.1L500.5 161.2L505.3 150.7L510 139.5L514.7 127.6L519.5 115L524.2 101.7L528.9 87.7L533.7 72.9L538.4 57.4L543.2 41.1" class="lb none"/>
+<circle cx="116.8" cy="256" r="6" class="ft"/>
+<circle cx="211.6" cy="171.1" r="6" class="fb"/>
+<circle cx="401.1" cy="256" r="6" class="ft"/>
+<circle cx="543.2" cy="41.1" r="6" class="fb"/>
+<text x="122.8" y="280" class="mid sm b">endpoint, −2</text>
+<text x="211.6" y="157.1" class="mid sm b">2, only local</text>
+<text x="401.1" y="280" class="mid sm b">−2</text>
+<text x="529.2" y="43.1" class="end sm b">endpoint, 8.125</text>
+</svg></div>
+<figcaption>The local peak at x = −1 has height 2. The right endpoint has height 8.125 and wins.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: where to look</h4>
+<p><b>If</b> f is continuous on [a, b],</p>
+<p><b>then</b> its global maximum and minimum on [a, b] exist, and each occurs at an endpoint or at a critical point in (a, b).</p>
+</div>
+<div class="thm">
+<h4>Procedure, when the critical points are finite in number</h4>
+<p><b>Steps</b></p>
+<ol><li>Confirm that f is continuous on [a, b].</li><li>Find every critical point in (a, b): where f′⁠(x) = 0, <strong>and</strong> where f′⁠(x) does not exist.</li><li>Compute f at each of them, and at a and b.</li><li>The largest value is the global maximum. The smallest is the global minimum.</li></ol>
+</div>
+<p class="inwords"><b>In words:</b> List the suspects, measure them all, and pick the extremes.</p>
+<dl class="sym">
+<div><dt>[a, b]</dt><dd>A closed, bounded interval, so the EVT guarantees that both extrema exist.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find the global extrema of f(x) = x<sup>3</sup> − 3x on [−2, 2.5].</p>
+<ol class="steps">
+<li>f is a polynomial, so it is continuous on [−2, 2.5].</li>
+<li>f′⁠(x) = 3x<sup>2</sup> − 3 = 0 at x = −1 and x = 1. Both lie inside. f′ exists everywhere.</li>
+<li>Critical values: f(−1) = 2 and f(1) = −2.</li>
+<li>Endpoint values: f(−2) = −8 + 6 = −2 and f(2.5) = 15.625 − 7.5 = 8.125.</li>
+<li>Compare the four numbers −2, 2, −2 and 8.125.</li>
+</ol>
+<p class="answer">The global maximum is 8.125 at x = 2.5. The global minimum is −2, reached at both x = −2 and x = 1.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Local maximum</b><p>x = −1, value 2. It beats its neighbors only.</p></div><div><b>Global maximum</b><p>x = 2.5, value 8.125. It is an endpoint, and f′ is not 0 there.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Find the global extrema of f(x) = x<sup>2/3</sup> on [−1, 8].</p>
+<details class="reveal"><summary>Show answer</summary><p>The only critical point is 0, where f′ does not exist. The values are f(−1) = 1, f(0) = 0 and f(8) = 4. So the minimum is 0 at x = 0, and the maximum is 4 at x = 8.</p></details>
+</div>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-3-taylor.html">← Module 3</a><a class="btn primary" href="module-5-optimization.html">Module 5 →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 4.5 f, f' and f'' on one shared x-axis */
+  (function () {
+    var w = PS.widget('w-critical'), cv, PL = null;
+    var cubic = function (x) { return x * x * x - 3 * x; }, c1 = function (x) { return 3 * x * x - 3; }, c2 = function (x) { return 6 * x; };
+    /* marks: x, kind (max, min, bend, end), short label on the graph, full text in the read-out */
+    var D = {
+      cubic: { x: [-2.5, 2.5], y: [[-9, 9], [-5, 17], [-17, 17]], f: cubic, d: c1, dd: c2, start: -1, marks: [[-1, 'max', 'local max', 'Local maximum, not global. Stationary point.'], [0, 'bend', 'inflection', 'Inflection point, not stationary: f′(0) = −3.'], [1, 'min', 'local min', 'Local minimum, not global. Stationary point.']] },
+      cube: { x: [-2, 2], y: [[-9, 9], [-3, 13], [-13, 13]], f: function (x) { return x * x * x; }, d: function (x) { return 3 * x * x; }, dd: c2, start: 0, marks: [[0, 'bend', 'stationary inflection', 'Stationary inflection point. No extremum.']] },
+      quart: { x: [-1.6, 1.6], y: [[-1, 7], [-18, 18], [-5, 32]], f: function (x) { return x * x * x * x; }, d: function (x) { return 4 * x * x * x; }, dd: function (x) { return 12 * x * x; }, start: 0, marks: [[0, 'min', 'global min', 'Strict global minimum, though f″(0) = 0. Not an inflection point.']] },
+      closed: { x: [-2.5, 3], dom: [-2, 2.5], y: [[-4.5, 10], [-5, 18], [-14, 17]], f: cubic, d: c1, dd: c2, start: 2.5, marks: [[-2, 'end', 'end: global min', 'Left endpoint. Global minimum, tied with x = 1.'], [-1, 'max', 'local max', 'Local maximum, not global. Stationary point.'], [0, 'bend', 'inflection', 'Inflection point, not stationary: f′(0) = −3.'], [1, 'min', 'global min', 'Global minimum, tied with x = −2. Stationary point.'], [2.5, 'end', 'end: global max', 'Right endpoint. Global maximum, though f′ is not 0.']] },
+      corner: { x: [-1.5, 3.5], y: [[-0.6, 2.8], [-1.7, 1.7], [-1.2, 1.2]], f: function (x) { return Math.abs(x - 1); }, d: function (x) { return x < 1 ? -1 : x > 1 ? 1 : null; }, dd: function (x) { return x === 1 ? null : 0; }, brk: 1, start: 1, marks: [[1, 'min', 'global min', 'Strict global minimum at a corner. Critical (singular) point: f′(1) does not exist.']] }
+    };
+    var tab = w.tabs({ label: 'Function', value: 'cubic', options: [['cubic', 'x³ − 3x'], ['cube', 'x³'], ['quart', 'x⁴'], ['closed', 'x³ − 3x on [−2, 2.5]'], ['corner', '|x − 1|']], on: function (k) { limits(k); sx.set(D[k].start); update(); } });
+    var sx = w.slider({ label: 'x, the crosshair', min: -2.5, max: 2.5, step: 0.05, value: -1, fmt: function (v) { return fmt(v, 2); }, on: update });
+    function limits(k) { var r = D[k].dom || D[k].x; sx.input.min = r[0]; sx.input.max = r[1]; }
+    function at() { return Math.round(sx.get() * 20) / 20 || 0; }
+    var TONE = { max: 'blue', min: 'teal', bend: 'amber', end: 'ink' };
+    w.legend([['blue', '▲ local maximum'], ['teal', '▼ local minimum'], ['amber', '◆ inflection point'], ['ink', '■ endpoint']]);
+    cv = w.canvas({ height: 640, label: 'Three stacked graphs of f, its first derivative and its second derivative, with one shared vertical crosshair', draw: function (ctx, W, H, c) {
+      var k = tab.get(), d = D[k], x = at(), r = d.dom || d.x, names = ['f(x)', 'f′(x)', 'f″(x)'], fs = [d.f, d.d, d.dd];
+      function mark(P, m, y) {
+        var X = P.X(m[0]), Y = P.Y(y), s = 7;
+        ctx.save(); ctx.fillStyle = c[TONE[m[1]]]; ctx.strokeStyle = c.card; ctx.lineWidth = 2; ctx.beginPath();
+        if (m[1] === 'max') { ctx.moveTo(X, Y - s); ctx.lineTo(X + s, Y + s - 1); ctx.lineTo(X - s, Y + s - 1); }
+        else if (m[1] === 'min') { ctx.moveTo(X, Y + s); ctx.lineTo(X + s, Y - s + 1); ctx.lineTo(X - s, Y - s + 1); }
+        else if (m[1] === 'bend') { ctx.moveTo(X, Y - s); ctx.lineTo(X + s, Y); ctx.lineTo(X, Y + s); ctx.lineTo(X - s, Y); }
+        else ctx.rect(X - 6, Y - 6, 12, 12);
+        ctx.closePath(); ctx.stroke(); ctx.fill(); ctx.restore();
+      }
+      /* text on a small card-coloured patch, so the crosshair never strikes it through */
+      function tag(P, s, X, Y, align) {
+        var n = ctx.measureText(s).width, l = align === 'left' ? X : align === 'right' ? X - n : X - n / 2;
+        ctx.save(); ctx.fillStyle = c.card; ctx.globalAlpha = .88; ctx.fillRect(l - 3, Y - 11, n + 6, 15); ctx.restore(); P.text(s, X, Y, c.ink, align);
+      }
+      function ring(P, a, b) { ctx.save(); ctx.beginPath(); ctx.arc(P.X(a), P.Y(b), 4.5, 0, 2 * Math.PI); ctx.fillStyle = c.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = c.blue; ctx.stroke(); ctx.restore(); }
+      fs.forEach(function (f, i) {
+        var top = 14 + i * 202, P = PS.plot(ctx, W, H, c, { x: d.x, y: d.y[i], ylabel: names[i], xlabel: i === 2 ? 'x' : '', xticks: [-2, -1, 0, 1, 2, 3].filter(function (v) { return v >= d.x[0] && v <= d.x[1]; }), box: { l: 50, r: 12, t: top, b: H - top - 168 } });
+        PL = P;
+        P.line(P.L, P.Y(0), P.R, P.Y(0), c.axis, 1.3);
+        if (d.dom) d.dom.forEach(function (e) { P.line(P.X(e), P.T, P.X(e), P.B, c.axis, 1, [3, 3]); });
+        var g = function (v) { var y = f(v); return y === null ? 0 : y; };
+        if (d.brk && i) { [[r[0], d.brk], [d.brk, r[1]]].forEach(function (s, j) { var y = i === 1 ? (j ? 1 : -1) : 0; P.line(P.X(s[0]), P.Y(y), P.X(s[1]), P.Y(y), c.blue, 2.4); ring(P, d.brk, y); }); }
+        else P.curve(g, c.blue, null, r[0], r[1], 2.4);
+        if (d.brk && !i) { P.line(P.X(r[0]), P.Y(g(r[0])), P.X(d.brk), P.Y(0), c.blue, 2.4); P.line(P.X(d.brk), P.Y(0), P.X(r[1]), P.Y(g(r[1])), c.blue, 2.4); }
+        P.line(P.X(x), P.T, P.X(x), P.B, c.ink, 1.2, [5, 4]);
+        if (!i) d.marks.forEach(function (m) {
+          var y = d.f(m[0]), up = m[1] === 'max' || (m[1] === 'end' && m[0] > 0), half = ctx.measureText(m[2]).width / 2, X = P.X(m[0]);
+          mark(P, m, y);
+          if (m[1] === 'bend') tag(P, m[2], X + 12, P.Y(y) - 8, 'left');
+          else if (m[1] === 'end' && m[0] > 0) tag(P, m[2], X - 12, P.Y(y) + 5, 'right');
+          else tag(P, m[2], Math.max(P.L + half + 4, Math.min(P.R - half, X)), P.Y(y) + (up ? -13 : 22));
+        });
+        else {
+          d.marks.forEach(function (m) { var y = f(m[0]); if (y !== null) { ctx.save(); ctx.globalAlpha = .9; P.dot(P.X(m[0]), P.Y(y), 4.5, c[TONE[m[1]]]); ctx.restore(); } });
+        }
+        var here = f(x); if (here !== null && (i || !d.marks.some(function (m) { return m[0] === x; }))) P.dot(P.X(x), P.Y(here), 4, c.ink);
+      });
+    } });
+    function follow(e) {
+      if (!PL || (e.type === 'pointermove' && e.pointerType !== 'mouse' && !e.buttons)) return;
+      var b = cv.el.getBoundingClientRect(), r = D[tab.get()].dom || D[tab.get()].x, v = PL.invX(e.clientX - b.left);
+      sx.set(Math.round(Math.max(r[0], Math.min(r[1], v)) * 20) / 20); update();
+    }
+    cv.el.addEventListener('pointerdown', follow); cv.el.addEventListener('pointermove', follow);
+    function update() {
+      var k = tab.get(), d = D[k], x = at(), a = d.d(x), b = d.dd(x), hit = d.marks.filter(function (m) { return m[0] === x; })[0], edge = d.dom && (x === d.dom[0] || x === d.dom[1]);
+      var say = hit ? hit[3] : (a > 0 ? 'Rising' : a < 0 ? 'Falling' : 'Level') + (b > 0 ? ', concave up' : b < 0 ? ', concave down' : ', no bend') + '. Nothing special here.';
+      var n = function (v) { return v === null ? 'DNE' : fmt(v, 3) + (!edge ? '' : x === d.dom[0] ? ' (right derivative)' : ' (left derivative)'); };
+      w.readout([['x', fmt(x, 2)], ['f(x)', fmt(d.f(x), 3), 'blue'], ['f′(x)', n(a), a === null ? 'amber' : a === 0 ? 'teal' : ''], ['f″(x)', n(b), b === null ? 'amber' : ''], ['At this x', say, hit ? 'teal' : '']]);
+      cv.redraw();
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>

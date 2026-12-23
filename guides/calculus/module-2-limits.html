@@ -1,0 +1,988 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Limits, Continuity &amp; Differentiability | Calculus and Optimization</title>
+<meta name="description" content="Epsilon-delta limits, L’Hôpital’s rule, continuity, the Intermediate Value Theorem, derivatives and the Mean Value Theorem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="2">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Calculus and Optimization</a> / Module 2 of 5</p>
+<h1>Limits, Continuity &amp; Differentiability</h1>
+<p class="lede">What does a function do as you close in on a point? That one question gives you limits, continuity and the derivative, in that order.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card">
+<h2 style="margin-bottom:.6rem">What you will learn</h2>
+<ul class="goals">
+<li>Use the ε–δ definition, one-sided limits and the Squeeze Theorem.</li>
+<li>Name the seven indeterminate forms, and apply L’Hôpital’s rule only when its conditions hold.</li>
+<li>Classify a discontinuity, and find a root with the Intermediate Value Theorem.</li>
+<li>Compute a derivative from the definition and with the rules.</li>
+<li>Explain why differentiable implies continuous, and why the reverse fails.</li>
+<li>State Rolle’s Theorem and the Mean Value Theorem with every condition.</li>
+</ul>
+</section>
+<section class="card topic" id="limits">
+<header class="topic-head"><span class="num">2.1</span><h2>Limits &amp; the ε⁠–⁠δ Definition</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A friend asks for a pancake that weighs 100 grams, within 5 grams. You work out how carefully to pour. Then your friend says “within 1 gram”, and you must pour more carefully. A limit is a promise that you can always win this game.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The limit of f at a is the value that f(x) closes in on as x closes in on a. Your friend picks a tolerance ε for the output. You answer with a tolerance δ for the input.</p>
+<p>One rule surprises people. The game never tests x = a itself. So the value f(a) has no effect on the limit, and f(a) need not even exist.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="The line y = 3x minus 1 near x = 2. A horizontal band of half-height epsilon around 5 is matched by a vertical band of half-width delta around 2.">
+<path d="M90 250H600M90 20V250" class="lx none"/>
+<rect x="90" y="96.7" width="510" height="76.7" class="fb o2"/>
+<rect x="272.1" y="20" width="145.7" height="230" class="fa o2"/>
+<path d="M129.7 248.3L135.3 245.3L141 242.3L146.7 239.4L152.3 236.4L158 233.4L163.7 230.4L169.3 227.4L175 224.4L180.7 221.5L186.3 218.5L192 215.5L197.7 212.5L203.3 209.5L209 206.6L214.7 203.6L220.3 200.6L226 197.6L231.7 194.6L237.3 191.6L243 188.7L248.7 185.7L254.3 182.7L260 179.7L265.7 176.7L271.3 173.8L277 170.8L282.7 167.8L288.3 164.8L294 161.8L299.7 158.9L305.3 155.9L311 152.9L316.7 149.9L322.3 146.9L328 143.9L333.7 141L339.3 138L345 135L350.7 132L356.3 129L362 126.1L367.7 123.1L373.3 120.1L379 117.1L384.7 114.1L390.3 111.1L396 108.2L401.7 105.2L407.3 102.2L413 99.2L418.7 96.2L424.3 93.3L430 90.3L435.7 87.3L441.3 84.3L447 81.3L452.7 78.4L458.3 75.4L464 72.4L469.7 69.4L475.3 66.4L481 63.4L486.7 60.5L492.3 57.5L498 54.5L503.7 51.5L509.3 48.5L515 45.6L520.7 42.6L526.3 39.6L532 36.6L537.7 33.6L543.3 30.6L549 27.7L554.7 24.7L560.3 21.7" class="lb none"/>
+<circle cx="345" cy="135" r="5" class="fc lb"/>
+<text x="272.1" y="270" class="mid sm">2 − δ</text>
+<text x="345" y="270" class="mid sm">2</text>
+<text x="417.9" y="270" class="mid sm">2 + δ</text>
+<text x="82" y="178.3" class="end sm">5 − ε</text>
+<text x="82" y="140" class="end sm">5</text>
+<text x="82" y="101.7" class="end sm">5 + ε</text>
+<text x="594" y="88.7" class="end sm">your target band</text>
+<text x="425.9" y="230.8" class="sm">your allowed inputs</text>
+</svg></div>
+<figcaption>Inside the amber strip, the line stays inside the blue band. The hollow dot reminds you that x = 2 is never tested.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div><span class="op lim"><b>lim</b><i>x → a</i></span> f(x) = L</div>
+</div>
+<p class="inwords"><b>In words:</b> f(x) gets as close to L as you like, once x is close enough to a but not equal to a.</p>
+<div class="thm">
+<h4>Definition: limit</h4>
+<p><b>Setting:</b> f is defined on an open interval around a, except possibly at a itself.</p>
+<p><b>Meaning:</b> For <strong>every</strong> ε &gt; 0 there <strong>exists</strong> a δ &gt; 0 such that 0 &lt; |x − a| &lt; δ implies |f(x) − L| &lt; ε.</p>
+</div>
+<p class="inwords"><b>In words:</b> Name any output tolerance ε. I can find an input tolerance δ that keeps f(x) within ε of L.</p>
+<dl class="sym">
+<div><dt>ε</dt><dd>“Epsilon”: how close the output must be to L. It is chosen first.</dd></div>
+<div><dt>δ</dt><dd>“Delta”: how close the input must be to a. It may depend on ε.</dd></div>
+<div><dt>0 &lt; |x − a|</dt><dd>This says x <span class="ne">≠</span> a. It is why f(a) never matters.</dd></div>
+<div><dt>L</dt><dd>The limit, a real number.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Prove that the limit of 3x − 1 as x → 2 is 5. Then test your δ with ε = 0.3.</p>
+<ol class="steps">
+<li>Start from the target: |f(x) − 5| = |3x − 1 − 5| = |3x − 6| = 3|x − 2|.</li>
+<li>We want 3|x − 2| &lt; ε. That is the same as |x − 2| &lt; <span class="frac"><span>ε</span><span>3</span></span>.</li>
+<li>So choose δ = <span class="frac"><span>ε</span><span>3</span></span>. If 0 &lt; |x − 2| &lt; δ, then |f(x) − 5| &lt; 3 · <span class="frac"><span>ε</span><span>3</span></span> = ε.</li>
+<li>For ε = 0.3, δ = 0.1. Inputs between 1.9 and 2.1 give outputs between 4.7 and 5.3.</li>
+</ol>
+<p class="answer">The limit is 5, and δ = ε/3 works for every ε &gt; 0</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>The limit L</b><p>What f(x) approaches near a. It ignores the point a.</p></div><div><b>The value f(a)</b><p>What f gives at a. It may differ from L, or be missing.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>For the same line, your friend picks ε = 0.06. Name a δ that works. Would δ = 0.01 also work?</p>
+<details class="reveal"><summary>Show answer</summary><p>δ = 0.06/3 = 0.02 works. So does 0.01, because any smaller δ is safe too.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="one-sided">
+<header class="topic-head"><span class="num">2.2</span><h2>One-Sided Limits, Limit Laws &amp; the Squeeze Theorem</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Two police officers walk a suspect to the station, one on each side. Both officers arrive at the same door. The suspect has no choice but to arrive there too.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>You can approach a from the left or from the right. The two-sided limit exists only when both approaches agree.</p>
+<p>Limits also respect arithmetic, as long as each separate limit exists. When a function is too wild to handle directly, trap it between two tame ones.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="The graph of x squared times sin of 1 over x wiggles faster and faster near 0, but stays trapped between x squared and minus x squared.">
+<path d="M40 147H600M320 24V270" class="lx none"/>
+<path d="M145 147v5" class="lx"/>
+<text x="145" y="165" class="mid sm mu">−0.2</text>
+<path d="M495 147v5" class="lx"/>
+<text x="495" y="165" class="mid sm mu">0.2</text>
+<path d="M600 145L581.6 168.1L565.4 184.9L551.2 196.1L538.5 202.5L527.1 205L516.9 204.2L507.6 200.8L499.1 195.4L491.4 188.5L484.3 180.8L477.8 172.6L471.8 164.5L466.2 156.6L461 149.4L456.2 143L451.7 137.6L447.5 133.3L443.5 130.2L439.8 128.3L436.3 127.4L433 127.6L429.9 128.6L426.9 130.5L424.1 132.9L421.4 135.7L418.9 138.8L416.5 142L414.2 145.1L412.1 148L410 150.7L408 152.9L406.1 154.6L404.3 155.9L402.5 156.6L400.8 156.9L399.2 156.6L397.7 155.9L396.2 154.8L394.8 153.5L393.4 151.9L392 150.2L390.8 148.5L389.5 146.9L388.3 145.3L387.2 143.9L386.1 142.8L385 141.9L383.9 141.4L382.9 141.1L381.9 141.1L381 141.4L380.1 142L379.2 142.7L378.3 143.6L377.5 144.7L376.7 145.7L375.9 146.8L375.1 147.8L374.3 148.7L373.6 149.5L372.9 150.2L372.2 150.6L371.5 150.9L370.9 150.9L370.2 150.8L369.6 150.5L369 150.1L368.4 149.5L367.8 148.8L367.2 148.1L366.7 147.3L366.1 146.6L365.6 146L365.1 145.4L364.6 144.9L364.1 144.5L363.6 144.3L363.1 144.2L362.7 144.2L362.2 144.4L361.8 144.7L361.3 145.1L360.9 145.5L360.5 146.1L360.1 146.6L359.7 147.1L359.3 147.6L358.9 148.1L358.5 148.5L358.2 148.8L357.8 149L357.4 149.1L357.1 149.1L356.8 149L356.4 148.8L356.1 148.5L355.8 148.2L355.4 147.8L355.1 147.4L354.8 147L354.5 146.6L354.2 146.2L353.9 145.9L353.6 145.7L353.4 145.5L353.1 145.4L352.8 145.4L352.5 145.4L352.3 145.5L352 145.7L351.8 146L351.5 146.3L351.3 146.6L351 146.9L350.8 147.2L350.5 147.5L350.3 147.8L350.1 148L349.9 148.2L349.6 148.3L349.4 148.3L349.2 148.3L349 148.2L348.8 148.1L348.6 147.9L348.4 147.7L348.2 147.4L348 147.2L347.8 146.9L347.6 146.6L347.4 146.4L347.2 146.2L347 146.1L346.8 146L346.7 145.9L346.5 145.9L346.3 146L346.1 146.1L346 146.2L345.8 146.4L345.6 146.6L345.5 146.8L345.3 147L345.1 147.2L345 147.4L344.8 147.6L344.7 147.7L344.5 147.8L344.4 147.9L344.2 147.9L344.1 147.9L343.9 147.8L343.8 147.7L343.6 147.5L343.5 147.4L343.4 147.2L343.2 147L343.1 146.8L343 146.7L342.8 146.5L342.7 146.4L342.6 146.3L342.4 146.3L342.3 146.2L342.2 146.3L342.1 146.3L341.9 146.4L341.8 146.5L341.5 146.9L341.2 147.3L340.9 147.6L340.6 147.6L340.3 147.5L340 147.2L339.8 146.8L339.5 146.5L339.2 146.4L339 146.5L338.7 146.8L338.5 147.1L338.3 147.4L338 147.5L337.8 147.4L337.6 147.3L337.4 147L337.2 146.7L337 146.6L336.8 146.6L336.6 146.7L336.4 146.9L336.2 147.2L336.1 147.3L335.9 147.4L335.7 147.3L335.5 147.1L335.4 146.9L335.2 146.7L335.1 146.7L334.9 146.7L334.8 146.9L334.6 147.1L334.5 147.2L334.3 147.3L334.2 147.3L334 147.2L333.9 147L333.8 146.8L333.7 146.7L333.5 146.7L333.4 146.8L333.3 147L333.2 147.1L333 147.2L332.9 147.3L332.8 147.2L332.7 147.1L332.6 146.9L332.5 146.8L332.4 146.8L332.3 146.8L332.2 146.9L332.1 147.1L332 147.2L331.9 147.2L331.8 147.2L331.7 147.1L331.6 147L331.5 146.9L331.4 146.8L331.3 146.8L331.2 146.9L331.1 147L331.1 147.1L331 147.2L330.9 147.2L330.8 147.1L330.7 147L330.7 146.9L330.6 146.9L330.5 146.8L330.4 146.9L330.4 146.9L330.3 147L330.2 147.1L330.1 147.2L330.1 147.1L330 147.1L329.9 147L329.9 146.9L329.8 146.9L329.7 146.9L329.7 146.9L329.6 147L329.5 147.1L329.5 147.1L329.4 147.1L329.4 147.1L329.3 147L329.2 146.9L329.2 146.9L329.1 146.9L329.1 146.9L329 147L329 147L328.9 147.1L328.8 147.1L328.8 147.1L328.7 147.1L328.7 147L328.6 146.9L328.6 146.9L328.5 146.9L328.5 146.9L328.4 147L328.4 147.1L328.3 147.1L328.3 147.1L328.2 147.1L328.2 147L328.2 147L328.1 146.9L328.1 146.9L328 146.9L328 147L327.9 147L327.9 147.1L327.8 147.1L327.8 147.1L327.8 147L327.7 147L327.7 146.9L327.6 146.9L327.6 146.9L327.6 147L327.5 147L327.5 147.1L327.4 147.1L327.4 147.1L327.4 147.1L327.3 147L327.3 147L327.3 146.9L327.2 146.9L327.2 146.9L327.2 147L327.1 147L327.1 147.1L327.1 147.1L327 147.1L327 147L327 147L326.9 146.9L326.9 146.9L326.9 146.9L326.8 147L326.8 147L326.8 147L326.7 147.1L326.7 147.1L326.7 147L326.6 147L326.6 147L326.6 146.9L326.5 146.9L326.5 147L326.5 147L326.5 147L326.4 147.1L326.4 147.1L326.4 147.1L326.3 147L326.3 147L326.3 147L326.3 146.9L326.2 146.9L326.2 147L326.2 147L326.2 147L326.1 147.1L326.1 147.1L326.1 147L326.1 147L326 147L326 146.9L326 146.9L326 147L325.9 147L325.9 147L325.9 147L325.9 147.1L325.8 147L325.8 147L325.8 147L325.8 147L325.7 146.9L325.7 147L325.7 147L325.7 147L325.7 147L325.6 147L325.6 147L325.6 147L325.6 147L325.5 147L325.5 147L325.5 147L325.5 147" class="lb none"/>
+<path d="M40 149L58.4 125.9L74.6 109.1L88.8 97.9L101.5 91.5L112.9 89L123.1 89.8L132.4 93.2L140.9 98.6L148.6 105.5L155.7 113.2L162.2 121.4L168.2 129.5L173.8 137.4L179 144.6L183.8 151L188.3 156.4L192.5 160.7L196.5 163.8L200.2 165.7L203.7 166.6L207 166.4L210.1 165.4L213.1 163.5L215.9 161.1L218.6 158.3L221.1 155.2L223.5 152L225.8 148.9L227.9 146L230 143.3L232 141.1L233.9 139.4L235.7 138.1L237.5 137.4L239.2 137.1L240.8 137.4L242.3 138.1L243.8 139.2L245.2 140.5L246.6 142.1L248 143.8L249.2 145.5L250.5 147.1L251.7 148.7L252.8 150.1L253.9 151.2L255 152.1L256.1 152.6L257.1 152.9L258.1 152.9L259 152.6L259.9 152L260.8 151.3L261.7 150.4L262.5 149.3L263.3 148.3L264.1 147.2L264.9 146.2L265.7 145.3L266.4 144.5L267.1 143.8L267.8 143.4L268.5 143.1L269.1 143.1L269.8 143.2L270.4 143.5L271 143.9L271.6 144.5L272.2 145.2L272.8 145.9L273.3 146.7L273.9 147.4L274.4 148L274.9 148.6L275.4 149.1L275.9 149.5L276.4 149.7L276.9 149.8L277.3 149.8L277.8 149.6L278.2 149.3L278.7 148.9L279.1 148.5L279.5 147.9L279.9 147.4L280.3 146.9L280.7 146.4L281.1 145.9L281.5 145.5L281.8 145.2L282.2 145L282.6 144.9L282.9 144.9L283.2 145L283.6 145.2L283.9 145.5L284.2 145.8L284.6 146.2L284.9 146.6L285.2 147L285.5 147.4L285.8 147.8L286.1 148.1L286.4 148.3L286.6 148.5L286.9 148.6L287.2 148.6L287.5 148.6L287.7 148.5L288 148.3L288.2 148L288.5 147.7L288.7 147.4L289 147.1L289.2 146.8L289.5 146.5L289.7 146.2L289.9 146L290.1 145.8L290.4 145.7L290.6 145.7L290.8 145.7L291 145.8L291.2 145.9L291.4 146.1L291.6 146.3L291.8 146.6L292 146.8L292.2 147.1L292.4 147.4L292.6 147.6L292.8 147.8L293 147.9L293.2 148L293.3 148.1L293.5 148.1L293.7 148L293.9 147.9L294 147.8L294.2 147.6L294.4 147.4L294.5 147.2L294.7 147L294.9 146.8L295 146.6L295.2 146.4L295.3 146.3L295.5 146.2L295.6 146.1L295.8 146.1L295.9 146.1L296.1 146.2L296.2 146.3L296.4 146.5L296.5 146.6L296.6 146.8L296.8 147L296.9 147.2L297 147.3L297.2 147.5L297.3 147.6L297.4 147.7L297.6 147.7L297.7 147.8L297.8 147.7L297.9 147.7L298.1 147.6L298.2 147.5L298.5 147.1L298.8 146.7L299.1 146.4L299.4 146.4L299.7 146.5L300 146.8L300.2 147.2L300.5 147.5L300.8 147.6L301 147.5L301.3 147.2L301.5 146.9L301.7 146.6L302 146.5L302.2 146.6L302.4 146.7L302.6 147L302.8 147.3L303 147.4L303.2 147.4L303.4 147.3L303.6 147.1L303.8 146.8L303.9 146.7L304.1 146.6L304.3 146.7L304.5 146.9L304.6 147.1L304.8 147.3L304.9 147.3L305.1 147.3L305.2 147.1L305.4 146.9L305.5 146.8L305.7 146.7L305.8 146.7L306 146.8L306.1 147L306.2 147.2L306.3 147.3L306.5 147.3L306.6 147.2L306.7 147L306.8 146.9L307 146.8L307.1 146.7L307.2 146.8L307.3 146.9L307.4 147.1L307.5 147.2L307.6 147.2L307.7 147.2L307.8 147.1L307.9 146.9L308 146.8L308.1 146.8L308.2 146.8L308.3 146.9L308.4 147L308.5 147.1L308.6 147.2L308.7 147.2L308.8 147.1L308.9 147L308.9 146.9L309 146.8L309.1 146.8L309.2 146.9L309.3 147L309.3 147.1L309.4 147.1L309.5 147.2L309.6 147.1L309.6 147.1L309.7 147L309.8 146.9L309.9 146.8L309.9 146.9L310 146.9L310.1 147L310.1 147.1L310.2 147.1L310.3 147.1L310.3 147.1L310.4 147L310.5 146.9L310.5 146.9L310.6 146.9L310.6 146.9L310.7 147L310.8 147.1L310.8 147.1L310.9 147.1L310.9 147.1L311 147L311 147L311.1 146.9L311.2 146.9L311.2 146.9L311.3 146.9L311.3 147L311.4 147.1L311.4 147.1L311.5 147.1L311.5 147.1L311.6 147L311.6 146.9L311.7 146.9L311.7 146.9L311.8 146.9L311.8 147L311.8 147L311.9 147.1L311.9 147.1L312 147.1L312 147L312.1 147L312.1 146.9L312.2 146.9L312.2 146.9L312.2 147L312.3 147L312.3 147.1L312.4 147.1L312.4 147.1L312.4 147L312.5 147L312.5 146.9L312.6 146.9L312.6 146.9L312.6 146.9L312.7 147L312.7 147L312.7 147.1L312.8 147.1L312.8 147.1L312.8 147L312.9 147L312.9 146.9L312.9 146.9L313 146.9L313 147L313 147L313.1 147.1L313.1 147.1L313.1 147.1L313.2 147L313.2 147L313.2 147L313.3 146.9L313.3 146.9L313.3 147L313.4 147L313.4 147L313.4 147.1L313.5 147.1L313.5 147L313.5 147L313.5 147L313.6 146.9L313.6 146.9L313.6 146.9L313.7 147L313.7 147L313.7 147L313.7 147.1L313.8 147.1L313.8 147L313.8 147L313.8 147L313.9 146.9L313.9 146.9L313.9 147L313.9 147L314 147L314 147.1L314 147.1L314 147L314.1 147L314.1 147L314.1 147L314.1 146.9L314.2 147L314.2 147L314.2 147L314.2 147L314.3 147.1L314.3 147L314.3 147L314.3 147L314.3 147L314.4 147L314.4 147L314.4 147L314.4 147L314.5 147L314.5 147L314.5 147L314.5 147" class="lb none"/>
+<path d="M40 27L46.2 32.3L52.4 37.5L58.7 42.5L64.9 47.4L71.1 52.2L77.3 56.9L83.6 61.5L89.8 65.9L96 70.2L102.2 74.4L108.4 78.5L114.7 82.5L120.9 86.3L127.1 90.1L133.3 93.7L139.6 97.2L145.8 100.6L152 103.8L158.2 107L164.4 110L170.7 112.9L176.9 115.7L183.1 118.3L189.3 120.9L195.6 123.3L201.8 125.6L208 127.8L214.2 129.9L220.4 131.8L226.7 133.7L232.9 135.4L239.1 137L245.3 138.5L251.6 139.8L257.8 141.1L264 142.2L270.2 143.2L276.4 144.1L282.7 144.9L288.9 145.5L295.1 146.1L301.3 146.5L307.6 146.8L313.8 146.9L320 147L326.2 146.9L332.4 146.8L338.7 146.5L344.9 146.1L351.1 145.5L357.3 144.9L363.6 144.1L369.8 143.2L376 142.2L382.2 141.1L388.4 139.8L394.7 138.5L400.9 137L407.1 135.4L413.3 133.7L419.6 131.8L425.8 129.9L432 127.8L438.2 125.6L444.4 123.3L450.7 120.9L456.9 118.3L463.1 115.7L469.3 112.9L475.6 110L481.8 107L488 103.8L494.2 100.6L500.4 97.2L506.7 93.7L512.9 90.1L519.1 86.3L525.3 82.5L531.6 78.5L537.8 74.4L544 70.2L550.2 65.9L556.4 61.5L562.7 56.9L568.9 52.2L575.1 47.4L581.3 42.5L587.6 37.5L593.8 32.3L600 27" class="la dash none"/>
+<path d="M40 267L46.2 261.7L52.4 256.5L58.7 251.5L64.9 246.6L71.1 241.8L77.3 237.1L83.6 232.5L89.8 228.1L96 223.8L102.2 219.6L108.4 215.5L114.7 211.5L120.9 207.7L127.1 203.9L133.3 200.3L139.6 196.8L145.8 193.4L152 190.2L158.2 187L164.4 184L170.7 181.1L176.9 178.3L183.1 175.7L189.3 173.1L195.6 170.7L201.8 168.4L208 166.2L214.2 164.1L220.4 162.2L226.7 160.3L232.9 158.6L239.1 157L245.3 155.5L251.6 154.2L257.8 152.9L264 151.8L270.2 150.8L276.4 149.9L282.7 149.1L288.9 148.5L295.1 147.9L301.3 147.5L307.6 147.2L313.8 147.1L320 147L326.2 147.1L332.4 147.2L338.7 147.5L344.9 147.9L351.1 148.5L357.3 149.1L363.6 149.9L369.8 150.8L376 151.8L382.2 152.9L388.4 154.2L394.7 155.5L400.9 157L407.1 158.6L413.3 160.3L419.6 162.2L425.8 164.1L432 166.2L438.2 168.4L444.4 170.7L450.7 173.1L456.9 175.7L463.1 178.3L469.3 181.1L475.6 184L481.8 187L488 190.2L494.2 193.4L500.4 196.8L506.7 200.3L512.9 203.9L519.1 207.7L525.3 211.5L531.6 215.5L537.8 219.6L544 223.8L550.2 228.1L556.4 232.5L562.7 237.1L568.9 241.8L575.1 246.6L581.3 251.5L587.6 256.5L593.8 261.7L600 267" class="la dash none"/>
+<circle cx="320" cy="147" r="4" class="fa"/>
+<text x="71.5" y="37.6" class="sm ta b">x²</text>
+<text x="71.5" y="264.4" class="sm ta b">−x²</text>
+</svg></div>
+<figcaption>The blue curve never stops wiggling near 0. The dashed curves still force it to 0. The point at 0 marks the limit.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: two sides must agree</h4>
+<p>Let f be defined on both sides of a. The limit of f at a exists and equals L <strong>exactly when</strong> <span class="op lim"><b>lim</b><i>x → a<sup>−</sup></i></span> f(x) = L and <span class="op lim"><b>lim</b><i>x → a<sup>+</sup></i></span> f(x) = L.</p>
+</div>
+<p class="inwords"><b>In words:</b> Come from the left, then from the right. If both walks end at L, the limit is L.</p>
+<div class="thm">
+<h4>Theorem: limit laws</h4>
+<p><b>If</b> lim f(x) = L and lim g(x) = M as x → a, and <strong>both exist</strong> as real numbers,</p>
+<p><b>then</b> lim (f + g) = L + M, lim (f · g) = L · M, and lim <span class="frac"><span>f</span><span>g</span></span> = <span class="frac"><span>L</span><span>M</span></span> provided M <span class="ne">≠</span> 0.</p>
+</div>
+<div class="thm">
+<h4>Squeeze Theorem</h4>
+<p><b>If</b> g(x) ≤ f(x) ≤ h(x) for all x near a with x <span class="ne">≠</span> a, and lim g(x) = lim h(x) = L as x → a,</p>
+<p><b>then</b> lim f(x) = L as x → a.</p>
+</div>
+<p class="inwords"><b>In words:</b> A function trapped between two others must share their common limit.</p>
+<dl class="sym">
+<div><dt>x → a<sup>−</sup></dt><dd>x approaches a from the left, through values below a.</dd></div>
+<div><dt>x → a<sup>+</sup></dt><dd>x approaches a from the right, through values above a.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find the limit of f(x) = x<sup>2</sup> sin(1/x) as x → 0.</p>
+<ol class="steps">
+<li>The product law does not apply. sin(1/x) has no limit at 0, because it swings between −1 and 1 forever.</li>
+<li>But the size of a sine is controlled: −1 ≤ sin(1/x) ≤ 1 for every x <span class="ne">≠</span> 0.</li>
+<li>Multiply by x<sup>2</sup> &gt; 0: −x<sup>2</sup> ≤ x<sup>2</sup> sin(1/x) ≤ x<sup>2</sup>.</li>
+<li>Both outer functions approach 0 as x → 0.</li>
+<li>By the Squeeze Theorem, the middle one approaches 0 as well.</li>
+</ol>
+<p class="answer">The limit is 0</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>A law that applies</b><p>Both limits exist. Then you may add, multiply or divide them.</p></div><div><b>A law that does not</b><p>One limit is missing. x · (1/x) still has limit 1 at 0, though 1/x has none. The law stays silent, and the limit may or may not exist.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Find both one-sided limits of |x|/x at 0. Does the two-sided limit exist?</p>
+<details class="reveal"><summary>Show answer</summary><p>For x &lt; 0 the value is −1, and for x &gt; 0 it is 1. The sides disagree, so the two-sided limit does not exist.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="infinity">
+<header class="topic-head"><span class="num">2.3</span><h2>Limits at Infinity &amp; Infinite Limits</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Leave a cup of tea on the table. It cools toward room temperature and settles there. Now hold a microphone near its own speaker. The sound grows and grows. Infinity plays a different role in each story.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>In the first story the input runs to infinity and the output settles. In the second, the output grows without bound.</p>
+<p>Infinity is not a number you can plug in. It is short for “beyond every bound you name”.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 720 270" style="min-width:620px" role="img" aria-label="Left: a curve settling toward the horizontal line 1.5. Right: 1 over x squared rising without bound on both sides of 0.">
+<path d="M45 235H345M45 36V235" class="lx none"/>
+<path d="M120 235v5" class="lx"/>
+<text x="120" y="253" class="mid sm mu">5</text>
+<path d="M195 235v5" class="lx"/>
+<text x="195" y="253" class="mid sm mu">10</text>
+<path d="M270 235v5" class="lx"/>
+<text x="270" y="253" class="mid sm mu">15</text>
+<path d="M345 235v5" class="lx"/>
+<text x="345" y="253" class="mid sm mu">20</text>
+<path d="M45 182.6h-5" class="lx"/>
+<text x="37" y="186.6" class="end sm mu">0.5</text>
+<path d="M45 130.3h-5" class="lx"/>
+<text x="37" y="134.3" class="end sm mu">1</text>
+<path d="M45 77.9h-5" class="lx"/>
+<text x="37" y="81.9" class="end sm mu">1.5</text>
+<text x="195" y="26" class="mid b">Limit at infinity</text>
+<path d="M45 193.1L48.3 195.4L51.7 193.3L55 187.6L58.3 179.6L61.7 170.6L65 161.5L68.3 153L71.7 145.2L75 138.3L78.3 132.3L81.7 127L85 122.4L88.3 118.4L91.7 114.9L95 111.9L98.3 109.2L101.7 106.9L105 104.8L108.3 102.9L111.7 101.3L115 99.8L118.3 98.5L121.7 97.3L125 96.2L128.3 95.2L131.7 94.4L135 93.5L138.3 92.8L141.7 92.1L145 91.5L148.3 90.9L151.7 90.3L155 89.8L158.3 89.4L161.7 88.9L165 88.5L168.3 88.1L171.7 87.8L175 87.5L178.3 87.1L181.7 86.8L185 86.6L188.3 86.3L191.7 86.1L195 85.8L198.3 85.6L201.7 85.4L205 85.2L208.3 85L211.7 84.8L215 84.6L218.3 84.5L221.7 84.3L225 84.2L228.3 84L231.7 83.9L235 83.7L238.3 83.6L241.7 83.5L245 83.4L248.3 83.3L251.7 83.1L255 83L258.3 82.9L261.7 82.8L265 82.7L268.3 82.7L271.7 82.6L275 82.5L278.3 82.4L281.7 82.3L285 82.3L288.3 82.2L291.7 82.1L295 82L298.3 82L301.7 81.9L305 81.8L308.3 81.8L311.7 81.7L315 81.7L318.3 81.6L321.7 81.6L325 81.5L328.3 81.4L331.7 81.4L335 81.4L338.3 81.3L341.7 81.3L345 81.2" class="lb none"/>
+<path d="M45 77.9L345 77.9" class="la dash"/>
+<text x="345" y="69.9" class="end sm">y = 3/2</text>
+<path d="M405 235H700M552.5 36V235" class="lx none"/>
+<path d="M454.2 235v5" class="lx"/>
+<text x="454.2" y="253" class="mid sm mu">−2</text>
+<path d="M503.3 235v5" class="lx"/>
+<text x="503.3" y="253" class="mid sm mu">−1</text>
+<path d="M601.7 235v5" class="lx"/>
+<text x="601.7" y="253" class="mid sm mu">1</text>
+<path d="M650.8 235v5" class="lx"/>
+<text x="650.8" y="253" class="mid sm mu">2</text>
+<path d="M552.5 135.5h-5" class="lx"/>
+<text x="544.5" y="139.5" class="end sm mu">5</text>
+<text x="552.5" y="26" class="mid b">Infinite limit: 1/x²</text>
+<path d="M405 232.8L406.1 232.8L407.2 232.7L408.3 232.7L409.4 232.7L410.5 232.6L411.6 232.6L412.7 232.5L413.8 232.5L414.9 232.5L416 232.4L417.1 232.4L418.2 232.3L419.3 232.3L420.4 232.2L421.5 232.2L422.6 232.1L423.7 232.1L424.8 232.1L425.9 232L427 231.9L428.1 231.9L429.2 231.8L430.3 231.8L431.4 231.7L432.5 231.7L433.6 231.6L434.7 231.5L435.8 231.5L436.9 231.4L438 231.3L439.1 231.3L440.2 231.2L441.3 231.1L442.4 231L443.5 231L444.6 230.9L445.7 230.8L446.8 230.7L447.9 230.6L449 230.5L450.1 230.4L451.2 230.3L452.3 230.2L453.4 230.1L454.5 230L455.6 229.9L456.7 229.8L457.8 229.6L458.9 229.5L460 229.4L461.1 229.2L462.2 229.1L463.3 229L464.4 228.8L465.5 228.7L466.6 228.5L467.7 228.3L468.8 228.1L469.9 228L471 227.8L472.1 227.6L473.2 227.4L474.3 227.1L475.4 226.9L476.5 226.7L477.6 226.4L478.7 226.2L479.8 225.9L480.9 225.6L481.9 225.3L483 225L484.1 224.7L485.2 224.4L486.3 224L487.4 223.6L488.5 223.2L489.6 222.8L490.7 222.4L491.8 221.9L492.9 221.4L494 220.9L495.1 220.4L496.2 219.8L497.3 219.2L498.4 218.5L499.5 217.8L500.6 217.1L501.7 216.3L502.8 215.5L503.9 214.6L505 213.6L506.1 212.6L507.2 211.5L508.3 210.3L509.4 209.1L510.5 207.7L511.6 206.2L512.7 204.6L513.8 202.8L514.9 200.9L516 198.8L517.1 196.6L518.2 194L519.3 191.3L520.4 188.2L521.5 184.9L522.6 181.1L523.7 176.9L524.8 172.2L525.9 166.9L527 160.9L528.1 154.1L529.2 146.2L530.3 137.2L531.4 126.8L532.5 114.5L533.6 100.1L534.7 82.9L535.8 62.2L536.9 37" class="lb none"/>
+<path d="M568.1 37L569.2 62.2L570.3 82.9L571.4 100.1L572.5 114.5L573.6 126.8L574.7 137.2L575.8 146.2L576.9 154.1L578 160.9L579.1 166.9L580.2 172.2L581.3 176.9L582.4 181.1L583.5 184.9L584.6 188.2L585.7 191.3L586.8 194L587.9 196.6L589 198.8L590.1 200.9L591.2 202.8L592.3 204.6L593.4 206.2L594.5 207.7L595.6 209.1L596.7 210.3L597.8 211.5L598.9 212.6L600 213.6L601.1 214.6L602.2 215.5L603.3 216.3L604.4 217.1L605.5 217.8L606.6 218.5L607.7 219.2L608.8 219.8L609.9 220.4L611 220.9L612.1 221.4L613.2 221.9L614.3 222.4L615.4 222.8L616.5 223.2L617.6 223.6L618.7 224L619.8 224.4L620.9 224.7L622 225L623.1 225.3L624.1 225.6L625.2 225.9L626.3 226.2L627.4 226.4L628.5 226.7L629.6 226.9L630.7 227.1L631.8 227.4L632.9 227.6L634 227.8L635.1 228L636.2 228.1L637.3 228.3L638.4 228.5L639.5 228.7L640.6 228.8L641.7 229L642.8 229.1L643.9 229.2L645 229.4L646.1 229.5L647.2 229.6L648.3 229.8L649.4 229.9L650.5 230L651.6 230.1L652.7 230.2L653.8 230.3L654.9 230.4L656 230.5L657.1 230.6L658.2 230.7L659.3 230.8L660.4 230.9L661.5 231L662.6 231L663.7 231.1L664.8 231.2L665.9 231.3L667 231.3L668.1 231.4L669.2 231.5L670.3 231.5L671.4 231.6L672.5 231.7L673.6 231.7L674.7 231.8L675.8 231.8L676.9 231.9L678 231.9L679.1 232L680.2 232.1L681.3 232.1L682.4 232.1L683.5 232.2L684.6 232.2L685.7 232.3L686.8 232.3L687.9 232.4L689 232.4L690.1 232.5L691.2 232.5L692.3 232.5L693.4 232.6L694.5 232.6L695.6 232.7L696.7 232.7L697.8 232.7L698.9 232.8L700 232.8" class="lb none"/>
+</svg></div>
+<figcaption>On the left, x goes to infinity and y settles. On the right, x settles at 0 and y goes to infinity.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div><span class="op lim"><b>lim</b><i>x → ∞</i></span> f(x) = L  means:</div>
+<div>for every ε &gt; 0 there is an N such that  x &gt; N  ⇒  |f(x) − L| &lt; ε</div>
+</div>
+<p class="inwords"><b>In words:</b> Go far enough right, and the graph stays within ε of the height L.</p>
+<div class="formula">
+<div><span class="op lim"><b>lim</b><i>x → a</i></span> f(x) = ∞  means:</div>
+<div>for every M there is a δ &gt; 0 such that  0 &lt; |x − a| &lt; δ  ⇒  f(x) &gt; M</div>
+</div>
+<p class="inwords"><b>In words:</b> Name any height M. Close enough to a, the graph is above it.</p>
+<dl class="sym">
+<div><dt>N</dt><dd>How far right you must go. It depends on ε.</dd></div>
+<div><dt>M</dt><dd>Any height you name, however large.</dd></div>
+<div><dt>asymptote</dt><dd>A line the graph approaches. In the first case it is y = L, and in the second it is x = a.</dd></div>
+</dl>
+<p>Writing “= ∞” describes how a limit fails. No real number is the limit, so the limit laws for real numbers do not apply.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find the limit of f(x) = <span class="frac"><span>3x<sup>2</sup> − x + 2</span><span>2x<sup>2</sup> + 5</span></span> as x → ∞.</p>
+<ol class="steps">
+<li>Top and bottom both grow without bound. So divide both by the highest power, x<sup>2</sup>.</li>
+<li>f(x) = <span class="frac"><span>3 − 1/x + 2/x<sup>2</sup></span><span>2 + 5/x<sup>2</sup></span></span> for x <span class="ne">≠</span> 0.</li>
+<li>As x → ∞, the terms 1/x, 2/x<sup>2</sup> and 5/x<sup>2</sup> all approach 0.</li>
+<li>The limit laws give <span class="frac"><span>3 − 0 + 0</span><span>2 + 0</span></span> = 1.5.</li>
+<li>Check at x = 100: <span class="frac"><span>29902</span><span>20005</span></span> = 1.4947, already close.</li>
+</ol>
+<p class="answer">The limit is 3/2, so y = 3/2 is a horizontal asymptote</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Limit at infinity</b><p>x → ∞. The answer may be an ordinary number, such as 3/2.</p></div><div><b>Infinite limit</b><p>f(x) → ∞. The output has no real limit.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Does 1/x have a limit at 0? What about 1/x<sup>2</sup>?</p>
+<details class="reveal"><summary>Show answer</summary><p>1/x falls to −∞ on the left and rises to ∞ on the right, so we cannot even write ∞. For 1/x<sup>2</sup> both sides rise, so we write ∞. Neither has a real limit.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="lhopital">
+<header class="topic-head"><span class="num">2.4</span><h2>Indeterminate Forms &amp; L’Hôpital’s Rule</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Two runners both head for zero, one on top of a fraction and one below. Knowing that both reach zero tells you nothing about the ratio. You need to compare their speeds.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A form such as 0/0 is a question, not an answer. The limit could be anything, so we call the form indeterminate.</p>
+<p>L’Hôpital’s rule replaces the two functions by their slopes, which are their speeds. But it works only under strict conditions.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 270" role="img" aria-label="The graph of 1 minus cos x over x squared. It has a hole at x = 0 at height one half.">
+<path d="M60 210.4H600M330 20V235" class="lx none"/>
+<path d="M127.5 210.4v5" class="lx"/>
+<text x="127.5" y="228.4" class="mid sm mu">−6</text>
+<path d="M228.8 210.4v5" class="lx"/>
+<text x="228.8" y="228.4" class="mid sm mu">−3</text>
+<path d="M431.2 210.4v5" class="lx"/>
+<text x="431.2" y="228.4" class="mid sm mu">3</text>
+<path d="M532.5 210.4v5" class="lx"/>
+<text x="532.5" y="228.4" class="mid sm mu">6</text>
+<path d="M330 133.6h-5" class="lx"/>
+<text x="322" y="137.6" class="end sm mu">0.25</text>
+<path d="M60 204.9L63.4 205.3L66.8 205.7L70.1 206L73.5 206.4L76.9 206.9L80.2 207.3L83.6 207.7L87 208.1L90.4 208.5L93.8 208.9L97.1 209.2L100.5 209.6L103.9 209.8L107.3 210.1L110.6 210.3L114 210.4L117.4 210.4L120.8 210.4L124.1 210.3L127.5 210.1L130.9 209.8L134.2 209.4L137.6 208.9L141 208.2L144.4 207.5L147.8 206.6L151.1 205.6L154.5 204.4L157.9 203.1L161.2 201.6L164.6 200L168 198.3L171.4 196.4L174.8 194.3L178.1 192.1L181.5 189.7L184.9 187.2L188.2 184.5L191.6 181.7L195 178.7L198.4 175.6L201.8 172.3L205.1 169L208.5 165.5L211.9 161.9L215.2 158.2L218.6 154.4L222 150.5L225.4 146.5L228.8 142.5L232.1 138.4L235.5 134.3L238.9 130.2L242.2 126.1L245.6 121.9L249 117.8L252.4 113.7L255.8 109.6L259.1 105.6L262.5 101.7L265.9 97.8L269.2 94.1L272.6 90.5L276 86.9L279.4 83.6L282.8 80.4L286.1 77.3L289.5 74.4L292.9 71.7L296.2 69.2L299.6 66.9L303 64.9L306.4 63L309.8 61.4L313.1 60L316.5 58.9L319.9 58L323.2 57.4L326.6 57L330 56.9L333.4 57L336.8 57.4L340.1 58L343.5 58.9L346.9 60L350.2 61.4L353.6 63L357 64.9L360.4 66.9L363.8 69.2L367.1 71.7L370.5 74.4L373.9 77.3L377.2 80.4L380.6 83.6L384 86.9L387.4 90.5L390.8 94.1L394.1 97.8L397.5 101.7L400.9 105.6L404.2 109.6L407.6 113.7L411 117.8L414.4 121.9L417.8 126.1L421.1 130.2L424.5 134.3L427.9 138.4L431.2 142.5L434.6 146.5L438 150.5L441.4 154.4L444.8 158.2L448.1 161.9L451.5 165.5L454.9 169L458.2 172.3L461.6 175.6L465 178.7L468.4 181.7L471.8 184.5L475.1 187.2L478.5 189.7L481.9 192.1L485.2 194.3L488.6 196.4L492 198.3L495.4 200L498.8 201.6L502.1 203.1L505.5 204.4L508.9 205.6L512.2 206.6L515.6 207.5L519 208.2L522.4 208.9L525.8 209.4L529.1 209.8L532.5 210.1L535.9 210.3L539.2 210.4L542.6 210.4L546 210.4L549.4 210.3L552.8 210.1L556.1 209.8L559.5 209.6L562.9 209.2L566.2 208.9L569.6 208.5L573 208.1L576.4 207.7L579.8 207.3L583.1 206.9L586.5 206.4L589.9 206L593.2 205.7L596.6 205.3L600 204.9" class="lb none"/>
+<circle cx="330" cy="56.9" r="5" class="fc lb"/>
+<text x="344" y="48.9" class="sm">the limit is ½, but f(0) does not exist</text>
+</svg></div>
+<figcaption>Both 1 − cos x and x<sup>2</sup> vanish at 0, so the formula breaks there. The graph still heads for ½ from both sides.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="table-scroll"><table><thead><tr><th scope="col">The seven indeterminate forms</th><th scope="col">First move</th></tr></thead><tbody>
+<tr><th scope="row">0/0   and   ∞/∞</th><td>Try L’Hôpital’s rule directly, after checking its conditions.</td></tr>
+<tr><th scope="row">0 · ∞</th><td>Rewrite the product as a quotient, such as f/(1/g).</td></tr>
+<tr><th scope="row">∞ − ∞</th><td>Combine into one fraction, or factor.</td></tr>
+<tr><th scope="row">1<sup>∞</sup>,   0<sup>0</sup>,   ∞<sup>0</sup></th><td>Take the logarithm, find that limit, then exponentiate.</td></tr>
+</tbody></table></div>
+<div class="thm">
+<h4>Theorem: L’Hôpital’s rule. Let a be a real number, ∞ or −∞</h4>
+<p><b>If all four hold</b></p>
+<ol><li>f and g are differentiable near a, except possibly at a.</li><li>g′⁠(x) <span class="ne">≠</span> 0 near a, for x <span class="ne">≠</span> a.</li><li>f(x) → 0 and g(x) → 0, or else |f(x)| → ∞ and |g(x)| → ∞, as x → a.</li><li>The limit of <span class="frac"><span>f′⁠(x)</span><span>g′⁠(x)</span></span> as x → a exists. It may be a real number, ∞ or −∞.</li></ol>
+<p><b>then</b> <span class="op lim"><b>lim</b><i>x → a</i></span> <span class="frac"><span>f(x)</span><span>g(x)</span></span> = <span class="op lim"><b>lim</b><i>x → a</i></span> <span class="frac"><span>f′⁠(x)</span><span>g′⁠(x)</span></span>. The same holds for one-sided limits.</p>
+</div>
+<p class="inwords"><b>In words:</b> For a true 0/0 or ∞/∞, the ratio of the functions follows the ratio of their slopes, if that second ratio settles.</p>
+<dl class="sym">
+<div><dt>f′, g′</dt><dd>The derivatives, or slopes. The derivative topics below define them carefully.</dd></div>
+<div><dt>near a</dt><dd>On some open interval around a, leaving out a. For a = ∞, on some ray x &gt; N.</dd></div>
+</dl>
+<p>If condition 4 fails, the rule is silent. Take <span class="frac"><span>x + sin x</span><span>x</span></span> as x → ∞. The slope ratio 1 + cos x never settles, yet the limit is 1.</p>
+<p>You differentiate the top and the bottom <strong>separately</strong>. This is not the quotient rule.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find the limit of <span class="frac"><span>1 − cos x</span><span>x<sup>2</sup></span></span> as x → 0. Then see what goes wrong with <span class="frac"><span>x + 1</span><span>x + 2</span></span> as x → 0.</p>
+<ol class="steps">
+<li>At x = 0 the first fraction is 0/0. Differentiate top and bottom: <span class="frac"><span>sin x</span><span>2x</span></span>.</li>
+<li>That is 0/0 again, so check the conditions and repeat: <span class="frac"><span>cos x</span><span>2</span></span> → <span class="frac"><span>1</span><span>2</span></span>.</li>
+<li>The last limit exists, so the earlier ones do too, and all equal <span class="frac"><span>1</span><span>2</span></span>. At x = 0.1 the fraction is 0.4996.</li>
+<li>Now <span class="frac"><span>x + 1</span><span>x + 2</span></span> at x = 0 is <span class="frac"><span>1</span><span>2</span></span>. This is not an indeterminate form.</li>
+<li>Using the rule anyway gives <span class="frac"><span>1</span><span>1</span></span> = 1. That is <strong>wrong</strong>, because condition 3 fails.</li>
+</ol>
+<p class="answer">The first limit is 1/2. The second is also 1/2, and careless use of the rule would have said 1.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Indeterminate</b><p>0/0, ∞/∞, 0 · ∞, ∞ − ∞, 1<sup>∞</sup>, 0<sup>0</sup>, ∞<sup>0</sup>. More work is needed.</p></div><div><b>Not indeterminate</b><p>1/0 means the size blows up. 0<sup>∞</sup> gives 0 when the base is positive. ∞ + ∞ gives ∞. Never use the rule here.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Find the limit of x<sup>x</sup> as x → 0<sup>+</sup>.</p>
+<details class="reveal"><summary>Show answer</summary><p>The form is 0<sup>0</sup>, so take the logarithm: x ln x = (ln x)/(1/x), which is of type ∞/∞. Slopes give (1/x)/(−1/x<sup>2</sup>) = −x → 0. So x<sup>x</sup> → e<sup>0</sup> = 1.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="continuity">
+<header class="topic-head"><span class="num">2.5</span><h2>Continuity &amp; Types of Discontinuity</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Draw a graph without lifting your pen. If you succeed on a whole interval, the function is continuous there. Now ask a sharper question: at which point did the pen have to lift, and why?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Continuity at a means the limit and the value agree. Nearby inputs give nearby outputs, with no surprise at a.</p>
+<p>A break can happen in four ways. The graph may miss one point, jump to a new level, run off to infinity, or oscillate forever.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 250" style="min-width:780px" role="img" aria-label="Four discontinuities: a hole, a jump, a vertical asymptote and endless oscillation.">
+<path d="M20 198.6H210M67.5 40V225" class="lx none"/>
+<path d="M115 198.6v5" class="lx"/>
+<text x="115" y="216.6" class="mid sm mu">1</text>
+<text x="115" y="30" class="mid b">Removable</text>
+<path d="M20 198.6L21.9 196.8L23.8 195L25.7 193.3L27.6 191.5L29.5 189.8L31.4 188L33.3 186.2L35.2 184.5L37.1 182.7L39 181L40.9 179.2L42.8 177.4L44.7 175.7L46.6 173.9L48.5 172.1L50.4 170.4L52.3 168.6L54.2 166.9L56.1 165.1L58 163.3L59.9 161.6L61.8 159.8L63.7 158L65.6 156.3L67.5 154.5L69.4 152.8L71.3 151L73.2 149.2L75.1 147.5L77 145.7L78.9 144L80.8 142.2L82.7 140.4L84.6 138.7L86.5 136.9L88.4 135.1L90.3 133.4L92.2 131.6L94.1 129.9L96 128.1L97.9 126.3L99.8 124.6L101.7 122.8L103.6 121L105.5 119.3L107.4 117.5L109.3 115.8L111.2 114L113.1 112.2" class="lb none"/>
+<path d="M116.9 108.7L118.8 107L120.7 105.2L122.6 103.4L124.5 101.7L126.4 99.9L128.3 98.1L130.2 96.4L132.1 94.6L134 92.9L135.9 91.1L137.8 89.3L139.7 87.6L141.6 85.8L143.5 84L145.4 82.3L147.3 80.5L149.2 78.8L151.1 77L153 75.2L154.9 73.5L156.8 71.7L158.7 70L160.6 68.2L162.5 66.4L164.4 64.7L166.3 62.9L168.2 61.1L170.1 59.4L172 57.6L173.9 55.9L175.8 54.1L177.7 52.3L179.6 50.6L181.5 48.8L183.4 47L185.3 45.3L187.2 43.5L189.1 41.8L191 40" class="lb none"/>
+<circle cx="115" cy="110.5" r="5" class="fc lb"/>
+<path d="M242 178.8H432M337 40V225" class="lx none"/>
+<text x="337" y="30" class="mid b">Jump</text>
+<path d="M242 178.8L289.5 178.8L337 178.8" class="lb none"/>
+<path d="M337 101.7L384.5 101.7L432 101.7" class="lb none"/>
+<circle cx="337" cy="178.8" r="5" class="fc lb"/>
+<circle cx="337" cy="101.7" r="5" class="fb"/>
+<path d="M464 132.5H654M559 40V225" class="lx none"/>
+<text x="559" y="30" class="mid b">Infinite: 1/x</text>
+<path d="M464 140.2L465 140.3L465.9 140.4L466.9 140.5L467.9 140.5L468.8 140.6L469.8 140.7L470.8 140.8L471.7 140.9L472.7 141L473.7 141.1L474.6 141.2L475.6 141.3L476.6 141.4L477.5 141.5L478.5 141.6L479.5 141.7L480.4 141.8L481.4 141.9L482.4 142.1L483.3 142.2L484.3 142.3L485.3 142.4L486.3 142.6L487.2 142.7L488.2 142.8L489.2 143L490.1 143.1L491.1 143.3L492.1 143.4L493 143.6L494 143.8L495 143.9L495.9 144.1L496.9 144.3L497.9 144.5L498.8 144.7L499.8 144.9L500.8 145.1L501.7 145.3L502.7 145.5L503.7 145.7L504.6 146L505.6 146.2L506.6 146.5L507.5 146.7L508.5 147L509.5 147.3L510.4 147.6L511.4 147.9L512.4 148.2L513.3 148.5L514.3 148.9L515.3 149.2L516.2 149.6L517.2 150L518.2 150.4L519.1 150.9L520.1 151.3L521.1 151.8L522 152.3L523 152.8L524 153.4L524.9 154L525.9 154.6L526.9 155.3L527.8 156L528.8 156.8L529.8 157.6L530.8 158.4L531.7 159.3L532.7 160.3L533.7 161.4L534.6 162.5L535.6 163.8L536.6 165.1L537.5 166.6L538.5 168.2L539.5 170L540.4 171.9L541.4 174.1L542.4 176.5L543.3 179.2L544.3 182.3L545.3 185.8L546.2 189.8L547.2 194.5L548.2 200.1L549.1 206.7L550.1 214.8L551.1 224.8" class="lb none"/>
+<path d="M566.9 40.2L567.9 50.2L568.9 58.3L569.8 64.9L570.8 70.5L571.8 75.2L572.7 79.2L573.7 82.7L574.7 85.8L575.6 88.5L576.6 90.9L577.6 93.1L578.5 95L579.5 96.8L580.5 98.4L581.4 99.9L582.4 101.2L583.4 102.5L584.3 103.6L585.3 104.7L586.3 105.7L587.2 106.6L588.2 107.4L589.2 108.2L590.2 109L591.1 109.7L592.1 110.4L593.1 111L594 111.6L595 112.2L596 112.7L596.9 113.2L597.9 113.7L598.9 114.1L599.8 114.6L600.8 115L601.8 115.4L602.7 115.8L603.7 116.1L604.7 116.5L605.6 116.8L606.6 117.1L607.6 117.4L608.5 117.7L609.5 118L610.5 118.3L611.4 118.5L612.4 118.8L613.4 119L614.3 119.3L615.3 119.5L616.3 119.7L617.2 119.9L618.2 120.1L619.2 120.3L620.1 120.5L621.1 120.7L622.1 120.9L623 121.1L624 121.2L625 121.4L625.9 121.6L626.9 121.7L627.9 121.9L628.8 122L629.8 122.2L630.8 122.3L631.7 122.4L632.7 122.6L633.7 122.7L634.7 122.8L635.6 122.9L636.6 123.1L637.6 123.2L638.5 123.3L639.5 123.4L640.5 123.5L641.4 123.6L642.4 123.7L643.4 123.8L644.3 123.9L645.3 124L646.3 124.1L647.2 124.2L648.2 124.3L649.2 124.4L650.1 124.5L651.1 124.5L652.1 124.6L653 124.7L654 124.8" class="lb none"/>
+<path d="M686 132.5H876M781 40V225" class="lx none"/>
+<text x="781" y="30" class="mid b">Oscillating: sin(1/x)</text>
+<path d="M876 76.4L866.6 83.4L858.9 92.7L852.4 103.9L847 116.6L842.3 129.9L838.2 143.4L834.7 156.4L831.5 168.3L828.7 178.4L826.2 186.2L824 191.5L821.9 194L820.1 193.5L818.4 190L816.8 183.8L815.4 175.1L814.1 164.4L812.9 152.1L811.7 138.9L810.7 125.3L809.7 112.1L808.8 99.9L807.9 89.3L807.1 80.7L806.3 74.7L805.6 71.4L804.9 71.1L804.3 73.7L803.7 79.2L803.1 87.2L802.5 97.4L802 109.4L801.5 122.4L801 135.9L800.6 149.3L800.2 161.8L799.7 172.9L799.3 182.1L799 188.9L798.6 193L798.2 194.1L797.9 192.3L797.6 187.6L797.3 180.3L797 170.6L796.7 159.1L796.4 146.3L796.1 132.9L795.9 119.4L795.6 106.6L795.4 95L795.1 85.2L794.9 77.7L794.7 72.9L794.5 70.9L794.3 71.9L794.1 75.8L793.9 82.4L793.7 91.5L793.5 102.5L793.3 115L793.1 128.3L793 141.8L792.8 154.9L792.7 166.9L792.5 177.3L792.4 185.4L792.2 191.1L792.1 193.9L791.9 193.7L791.8 190.6L791.7 184.7L791.5 176.3L791.4 165.8L791.3 153.6L791.1 140.5L791 126.9L790.9 113.7L790.8 101.3L790.7 90.4L790.6 81.6L790.5 75.2L790.4 71.6L790.3 70.9L790.2 73.2L790.1 78.4L790 86.1L789.9 96.1L789.8 107.9L789.7 120.8L789.6 134.3L789.5 147.7L789.5 160.4L789.4 171.7L789.3 181.1L789.2 188.2L789.1 192.7L789.1 194.2L789 192.7L788.9 188.3L788.8 181.3L788.8 171.9L788.7 160.6L788.6 147.9L788.6 134.5L788.5 121L788.4 108.1L788.4 96.3L788.3 86.3L788.3 78.5L788.2 73.3L788.1 71L788.1 71.6L788 75.2L788 81.5L787.9 90.3L787.8 101.1L787.8 113.4L787.7 126.7L787.7 140.2L787.6 153.4L787.6 165.6L787.5 176.1L787.5 184.6L787.4 190.5L787.4 193.7L787.3 193.9L787.3 191.1L787.3 185.6L787.2 177.4L787.2 167.1L787.1 155.1L787.1 142.1L787 128.6L787 115.2L787 102.7L786.9 91.6L786.9 82.6L786.8 75.9L786.8 71.9L786.8 70.9L786.7 72.8L786.7 77.6L786.6 85.1L786.6 94.8L786.6 106.4L786.5 119.2L786.5 132.7L786.5 146.1L786.4 158.9L786.4 170.4L786.4 180.1L786.3 187.5L786.3 192.3L786.3 194.1L786.2 193L786.2 189L786.2 182.3L786.1 173.1L786.1 162L786.1 149.5L786 136.1L786 122.6L786 109.6L786 97.6L785.9 87.4L785.9 79.3L785.9 73.8L785.8 71.1L785.8 71.4L785.8 74.6L785.8 80.6L785.7 89.1L785.7 99.7L785.7 111.9L785.7 125.1L785.6 138.6L785.6 151.9L785.6 164.2L785.6 175L785.5 183.7L785.5 190L785.5 193.5L785.5 194L785.4 191.6L785.4 186.4L785.4 178.5L785.4 168.4L785.4 156.6L785.3 143.7L785.3 130.2L785.3 116.8L785.3 104.1L785.3 92.9L785.2 83.5L785.2 76.5L785.2 72.2L785.2 70.8L785.2 72.4L785.1 76.9L785.1 84L785.1 93.5L785.1 104.9L785.1 117.6L785 131L785 144.5L785 157.4L785 169.1L785 179.1L784.9 186.8L784.9 191.9L784.9 194.1L784.9 193.3L784.9 189.6L784.9 183.2L784.8 174.3L784.8 163.4L784.8 151L784.8 137.8L784.8 124.2L784.8 111.1L784.7 99L784.7 88.5L784.7 80.1L784.7 74.3L784.7 71.2L784.7 71.2L784.6 74L784.6 79.7L784.6 88L784.6 98.3L784.6 110.4L784.6 123.5L784.6 137L784.5 150.3L784.5 162.8L784.5 173.8L784.5 182.8L784.5 189.3L784.5 193.2L784.5 194.1L784.4 192.1L784.4 187.1L784.4 179.6L784.4 169.8L784.4 158.1L784.4 145.3L784.4 131.8L784.3 118.4L784.3 105.6L784.3 94.1L784.3 84.5L784.3 77.2L784.3 72.6L784.3 70.8L784.3 72.1L784.2 76.2L784.2 83.1L784.2 92.3L784.2 103.5L784.2 116L784.2 129.4L784.2 142.9L784.2 155.9L784.2 167.8L784.1 178L784.1 186L784.1 191.4L784.1 194L784.1 193.6L784.1 190.2L784.1 184.1L784.1 175.5L784.1 164.8L784 152.6L784 139.4L784 125.8L784 112.6L784 100.4L784 89.7L784 81L784 74.8L784 71.5L783.9 71L783.9 73.5L783.9 78.9L783.9 86.9L783.9 97L783.9 108.9L783.9 121.9L783.9 135.4L783.9 148.7L783.9 161.3L783.8 172.5L783.8 181.8L783.8 188.7L783.8 192.9L783.8 194.2L783.8 192.5L783.8 187.9L783.8 180.6L783.8 171L783.8 159.6L783.8 146.9L783.7 133.4L783.7 119.9L783.7 107.1L783.7 95.4L783.7 85.6L783.7 78L783.7 73L783.7 70.9L783.7 71.8L783.7 75.6L783.7 82.1L783.7 91.1L783.6 102L783.6 114.5L783.6 127.8L783.6 141.3L783.6 154.4L783.6 166.5L783.6 176.9L783.6 185.2L783.6 190.9L783.6 193.8L783.6 193.8L783.6 190.8L783.6 185L783.5 176.7L783.5 166.2" class="lb none"/>
+<path d="M686 188.6L695.4 181.6L703.1 172.3L709.6 161.1L715 148.4L719.7 135.1L723.8 121.6L727.3 108.6L730.5 96.7L733.3 86.6L735.8 78.8L738 73.5L740.1 71L741.9 71.5L743.6 75L745.2 81.2L746.6 89.9L747.9 100.6L749.1 112.9L750.3 126.1L751.3 139.7L752.3 152.9L753.2 165.1L754.1 175.7L754.9 184.3L755.7 190.3L756.4 193.6L757.1 193.9L757.7 191.3L758.3 185.8L758.9 177.8L759.5 167.6L760 155.6L760.5 142.6L761 129.1L761.4 115.7L761.8 103.2L762.3 92.1L762.7 82.9L763 76.1L763.4 72L763.8 70.9L764.1 72.7L764.4 77.4L764.7 84.7L765 94.4L765.3 105.9L765.6 118.7L765.9 132.1L766.1 145.6L766.4 158.4L766.6 170L766.9 179.8L767.1 187.3L767.3 192.1L767.5 194.1L767.7 193.1L767.9 189.2L768.1 182.6L768.3 173.5L768.5 162.5L768.7 150L768.9 136.7L769 123.2L769.2 110.1L769.3 98.1L769.5 87.7L769.6 79.6L769.8 73.9L769.9 71.1L770.1 71.3L770.2 74.4L770.3 80.3L770.5 88.7L770.6 99.2L770.7 111.4L770.9 124.5L771 138.1L771.1 151.3L771.2 163.7L771.3 174.6L771.4 183.4L771.5 189.8L771.6 193.4L771.7 194.1L771.8 191.8L771.9 186.6L772 178.9L772.1 168.9L772.2 157.1L772.3 144.2L772.4 130.7L772.5 117.3L772.5 104.6L772.6 93.3L772.7 83.9L772.8 76.8L772.9 72.3L772.9 70.8L773 72.3L773.1 76.7L773.2 83.7L773.2 93.1L773.3 104.4L773.4 117.1L773.4 130.5L773.5 144L773.6 156.9L773.6 168.7L773.7 178.7L773.7 186.5L773.8 191.7L773.9 194L773.9 193.4L774 189.8L774 183.5L774.1 174.7L774.2 163.9L774.2 151.6L774.3 138.3L774.3 124.8L774.4 111.6L774.4 99.4L774.5 88.9L774.5 80.4L774.6 74.5L774.6 71.3L774.7 71.1L774.7 73.9L774.7 79.4L774.8 87.6L774.8 97.9L774.9 109.9L774.9 122.9L775 136.4L775 149.8L775 162.3L775.1 173.4L775.1 182.4L775.2 189.1L775.2 193.1L775.2 194.1L775.3 192.2L775.3 187.4L775.4 179.9L775.4 170.2L775.4 158.6L775.5 145.8L775.5 132.3L775.5 118.9L775.6 106.1L775.6 94.6L775.6 84.9L775.7 77.5L775.7 72.7L775.7 70.9L775.8 72L775.8 76L775.8 82.7L775.9 91.9L775.9 103L775.9 115.5L776 128.9L776 142.4L776 155.4L776 167.4L776.1 177.6L776.1 185.7L776.1 191.2L776.2 193.9L776.2 193.6L776.2 190.4L776.2 184.4L776.3 175.9L776.3 165.3L776.3 153.1L776.3 139.9L776.4 126.4L776.4 113.1L776.4 100.8L776.4 90L776.5 81.3L776.5 75L776.5 71.5L776.5 71L776.6 73.4L776.6 78.6L776.6 86.5L776.6 96.6L776.6 108.4L776.7 121.3L776.7 134.8L776.7 148.2L776.7 160.9L776.7 172.1L776.8 181.5L776.8 188.5L776.8 192.8L776.8 194.2L776.8 192.6L776.9 188.1L776.9 181L776.9 171.5L776.9 160.1L776.9 147.4L777 134L777 120.5L777 107.6L777 95.9L777 85.9L777.1 78.2L777.1 73.1L777.1 70.9L777.1 71.7L777.1 75.4L777.1 81.8L777.2 90.7L777.2 101.6L777.2 114L777.2 127.2L777.2 140.8L777.2 153.9L777.3 166L777.3 176.5L777.3 184.9L777.3 190.7L777.3 193.8L777.3 193.8L777.4 191L777.4 185.3L777.4 177L777.4 166.7L777.4 154.6L777.4 141.5L777.4 128L777.5 114.7L777.5 102.2L777.5 91.2L777.5 82.2L777.5 75.7L777.5 71.8L777.5 70.9L777.6 72.9L777.6 77.9L777.6 85.4L777.6 95.2L777.6 106.9L777.6 119.7L777.6 133.2L777.7 146.6L777.7 159.4L777.7 170.9L777.7 180.5L777.7 187.8L777.7 192.4L777.7 194.2L777.7 192.9L777.8 188.8L777.8 181.9L777.8 172.7L777.8 161.5L777.8 149L777.8 135.6L777.8 122.1L777.8 109.1L777.8 97.2L777.9 87L777.9 79L777.9 73.6L777.9 71L777.9 71.4L777.9 74.8L777.9 80.9L777.9 89.5L777.9 100.2L778 112.4L778 125.6L778 139.2L778 152.4L778 164.6L778 175.3L778 184L778 190.2L778 193.5L778.1 194L778.1 191.5L778.1 186.1L778.1 178.1L778.1 168L778.1 156.1L778.1 143.1L778.1 129.6L778.1 116.3L778.1 103.7L778.2 92.5L778.2 83.2L778.2 76.3L778.2 72.1L778.2 70.8L778.2 72.5L778.2 77.1L778.2 84.4L778.2 94L778.2 105.4L778.2 118.1L778.3 131.6L778.3 145.1L778.3 157.9L778.3 169.6L778.3 179.4L778.3 187L778.3 192L778.3 194.1L778.3 193.2L778.3 189.4L778.3 182.9L778.3 173.9L778.4 163L778.4 150.5L778.4 137.2L778.4 123.7L778.4 110.6L778.4 98.5L778.4 88.1L778.4 79.8L778.4 74.1L778.4 71.2L778.4 71.2L778.4 74.2L778.4 80L778.5 88.3L778.5 98.8" class="lb none"/>
+</svg></div>
+<figcaption>Only the first break can be repaired by choosing one value. For the other three, no value of f at that point would help.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Definition: continuity at a</h4>
+<p><b>All three must hold</b></p>
+<ol><li>f(a) is defined.</li><li><span class="op lim"><b>lim</b><i>x → a</i></span> f(x) exists as a real number.</li><li><span class="op lim"><b>lim</b><i>x → a</i></span> f(x) = f(a).</li></ol>
+</div>
+<p class="inwords"><b>In words:</b> The value is where the approach was heading.</p>
+<div class="thm">
+<h4>Definition: continuity on an interval</h4>
+<p><b>Open (a, b):</b> f is continuous at every point of (a, b).</p>
+<p><b>Closed [a, b]:</b> f is continuous on (a, b), and also <span class="op lim"><b>lim</b><i>x → a<sup>+</sup></i></span> f(x) = f(a) and <span class="op lim"><b>lim</b><i>x → b<sup>−</sup></i></span> f(x) = f(b).</p>
+</div>
+<p class="inwords"><b>In words:</b> At an endpoint you can approach only from inside, so a one-sided limit is enough.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Type</th><th scope="col">What happens at a</th><th scope="col">Example</th></tr></thead><tbody>
+<tr><th scope="row">Removable</th><td>The limit exists, but f(a) is missing or different.</td><td><span class="frac"><span>x<sup>2</sup> − 1</span><span>x − 1</span></span> at 1</td></tr>
+<tr><th scope="row">Jump</th><td>Both one-sided limits exist but differ.</td><td>a step function at its step</td></tr>
+<tr><th scope="row">Infinite</th><td>At least one side runs to ∞ or −∞.</td><td>1/x at 0</td></tr>
+<tr><th scope="row">Oscillating</th><td>A one-sided limit fails without running to ±∞.</td><td>sin(1/x) at 0</td></tr>
+</tbody></table></div>
+<p>Some books call the last two types essential. We also speak of a discontinuity at a when f is defined near a but not at a.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Let f(x) = x<sup>2</sup> + c for x &lt; 2, and f(x) = 3x − 1 for x ≥ 2. Which c makes f continuous on ℝ?</p>
+<ol class="steps">
+<li>Each piece is a polynomial, so only x = 2 can cause trouble.</li>
+<li>From the left: x<sup>2</sup> + c → 4 + c.</li>
+<li>From the right, and at the point itself: 3 · 2 − 1 = 5.</li>
+<li>The three values agree when 4 + c = 5, so c = 1.</li>
+</ol>
+<p class="answer">c = 1</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Removable</b><p>Both sides agree. Set f(a) equal to the limit and the break is gone.</p></div><div><b>Jump</b><p>The sides disagree. No single value can match both.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Is 1/x a continuous function?</p>
+<details class="reveal"><summary>Show answer</summary><p>It is continuous at every point of its domain, which leaves out 0. But no value at 0 would make it continuous there, because it has an infinite discontinuity.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="ivt">
+<header class="topic-head"><span class="num">2.6</span><h2>Intermediate Value Theorem &amp; Bisection</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>At noon a hiker stands below the snow line. At three o’clock the same hiker stands above it. At some moment the hiker stood exactly on the line. Nobody needs to know when.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A continuous function cannot skip heights. If it starts below a level and ends above it, it must meet that level on the way.</p>
+<p>This turns a change of sign into a root-finding machine. Halve the interval, keep the half where the sign changes, and repeat.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 290" role="img" aria-label="The cubic x cubed minus x minus 1 runs from minus 1 at x = 1 to 5 at x = 2 and crosses zero near 1.325. Three bisection midpoints are marked.">
+<path d="M70 208.2H600M70 20V262" class="lx none"/>
+<path d="M70 241.8h-5" class="lx"/>
+<text x="62" y="245.8" class="end sm mu">−1</text>
+<path d="M70 40.2h-5" class="lx"/>
+<text x="62" y="44.2" class="end sm mu">5</text>
+<path d="M114.2 241.8L119.1 241.1L124 240.3L128.9 239.5L133.8 238.6L138.7 237.8L143.6 236.9L148.5 236L153.4 235L158.3 234.1L163.2 233.1L168.1 232L173.1 231L178 229.9L182.9 228.8L187.8 227.7L192.7 226.5L197.6 225.3L202.5 224.1L207.4 222.8L212.3 221.5L217.2 220.2L222.1 218.9L227 217.5L231.9 216.1L236.9 214.7L241.8 213.2L246.7 211.7L251.6 210.1L256.5 208.6L261.4 207L266.3 205.3L271.2 203.7L276.1 202L281 200.2L285.9 198.5L290.8 196.7L295.7 194.8L300.6 192.9L305.6 191L310.5 189.1L315.4 187.1L320.3 185.1L325.2 183L330.1 180.9L335 178.8L339.9 176.6L344.8 174.4L349.7 172.2L354.6 169.9L359.5 167.6L364.4 165.2L369.4 162.9L374.3 160.4L379.2 157.9L384.1 155.4L389 152.9L393.9 150.3L398.8 147.6L403.7 145L408.6 142.2L413.5 139.5L418.4 136.7L423.3 133.8L428.2 131L433.1 128L438.1 125.1L443 122L447.9 119L452.8 115.9L457.7 112.7L462.6 109.5L467.5 106.3L472.4 103L477.3 99.7L482.2 96.3L487.1 92.9L492 89.5L496.9 86L501.9 82.4L506.8 78.8L511.7 75.2L516.6 71.5L521.5 67.7L526.4 63.9L531.3 60.1L536.2 56.2L541.1 52.3L546 48.3L550.9 44.2L555.8 40.2" class="lb none"/>
+<circle cx="114.2" cy="241.8" r="5" class="fb"/>
+<circle cx="555.8" cy="40.2" r="5" class="fb"/>
+<text x="106.2" y="263.8" class="sm">f(1) = −1</text>
+<text x="545.8" y="44.2" class="end sm">f(2) = 5</text>
+<circle cx="257.6" cy="208.2" r="6" class="ft"/>
+<text x="197.6" y="170.2" class="sm b">root ≈ 1.3247</text>
+<path d="M335 208.2L335 178.8" class="la dash"/>
+<circle cx="335" cy="208.2" r="4" class="fa"/>
+<text x="335" y="226.2" class="mid sm ta b">1</text>
+<path d="M224.6 208.2L224.6 218.2" class="la dash"/>
+<circle cx="224.6" cy="208.2" r="4" class="fa"/>
+<text x="224.6" y="199.2" class="mid sm ta b">2</text>
+<path d="M279.8 208.2L279.8 200.7" class="la dash"/>
+<circle cx="279.8" cy="208.2" r="4" class="fa"/>
+<text x="279.8" y="226.2" class="mid sm ta b">3</text>
+</svg></div>
+<figcaption>The amber numbers show the midpoints in the order we test them. Each test halves the interval that must contain the root.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Intermediate Value Theorem (IVT)</h4>
+<p><b>If</b> f is <strong>continuous on the closed interval</strong> [a, b], and N is any number between f(a) and f(b),</p>
+<p><b>then</b> there is at least one c in [a, b] with f(c) = N.</p>
+</div>
+<p class="inwords"><b>In words:</b> A graph with no breaks passes through every height between its two ends.</p>
+<div class="formula">
+<div>f(a) · f(b) &lt; 0   ⇒   f(c) = 0 for some c ∈ (a, b)</div>
+</div>
+<p class="inwords"><b>In words:</b> If the ends have opposite signs, there is a root in between.</p>
+<div class="formula">
+<div>width after n halvings = <span class="frac"><span>b − a</span><span>2<sup>n</sup></span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> Every test cuts the uncertainty in half.</p>
+<dl class="sym">
+<div><dt>N</dt><dd>The target height. For root-finding, N = 0.</dd></div>
+<div><dt>c</dt><dd>A point the theorem promises. It does not say where, or how many there are.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Show that x<sup>3</sup> − x − 1 = 0 has a root in [1, 2]. Then do three bisection steps.</p>
+<ol class="steps">
+<li>f is a polynomial, so it is continuous on [1, 2]. f(1) = −1 and f(2) = 5 have opposite signs. So a root exists.</li>
+<li>Midpoint 1.5: f(1.5) = 3.375 − 2.5 = 0.875 &gt; 0. Keep [1, 1.5].</li>
+<li>Midpoint 1.25: f(1.25) = 1.9531 − 2.25 = −0.2969 &lt; 0. Keep [1.25, 1.5].</li>
+<li>Midpoint 1.375: f(1.375) = 2.5996 − 2.375 = 0.2246 &gt; 0. Keep [1.25, 1.375].</li>
+<li>The width is now (2 − 1)/2<sup>3</sup> = 0.125.</li>
+</ol>
+<p class="answer">A root lies in [1.25, 1.375]. Its value is about 1.3247.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>What the IVT says</b><p>At least one c exists.</p></div><div><b>What it does not say</b><p>Where c is, or that c is unique. A root can also exist with no sign change, as for (x − 1)<sup>2</sup> on [0, 2].</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>f(x) = 1/x has f(−1) = −1 and f(1) = 1. Must it have a root in [−1, 1]?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. 1/x is not continuous on [−1, 1], because it breaks at 0. The theorem does not apply, and there is no root.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="derivative">
+<header class="topic-head"><span class="num">2.7</span><h2>The Derivative: From Secant to Tangent</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Your car covers 60 kilometers in one hour. That tells you a mean speed, not what the speedometer read at 3:15. To find that, measure over a minute, then a second, then less.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Pick two points on a graph and draw the line through them. That is a secant, and its slope is a mean rate of change.</p>
+<p>Now slide the second point toward the first. If the secant slopes settle on one number, that number is the derivative. The line they settle on is the tangent.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-secant"></div>
+<figcaption>Start with x² and drag h toward 0. Then try the other three functions. Set x₀ = 1 for the hole, and x₀ = 0 for the jump and the corner.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f′⁠(a) = <span class="op lim"><b>lim</b><i>h → 0</i></span> <span class="frac"><span>f(a + h) − f(a)</span><span>h</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> Take rise over run across a gap h. Then let the gap close from both sides.</p>
+<div class="thm">
+<h4>Definition: differentiable at a</h4>
+<p>f is differentiable at a when f is defined on an open interval around a and this limit <strong>exists as a real number</strong>.</p>
+</div>
+<div class="formula">
+<div>tangent line at a:   y = f(a) + f′⁠(a)(x − a)</div>
+</div>
+<p class="inwords"><b>In words:</b> Start at the point on the graph and leave with slope f′⁠(a).</p>
+<dl class="sym">
+<div><dt>h</dt><dd>The step, written Δx in some books. It may be negative, and it is never 0.</dd></div>
+<div><dt>f′⁠(a)</dt><dd>The derivative at a, a number. Read it “f prime of a”.</dd></div>
+<div><dt>DNE</dt><dd>Short for “does not exist”.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find f′⁠(1) for f(x) = x<sup>2</sup> from the definition. Then write the tangent line.</p>
+<ol class="steps">
+<li>f(1 + h) − f(1) = (1 + h)<sup>2</sup> − 1 = 2h + h<sup>2</sup>.</li>
+<li>Divide by h, which is allowed because h <span class="ne">≠</span> 0: the quotient is 2 + h.</li>
+<li>Watch it settle: h = 1 gives 3, h = 0.5 gives 2.5, h = 0.1 gives 2.1, and h = 0.01 gives 2.01.</li>
+<li>Let h → 0: f′⁠(1) = 2.</li>
+<li>Tangent line: y = 1 + 2(x − 1) = 2x − 1.</li>
+</ol>
+<p class="answer">f′⁠(1) = 2, and the tangent line is y = 2x − 1</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Secant slope</b><p>Uses two points. It is a mean rate over a step h.</p></div><div><b>Tangent slope</b><p>Uses a limit at one point. It is the rate at that point.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>In the widget, choose |x| and set x₀ = 0. What do the quotients say?</p>
+<details class="reveal"><summary>Show answer</summary><p>Every positive h gives slope 1, and every negative h gives slope −1. The two sides disagree, so f′⁠(0) does not exist.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="differentiability">
+<header class="topic-head"><span class="num">2.8</span><h2>Differentiable Implies Continuous, Not the Reverse</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Zoom in on a smooth road and it looks straight. Zoom in on a folded sheet of paper and the fold never goes away. Both surfaces are unbroken, but only one is smooth.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>A derivative needs more than an unbroken graph. The graph must look like one straight line, not vertical, when you zoom in.</p>
+<p>So every differentiable function is continuous. But many continuous functions have a corner or a vertical tangent, and no derivative there.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 250" style="min-width:760px" role="img" aria-label="Three graphs that are continuous at 0 but have no derivative there: a corner, a vertical tangent, and the corner of ReLU.">
+<path d="M30 187.7H270M150 40V228" class="lx none"/>
+<path d="M90 187.7v5" class="lx"/>
+<text x="90" y="205.7" class="mid sm mu">−1</text>
+<path d="M210 187.7v5" class="lx"/>
+<text x="210" y="205.7" class="mid sm mu">1</text>
+<text x="150" y="30" class="mid b">|x|: a corner</text>
+<path d="M30 53.4L32.4 56.1L34.8 58.8L37.2 61.5L39.6 64.2L42 66.9L44.4 69.5L46.8 72.2L49.2 74.9L51.6 77.6L54 80.3L56.4 83L58.8 85.7L61.2 88.3L63.6 91L66 93.7L68.4 96.4L70.8 99.1L73.2 101.8L75.6 104.5L78 107.1L80.4 109.8L82.8 112.5L85.2 115.2L87.6 117.9L90 120.6L92.4 123.3L94.8 125.9L97.2 128.6L99.6 131.3L102 134L104.4 136.7L106.8 139.4L109.2 142.1L111.6 144.7L114 147.4L116.4 150.1L118.8 152.8L121.2 155.5L123.6 158.2L126 160.9L128.4 163.5L130.8 166.2L133.2 168.9L135.6 171.6L138 174.3L140.4 177L142.8 179.7L145.2 182.3L147.6 185L150 187.7L152.4 185L154.8 182.3L157.2 179.7L159.6 177L162 174.3L164.4 171.6L166.8 168.9L169.2 166.2L171.6 163.5L174 160.9L176.4 158.2L178.8 155.5L181.2 152.8L183.6 150.1L186 147.4L188.4 144.7L190.8 142.1L193.2 139.4L195.6 136.7L198 134L200.4 131.3L202.8 128.6L205.2 125.9L207.6 123.3L210 120.6L212.4 117.9L214.8 115.2L217.2 112.5L219.6 109.8L222 107.1L224.4 104.5L226.8 101.8L229.2 99.1L231.6 96.4L234 93.7L236.4 91L238.8 88.3L241.2 85.7L243.6 83L246 80.3L248.4 77.6L250.8 74.9L253.2 72.2L255.6 69.5L258 66.9L260.4 64.2L262.8 61.5L265.2 58.8L267.6 56.1L270 53.4" class="lb none"/>
+<circle cx="150" cy="187.7" r="5" class="fa"/>
+<path d="M330 134H570M450 40V228" class="lx none"/>
+<path d="M390 134v5" class="lx"/>
+<text x="390" y="152" class="mid sm mu">−1</text>
+<path d="M510 134v5" class="lx"/>
+<text x="510" y="152" class="mid sm mu">1</text>
+<text x="450" y="30" class="mid b">x¹ᐟ³: vertical tangent</text>
+<path d="M330 208L330.6 207.9L331.2 207.8L331.8 207.6L332.4 207.5L333 207.4L333.6 207.3L334.2 207.1L334.8 207L335.4 206.9L336 206.8L336.6 206.6L337.2 206.5L337.8 206.4L338.4 206.3L339 206.1L339.6 206L340.2 205.9L340.8 205.7L341.4 205.6L342 205.5L342.6 205.3L343.2 205.2L343.8 205.1L344.4 204.9L345 204.8L345.6 204.7L346.2 204.5L346.8 204.4L347.4 204.3L348 204.1L348.6 204L349.2 203.8L349.8 203.7L350.4 203.6L351 203.4L351.6 203.3L352.2 203.1L352.8 203L353.4 202.9L354 202.7L354.6 202.6L355.2 202.4L355.8 202.3L356.4 202.1L357 202L357.6 201.8L358.2 201.7L358.8 201.5L359.4 201.4L360 201.3L360.6 201.1L361.2 201L361.8 200.8L362.4 200.6L363 200.5L363.6 200.3L364.2 200.2L364.8 200L365.4 199.9L366 199.7L366.6 199.6L367.2 199.4L367.8 199.3L368.4 199.1L369 198.9L369.6 198.8L370.2 198.6L370.8 198.4L371.4 198.3L372 198.1L372.6 198L373.2 197.8L373.8 197.6L374.4 197.5L375 197.3L375.6 197.1L376.2 196.9L376.8 196.8L377.4 196.6L378 196.4L378.6 196.3L379.2 196.1L379.8 195.9L380.4 195.7L381 195.6L381.6 195.4L382.2 195.2L382.8 195L383.4 194.8L384 194.6L384.6 194.5L385.2 194.3L385.8 194.1L386.4 193.9L387 193.7L387.6 193.5L388.2 193.3L388.8 193.1L389.4 192.9L390 192.8L390.6 192.6L391.2 192.4L391.8 192.2L392.4 192L393 191.8L393.6 191.6L394.2 191.3L394.8 191.1L395.4 190.9L396 190.7L396.6 190.5L397.2 190.3L397.8 190.1L398.4 189.9L399 189.7L399.6 189.4L400.2 189.2L400.8 189L401.4 188.8L402 188.5L402.6 188.3L403.2 188.1L403.8 187.8L404.4 187.6L405 187.4L405.6 187.1L406.2 186.9L406.8 186.7L407.4 186.4L408 186.2L408.6 185.9L409.2 185.7L409.8 185.4L410.4 185.2L411 184.9L411.6 184.6L412.2 184.4L412.8 184.1L413.4 183.8L414 183.6L414.6 183.3L415.2 183L415.8 182.7L416.4 182.4L417 182.1L417.6 181.8L418.2 181.5L418.8 181.2L419.4 180.9L420 180.6L420.6 180.3L421.2 180L421.8 179.7L422.4 179.4L423 179L423.6 178.7L424.2 178.3L424.8 178L425.4 177.6L426 177.3L426.6 176.9L427.2 176.6L427.8 176.2L428.4 175.8L429 175.4L429.6 175L430.2 174.6L430.8 174.2L431.4 173.8L432 173.3L432.6 172.9L433.2 172.4L433.8 172L434.4 171.5L435 171L435.6 170.5L436.2 170L436.8 169.5L437.4 168.9L438 168.4L438.6 167.8L439.2 167.2L439.8 166.5L440.4 165.9L441 165.2L441.6 164.5L442.2 163.8L442.8 163L443.4 162.1L444 161.3L444.6 160.3L445.2 159.3L445.8 158.2L446.4 157L447 155.6L447.6 154.1L448.2 152.3L448.8 149.9L449.4 146.7L450 134L450.6 121.3L451.2 118.1L451.8 115.7L452.4 113.9L453 112.4L453.6 111L454.2 109.8L454.8 108.7L455.4 107.7L456 106.7L456.6 105.9L457.2 105L457.8 104.2L458.4 103.5L459 102.8L459.6 102.1L460.2 101.5L460.8 100.8L461.4 100.2L462 99.6L462.6 99.1L463.2 98.5L463.8 98L464.4 97.5L465 97L465.6 96.5L466.2 96L466.8 95.6L467.4 95.1L468 94.7L468.6 94.2L469.2 93.8L469.8 93.4L470.4 93L471 92.6L471.6 92.2L472.2 91.8L472.8 91.4L473.4 91.1L474 90.7L474.6 90.4L475.2 90L475.8 89.7L476.4 89.3L477 89L477.6 88.6L478.2 88.3L478.8 88L479.4 87.7L480 87.4L480.6 87.1L481.2 86.8L481.8 86.5L482.4 86.2L483 85.9L483.6 85.6L484.2 85.3L484.8 85L485.4 84.7L486 84.4L486.6 84.2L487.2 83.9L487.8 83.6L488.4 83.4L489 83.1L489.6 82.8L490.2 82.6L490.8 82.3L491.4 82.1L492 81.8L492.6 81.6L493.2 81.3L493.8 81.1L494.4 80.9L495 80.6L495.6 80.4L496.2 80.2L496.8 79.9L497.4 79.7L498 79.5L498.6 79.2L499.2 79L499.8 78.8L500.4 78.6L501 78.3L501.6 78.1L502.2 77.9L502.8 77.7L503.4 77.5L504 77.3L504.6 77.1L505.2 76.9L505.8 76.7L506.4 76.4L507 76.2L507.6 76L508.2 75.8L508.8 75.6L509.4 75.4L510 75.2L510.6 75.1L511.2 74.9L511.8 74.7L512.4 74.5L513 74.3L513.6 74.1L514.2 73.9L514.8 73.7L515.4 73.5L516 73.4L516.6 73.2L517.2 73L517.8 72.8L518.4 72.6L519 72.4L519.6 72.3L520.2 72.1L520.8 71.9L521.4 71.7L522 71.6L522.6 71.4L523.2 71.2L523.8 71.1L524.4 70.9L525 70.7L525.6 70.5L526.2 70.4L526.8 70.2L527.4 70L528 69.9L528.6 69.7L529.2 69.6L529.8 69.4L530.4 69.2L531 69.1L531.6 68.9L532.2 68.7L532.8 68.6L533.4 68.4L534 68.3L534.6 68.1L535.2 68L535.8 67.8L536.4 67.7L537 67.5L537.6 67.4L538.2 67.2L538.8 67L539.4 66.9L540 66.7L540.6 66.6L541.2 66.5L541.8 66.3L542.4 66.2L543 66L543.6 65.9L544.2 65.7L544.8 65.6L545.4 65.4L546 65.3L546.6 65.1L547.2 65L547.8 64.9L548.4 64.7L549 64.6L549.6 64.4L550.2 64.3L550.8 64.2L551.4 64L552 63.9L552.6 63.7L553.2 63.6L553.8 63.5L554.4 63.3L555 63.2L555.6 63.1L556.2 62.9L556.8 62.8L557.4 62.7L558 62.5L558.6 62.4L559.2 62.3L559.8 62.1L560.4 62L561 61.9L561.6 61.7L562.2 61.6L562.8 61.5L563.4 61.4L564 61.2L564.6 61.1L565.2 61L565.8 60.9L566.4 60.7L567 60.6L567.6 60.5L568.2 60.4L568.8 60.2L569.4 60.1L570 60" class="lb none"/>
+<circle cx="450" cy="134" r="5" class="fa"/>
+<path d="M630 187.7H870M750 40V228" class="lx none"/>
+<path d="M690 187.7v5" class="lx"/>
+<text x="690" y="205.7" class="mid sm mu">−1</text>
+<path d="M810 187.7v5" class="lx"/>
+<text x="810" y="205.7" class="mid sm mu">1</text>
+<text x="750" y="30" class="mid b">ReLU: a corner</text>
+<path d="M630 187.7L632.4 187.7L634.8 187.7L637.2 187.7L639.6 187.7L642 187.7L644.4 187.7L646.8 187.7L649.2 187.7L651.6 187.7L654 187.7L656.4 187.7L658.8 187.7L661.2 187.7L663.6 187.7L666 187.7L668.4 187.7L670.8 187.7L673.2 187.7L675.6 187.7L678 187.7L680.4 187.7L682.8 187.7L685.2 187.7L687.6 187.7L690 187.7L692.4 187.7L694.8 187.7L697.2 187.7L699.6 187.7L702 187.7L704.4 187.7L706.8 187.7L709.2 187.7L711.6 187.7L714 187.7L716.4 187.7L718.8 187.7L721.2 187.7L723.6 187.7L726 187.7L728.4 187.7L730.8 187.7L733.2 187.7L735.6 187.7L738 187.7L740.4 187.7L742.8 187.7L745.2 187.7L747.6 187.7L750 187.7L752.4 185L754.8 182.3L757.2 179.7L759.6 177L762 174.3L764.4 171.6L766.8 168.9L769.2 166.2L771.6 163.5L774 160.9L776.4 158.2L778.8 155.5L781.2 152.8L783.6 150.1L786 147.4L788.4 144.7L790.8 142.1L793.2 139.4L795.6 136.7L798 134L800.4 131.3L802.8 128.6L805.2 125.9L807.6 123.3L810 120.6L812.4 117.9L814.8 115.2L817.2 112.5L819.6 109.8L822 107.1L824.4 104.5L826.8 101.8L829.2 99.1L831.6 96.4L834 93.7L836.4 91L838.8 88.3L841.2 85.7L843.6 83L846 80.3L848.4 77.6L850.8 74.9L853.2 72.2L855.6 69.5L858 66.9L860.4 64.2L862.8 61.5L865.2 58.8L867.6 56.1L870 53.4" class="lb none"/>
+<circle cx="750" cy="187.7" r="5" class="fa"/>
+</svg></div>
+<figcaption>All three graphs are continuous at 0. None of them has a derivative at 0.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: differentiable implies continuous</h4>
+<p><b>If</b> f is differentiable at a,</p>
+<p><b>then</b> f is continuous at a. <strong>The converse is false.</strong></p>
+</div>
+<p class="inwords"><b>In words:</b> A slope at a point rules out a break there. No break does not guarantee a slope.</p>
+<div class="formula">
+<div>f(a + h) − f(a) = <span class="frac"><span>f(a + h) − f(a)</span><span>h</span></span> · h   →   f′⁠(a) · 0 = 0</div>
+</div>
+<p class="inwords"><b>In words:</b> Proof sketch. The slope settles and the step vanishes, so the change in height vanishes. That is continuity.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Function at 0</th><th scope="col">Left slopes</th><th scope="col">Right slopes</th><th scope="col">Derivative</th></tr></thead><tbody>
+<tr><th scope="row">|x|</th><td>−1</td><td>1</td><td>DNE: corner</td></tr>
+<tr><th scope="row">x<sup>1/3</sup></th><td>∞</td><td>∞</td><td>DNE: vertical tangent</td></tr>
+<tr><th scope="row">ReLU(x)</th><td>0</td><td>1</td><td>DNE: corner</td></tr>
+</tbody></table></div>
+<p>Software for neural networks still needs a number for ReLU at 0. It picks a value between the two slopes, often 0. That is a convention, not a derivative.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Show that f(x) = x<sup>1/3</sup> is continuous at 0 but not differentiable there.</p>
+<ol class="steps">
+<li>As x → 0, x<sup>1/3</sup> → 0 = f(0). So f is continuous at 0.</li>
+<li>The difference quotient is <span class="frac"><span>h<sup>1/3</sup> − 0</span><span>h</span></span> = <span class="frac"><span>1</span><span>h<sup>2/3</sup></span></span>.</li>
+<li>Since h<sup>2/3</sup> &gt; 0 on both sides, the quotient is always positive.</li>
+<li>At h = 0.001 it is <span class="frac"><span>0.1</span><span>0.001</span></span> = 100. At h = −0.001 it is <span class="frac"><span>−0.1</span><span>−0.001</span></span> = 100.</li>
+<li>As h → 0 it grows without bound. No real number is the limit, so f′⁠(0) does not exist.</li>
+</ol>
+<p class="answer">f is continuous at 0 and f′⁠(0) does not exist. The tangent there is vertical.</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Continuous at a</b><p>No break. The value matches the limit.</p></div><div><b>Differentiable at a</b><p>No break, no corner and no vertical tangent.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>If f is not continuous at a, can it be differentiable at a?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. This is the theorem read backward: no continuity means no derivative.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="rules">
+<header class="topic-head"><span class="num">2.9</span><h2>Differentiation Rules &amp; the Chain Rule</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Three gears turn together. The first makes the second turn twice as fast, and the second makes the third turn five times as fast. So the third turns ten times as fast as the first. Rates multiply along a chain.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Nobody uses the limit definition every time. We use it once to build a small set of rules, and then the rules do the work.</p>
+<p>The chain rule matters most. It says the slope of a composition is the outer slope times the inner slope. Training a neural network is this one rule, used over and over.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 270" role="img" aria-label="The sigmoid and its derivative. The derivative is a bump with its peak of one quarter at 0.">
+<path d="M60 222H600M330 20V240" class="lx none"/>
+<path d="M150 222v5" class="lx"/>
+<text x="150" y="240" class="mid sm mu">−4</text>
+<path d="M240 222v5" class="lx"/>
+<text x="240" y="240" class="mid sm mu">−2</text>
+<path d="M420 222v5" class="lx"/>
+<text x="420" y="240" class="mid sm mu">2</text>
+<path d="M510 222v5" class="lx"/>
+<text x="510" y="240" class="mid sm mu">4</text>
+<path d="M330 131.8h-5" class="lx"/>
+<text x="322" y="135.8" class="end sm mu">0.5</text>
+<path d="M330 41.6h-5" class="lx"/>
+<text x="322" y="45.6" class="end sm mu">1</text>
+<path d="M60 221.5L66 221.5L72 221.4L78 221.3L84 221.2L90 221.1L96 221L102 220.8L108 220.7L114 220.5L120 220.3L126 220.1L132 219.8L138 219.5L144 219.1L150 218.7L156 218.3L162 217.8L168 217.2L174 216.5L180 215.8L186 214.9L192 213.9L198 212.9L204 211.6L210 210.3L216 208.7L222 207L228 205L234 202.9L240 200.5L246 197.8L252 194.9L258 191.7L264 188.2L270 184.3L276 180.2L282 175.8L288 171.1L294 166.1L300 160.8L306 155.3L312 149.6L318 143.8L324 137.8L330 131.8L336 125.8L342 119.9L348 114L354 108.3L360 102.8L366 97.5L372 92.5L378 87.8L384 83.4L390 79.3L396 75.4L402 71.9L408 68.7L414 65.8L420 63.1L426 60.7L432 58.6L438 56.6L444 54.9L450 53.4L456 52L462 50.8L468 49.7L474 48.7L480 47.9L486 47.1L492 46.4L498 45.9L504 45.3L510 44.9L516 44.5L522 44.1L528 43.8L534 43.6L540 43.3L546 43.1L552 42.9L558 42.8L564 42.6L570 42.5L576 42.4L582 42.3L588 42.2L594 42.1L600 42.1" class="lb none"/>
+<path d="M60 221.5L66 221.5L72 221.4L78 221.3L84 221.2L90 221.1L96 221L102 220.8L108 220.7L114 220.5L120 220.3L126 220.1L132 219.8L138 219.5L144 219.2L150 218.8L156 218.3L162 217.9L168 217.3L174 216.7L180 216L186 215.2L192 214.3L198 213.3L204 212.2L210 211L216 209.7L222 208.2L228 206.6L234 204.9L240 203L246 201.1L252 199L258 196.8L264 194.5L270 192.2L276 189.9L282 187.6L288 185.4L294 183.4L300 181.5L306 179.9L312 178.6L318 177.7L324 177.1L330 176.9L336 177.1L342 177.7L348 178.6L354 179.9L360 181.5L366 183.4L372 185.4L378 187.6L384 189.9L390 192.2L396 194.5L402 196.8L408 199L414 201.1L420 203L426 204.9L432 206.6L438 208.2L444 209.7L450 211L456 212.2L462 213.3L468 214.3L474 215.2L480 216L486 216.7L492 217.3L498 217.9L504 218.3L510 218.8L516 219.2L522 219.5L528 219.8L534 220.1L540 220.3L546 220.5L552 220.7L558 220.8L564 221L570 221.1L576 221.2L582 221.3L588 221.4L594 221.5L600 221.5" class="lt dash none"/>
+<text x="510" y="34.9" class="sm tb b">σ(x)</text>
+<text x="427.5" y="194.5" class="sm tt b">σ′(x) = σ(x)(1 − σ(x))</text>
+<circle cx="330" cy="176.9" r="4" class="ft"/>
+<text x="339" y="169.9" class="sm tt b">0.25</text>
+</svg></div>
+<figcaption>The dashed curve is the slope of the solid one. It peaks at 0.25 where the sigmoid is steepest, and fades where the sigmoid goes flat.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: sum, product and quotient rules</h4>
+<p><b>If</b> f and g are differentiable at x, and c is a constant,</p>
+<p><b>then</b> (cf)′ = c f′ and (f + g)′ = f′ + g′.</p>
+<p><b>Product:</b> (f g)′ = f′ g + f g′</p>
+<p><b>Quotient:</b> <span class="frac"><span>f</span><span>g</span></span> has derivative <span class="frac"><span>f′ g − f g′</span><span>g<sup>2</sup></span></span>, provided g(x) <span class="ne">≠</span> 0</p>
+</div>
+<p class="inwords"><b>In words:</b> Slopes add. For a product, let each factor move in turn while the other stands still.</p>
+<div class="thm">
+<h4>Theorem: chain rule</h4>
+<p><b>If</b> g is differentiable at x, and f is differentiable at the point g(x),</p>
+<p><b>then</b> (f ∘ g)′⁠(x) = f′⁠(g(x)) · g′⁠(x).</p>
+</div>
+<p class="inwords"><b>In words:</b> Outer slope, measured at the inner value, times inner slope.</p>
+<div class="table-scroll"><table><thead><tr><th scope="col">Function</th><th scope="col">Derivative</th><th scope="col">Where</th></tr></thead><tbody>
+<tr><th scope="row">x<sup>n</sup>, n = 1, 2, 3, …</th><td>n x<sup>n − 1</sup></td><td>ℝ</td></tr>
+<tr><th scope="row">x<sup>p</sup>, any real p</th><td>p x<sup>p − 1</sup></td><td>x &gt; 0</td></tr>
+<tr><th scope="row">e<sup>x</sup></th><td>e<sup>x</sup></td><td>ℝ</td></tr>
+<tr><th scope="row">ln x</th><td>1/x</td><td>x &gt; 0</td></tr>
+<tr><th scope="row">sin x</th><td>cos x</td><td>ℝ</td></tr>
+<tr><th scope="row">cos x</th><td>−sin x</td><td>ℝ</td></tr>
+<tr><th scope="row">tan x</th><td>1/cos<sup>2</sup> x</td><td>cos x <span class="ne">≠</span> 0</td></tr>
+</tbody></table></div>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Differentiate the sigmoid σ(x) = (1 + e<sup>−x</sup>)<sup>−1</sup>. Write the answer in terms of σ.</p>
+<ol class="steps">
+<li>The outer function is u<sup>−1</sup>, with slope −u<sup>−2</sup>. The inner function is u = 1 + e<sup>−x</sup>, with slope −e<sup>−x</sup>.</li>
+<li>Chain rule: σ′⁠(x) = −(1 + e<sup>−x</sup>)<sup>−2</sup> · (−e<sup>−x</sup>) = <span class="frac"><span>e<sup>−x</sup></span><span>(1 + e<sup>−x</sup>)<sup>2</sup></span></span>.</li>
+<li>Split it into two factors: <span class="frac"><span>1</span><span>1 + e<sup>−x</sup></span></span> · <span class="frac"><span>e<sup>−x</sup></span><span>1 + e<sup>−x</sup></span></span>. The first is σ(x).</li>
+<li>The second is 1 − σ(x), because the two fractions add to 1.</li>
+<li>Check values: σ′⁠(0) = 0.5 · 0.5 = 0.25, and σ′⁠(2) = 0.8808 · 0.1192 = 0.1050.</li>
+</ol>
+<p class="answer">σ′⁠(x) = σ(x)(1 − σ(x)), which is never more than 0.25</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Product rule</b><p>(f g)′ = f′ g + f g′. For x · x it gives 1 · x + x · 1 = 2x.</p></div><div><b>A common slip</b><p>f′ · g′. For x · x it gives 1 · 1 = 1, which is wrong.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Differentiate softplus, ln(1 + e<sup>x</sup>).</p>
+<details class="reveal"><summary>Show answer</summary><p>Outer slope 1/(1 + e<sup>x</sup>) times inner slope e<sup>x</sup> gives e<sup>x</sup>/(1 + e<sup>x</sup>) = σ(x). The slope of softplus is the sigmoid.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="implicit">
+<header class="topic-head"><span class="num">2.10</span><h2>Inverse, Implicit &amp; Logarithmic Differentiation</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Sometimes a curve arrives without a formula for y. A circle is one equation that ties x and y together. You can still ask how y moves when x moves.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Three tricks all come from the chain rule. For an inverse, swap rise and run, so the slope turns into its reciprocal.</p>
+<p>For an equation in x and y, differentiate both sides and remember that y moves too. For a power like x<sup>x</sup>, take logarithms first, so the exponent comes down.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 330" role="img" aria-label="The circle of radius 5 with the tangent line at the point (3, 4). The radius and the tangent meet at a right angle.">
+<path d="M110 171.1H530M320 14V314" class="lx none"/>
+<ellipse cx="320" cy="171.1" rx="128" ry="119" class="lb none"/>
+<path d="M320 171.1L396.8 75.9" class="lx dash"/>
+<path d="M309.8 15.2L524.9 165.2" class="la"/>
+<circle cx="396.8" cy="75.9" r="5" class="fa"/>
+<text x="408.8" y="69.9" class="sm b">(3, 4), slope −3/4</text>
+<text x="352.4" y="121.5" class="end sm mu">radius 5</text>
+</svg></div>
+<figcaption>The tangent at (3, 4) has slope −3/4. The dashed radius has slope 4/3, so the two lines are perpendicular.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Theorem: derivative of an inverse</h4>
+<p><b>If</b> f is continuous and one-to-one on an open interval containing a, f is differentiable at a, and <strong>f′⁠(a) <span class="ne">≠</span> 0</strong>,</p>
+<p><b>then</b> f<sup>−1</sup> is differentiable at b = f(a), and (f<sup>−1</sup>)′⁠(b) = <span class="frac"><span>1</span><span>f′⁠(a)</span></span>.</p>
+</div>
+<p class="inwords"><b>In words:</b> Reflect the graph across y = x. Rise and run trade places.</p>
+<div class="formula">
+<div>Implicit:  <span class="frac"><span>d</span><span>dx</span></span> [ y<sup>2</sup> ] = 2y · y′</div>
+</div>
+<p class="inwords"><b>In words:</b> y depends on x, so each y term brings a factor y′.</p>
+<div class="formula">
+<div>Logarithmic, for y &gt; 0:  (ln y)′ = <span class="frac"><span>y′</span><span>y</span></span>,   so   y′ = y · (ln y)′</div>
+</div>
+<p class="inwords"><b>In words:</b> Find the slope of the logarithm, then multiply by y.</p>
+<dl class="sym">
+<div><dt>y′</dt><dd>The slope of the curve at the point (x, y). We assume that near this point the curve is the graph of a differentiable function of x.</dd></div>
+<div><dt>d/dx</dt><dd>“Differentiate with respect to x.”</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find the slope and the tangent line of x<sup>2</sup> + y<sup>2</sup> = 25 at the point (3, 4).</p>
+<ol class="steps">
+<li>Check the point: 9 + 16 = 25.</li>
+<li>Differentiate both sides with respect to x: 2x + 2y · y′ = 0.</li>
+<li>Solve for the slope: y′ = −<span class="frac"><span>x</span><span>y</span></span>, valid where y <span class="ne">≠</span> 0.</li>
+<li>At (3, 4) the slope is −<span class="frac"><span>3</span><span>4</span></span>.</li>
+<li>Tangent: y = 4 − <span class="frac"><span>3</span><span>4</span></span>(x − 3). Multiply by 4 and tidy up: 3x + 4y = 25.</li>
+</ol>
+<p class="answer">The slope is −3/4, and the tangent line is 3x + 4y = 25</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>x<sup>n</sup> and a<sup>x</sup></b><p>One part is constant. Use the power rule for x<sup>n</sup>, and a<sup>x</sup> ln a for a<sup>x</sup> with a &gt; 0.</p></div><div><b>x<sup>x</sup></b><p>Base and exponent both move, so neither rule applies. For x &gt; 0, logarithms give x<sup>x</sup>(ln x + 1).</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Use the inverse rule to find the derivative of ln at b = e<sup>a</sup>.</p>
+<details class="reveal"><summary>Show answer</summary><p>ln is the inverse of e<sup>x</sup>, whose slope at a is e<sup>a</sup>. So the slope of ln at b is 1/e<sup>a</sup> = 1/b.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="mean-value">
+<header class="topic-head"><span class="num">2.11</span><h2>Rolle’s Theorem &amp; the Mean Value Theorem</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You drive 150 kilometers in exactly 2 hours. Your mean speed was 75 kilometers per hour. A police officer can now be certain that your speedometer read exactly 75 at some moment.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Draw the chord that joins the two ends of a smooth graph. Slide it, keeping its slope, until it barely touches the curve. It has become a tangent.</p>
+<p>Rolle’s theorem is the case where the two ends have the same height. Then the chord is flat, and so is some tangent.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 300" role="img" aria-label="The curve x cubed on the interval 0 to 3. The chord from end to end has slope 9. The tangent at x = root 3 is parallel to it.">
+<path d="M70 234.6H600M107.3 16V276" class="lx none"/>
+<path d="M256.6 234.6v5" class="lx"/>
+<text x="256.6" y="252.6" class="mid sm mu">1</text>
+<path d="M405.9 234.6v5" class="lx"/>
+<text x="405.9" y="252.6" class="mid sm mu">2</text>
+<path d="M555.2 234.6v5" class="lx"/>
+<text x="555.2" y="252.6" class="mid sm mu">3</text>
+<path d="M107.3 166.7h-5" class="lx"/>
+<text x="99.3" y="170.7" class="end sm mu">9</text>
+<path d="M107.3 98.9h-5" class="lx"/>
+<text x="99.3" y="102.9" class="end sm mu">18</text>
+<path d="M107.3 31.1h-5" class="lx"/>
+<text x="99.3" y="35.1" class="end sm mu">27</text>
+<path d="M107.3 234.6L112.3 234.6L117.3 234.5L122.3 234.5L127.2 234.5L132.2 234.5L137.2 234.5L142.2 234.5L147.1 234.4L152.1 234.3L157.1 234.3L162.1 234.2L167 234.1L172 233.9L177 233.8L182 233.6L186.9 233.4L191.9 233.2L196.9 232.9L201.9 232.6L206.9 232.3L211.8 232L216.8 231.6L221.8 231.2L226.8 230.7L231.7 230.2L236.7 229.6L241.7 229.1L246.7 228.4L251.6 227.7L256.6 227L261.6 226.2L266.6 225.4L271.5 224.5L276.5 223.6L281.5 222.6L286.5 221.5L291.5 220.4L296.4 219.2L301.4 218L306.4 216.7L311.4 215.3L316.3 213.9L321.3 212.4L326.3 210.8L331.3 209.1L336.2 207.4L341.2 205.6L346.2 203.7L351.2 201.7L356.2 199.7L361.1 197.5L366.1 195.3L371.1 193L376.1 190.6L381 188.1L386 185.5L391 182.9L396 180.1L400.9 177.2L405.9 174.3L410.9 171.2L415.9 168L420.8 164.8L425.8 161.4L430.8 157.9L435.8 154.3L440.8 150.6L445.7 146.8L450.7 142.9L455.7 138.8L460.7 134.7L465.6 130.4L470.6 126L475.6 121.4L480.6 116.8L485.5 112L490.5 107.1L495.5 102.1L500.5 96.9L505.4 91.6L510.4 86.2L515.4 80.7L520.4 75L525.4 69.1L530.3 63.1L535.3 57L540.3 50.7L545.3 44.3L550.2 37.8L555.2 31.1" class="lb none"/>
+<path d="M107.3 234.6L555.2 31.1" class="la dash"/>
+<path d="M286.5 231.5L577.6 99.2" class="lt"/>
+<circle cx="365.9" cy="195.4" r="5" class="ft"/>
+<circle cx="107.3" cy="234.6" r="5" class="fb"/>
+<circle cx="555.2" cy="31.1" r="5" class="fb"/>
+<text x="375.9" y="207.4" class="sm b">c = √3</text>
+<text x="330.7" y="125" class="end sm">chord, slope 9</text>
+<text x="597" y="147.9" class="end sm">tangent, slope 9</text>
+</svg></div>
+<figcaption>The dashed chord and the teal tangent have the same slope, 9. The theorem promises at least one such tangent.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="thm">
+<h4>Rolle’s Theorem</h4>
+<p><b>If all three hold</b></p>
+<ol><li>f is <strong>continuous on the closed interval</strong> [a, b].</li><li>f is <strong>differentiable on the open interval</strong> (a, b).</li><li>f(a) = f(b).</li></ol>
+<p><b>then</b> there is at least one c in (a, b) with f′⁠(c) = 0.</p>
+</div>
+<p class="inwords"><b>In words:</b> Leave from a height and return to it smoothly, and somewhere inside you were level.</p>
+<div class="thm">
+<h4>Mean Value Theorem (MVT), due to Lagrange</h4>
+<p><b>If both hold</b></p>
+<ol><li>f is <strong>continuous on the closed interval</strong> [a, b].</li><li>f is <strong>differentiable on the open interval</strong> (a, b).</li></ol>
+<p><b>then</b> there is at least one c in (a, b) with f′⁠(c) = <span class="frac"><span>f(b) − f(a)</span><span>b − a</span></span>.</p>
+</div>
+<p class="inwords"><b>In words:</b> At some inner point, the slope of the curve equals the slope of the whole trip.</p>
+<dl class="sym">
+<div><dt>c</dt><dd>A point strictly between a and b. There may be several.</dd></div>
+</dl>
+<p>This theorem turns slopes into facts about heights. If f′ &gt; 0 on an interval, f is strictly increasing there. If f′ = 0 on an interval, f is constant there.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Find every c that the MVT promises for f(x) = x<sup>3</sup> on [0, 3].</p>
+<ol class="steps">
+<li>f is a polynomial, so it is continuous on [0, 3] and differentiable on (0, 3). The conditions hold.</li>
+<li>Slope of the chord: <span class="frac"><span>f(3) − f(0)</span><span>3 − 0</span></span> = <span class="frac"><span>27 − 0</span><span>3</span></span> = 9.</li>
+<li>Set the derivative equal to it: 3c<sup>2</sup> = 9, so c<sup>2</sup> = 3.</li>
+<li>c = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>3</span></span> ≈ 1.7321 lies in (0, 3). The other root, −<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>3</span></span>, lies outside and is rejected.</li>
+</ol>
+<p class="answer">c = √3 ≈ 1.7321</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Conditions met</b><p>x<sup>3</sup> on [0, 3]. A matching tangent must exist.</p></div><div><b>One condition missing</b><p>|x| on [−1, 1]. The ends have equal height, but there is a corner at 0. The slope is −1 or 1 and never 0.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Suppose f′⁠(x) = 0 for every x in (a, b), and f is continuous on [a, b]. Why is f constant?</p>
+<details class="reveal"><summary>Show answer</summary><p>Take any two points in [a, b]. The MVT says their chord has slope f′⁠(c) = 0 for some c between them. So the two heights are equal.</p></details>
+</div>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-1-functions.html">← Module 1</a><a class="btn primary" href="module-3-taylor.html">Module 3 →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 2.7 limit, secant and tangent explorer */
+  (function () {
+    var w = PS.widget('w-secant'), cv, near = function (a, b) { return Math.abs(a - b) < 1e-9; };
+    /* f: value or null when not defined. lim and slope: exact [left, right] at x. slope is null where f(x) is missing. */
+    var D = {
+      square: { x: [-3, 3], y: [-2, 9], f: function (x) { return x * x; }, lim: function (x) { return [x * x, x * x]; }, slope: function (x) { return [2 * x, 2 * x]; } },
+      hole: { x: [-3, 3], y: [-2, 5], hole: 1, f: function (x) { return near(x, 1) ? null : x + 1; }, lim: function (x) { return [x + 1, x + 1]; }, slope: function (x) { return near(x, 1) ? null : [1, 1]; } },
+      step: { x: [-3, 3], y: [-1, 2], f: function (x) { return x < 0 ? 0 : 1; }, lim: function (x) { return near(x, 0) ? [0, 1] : x < 0 ? [0, 0] : [1, 1]; }, slope: function (x) { return near(x, 0) ? [Infinity, 0] : [0, 0]; } },
+      corner: { x: [-3, 3], y: [-1, 3.5], f: Math.abs, lim: function (x) { return [Math.abs(x), Math.abs(x)]; }, slope: function (x) { return near(x, 0) ? [-1, 1] : x < 0 ? [-1, -1] : [1, 1]; } }
+    };
+    var tab = w.tabs({ label: 'Function', value: 'square', options: [['square', 'x²'], ['hole', '(x² − 1)/(x − 1)'], ['step', 'Step at 0'], ['corner', '|x|']], on: function (k) { sx.set(k === 'square' ? 1 : k === 'hole' ? 1 : 0); sh.set(1); update(); } });
+    var sx = w.slider({ label: 'x₀, the point', min: -2, max: 2, step: 0.1, value: 1, fmt: function (v) { return fmt(v, 1); }, on: update });
+    var sh = w.slider({ label: 'h, the step (Δx)', min: -1.5, max: 1.5, step: 0.01, value: 1, fmt: function (v) { return fmt(v, 2); }, on: update });
+    w.legend([['blue', 'Graph of f'], ['amber', 'Secant through two points'], ['teal', 'Tangent (dashed), when it exists']]);
+    function state() {
+      var d = D[tab.get()], x = Math.round(sx.get() * 10) / 10, h = Math.round(sh.get() * 100) / 100, x1 = Math.round((x + h) * 100) / 100, s = d.slope(x), L = d.lim(x);
+      return { d: d, x: x, h: h, x1: x1, y: d.f(x), y1: d.f(x1), L: L, s: s, hasLimit: near(L[0], L[1]), hasSlope: !!s && isFinite(s[0]) && isFinite(s[1]) && near(s[0], s[1]) };
+    }
+    cv = w.canvas({ height: 340, label: 'Graph of the chosen function with a secant line through x0 and x0 plus h, and the tangent at x0 when it exists', draw: function (ctx, W, H, c) {
+      var q = state(), k = tab.get(), d = q.d, P = PS.plot(ctx, W, H, c, { x: d.x, y: d.y, xlabel: 'x', ylabel: 'f(x)', xticks: [-3, -2, -1, 0, 1, 2, 3] });
+      P.line(P.L, P.Y(0), P.R, P.Y(0), c.axis, 1); P.line(P.X(0), P.T, P.X(0), P.B, c.axis, 1);
+      function ring(x, y) { ctx.save(); ctx.beginPath(); ctx.arc(P.X(x), P.Y(y), 5, 0, 2 * Math.PI); ctx.fillStyle = c.card; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = c.blue; ctx.stroke(); ctx.restore(); }
+      function through(x, y, m, color, dash, width) { P.clip(function () { P.line(P.X(-4), P.Y(y + m * (-4 - x)), P.X(4), P.Y(y + m * (4 - x)), color, width, dash); }); }
+      if (k === 'step') { P.line(P.X(-3), P.Y(0), P.X(0), P.Y(0), c.blue, 2.4); P.line(P.X(0), P.Y(1), P.X(3), P.Y(1), c.blue, 2.4); }
+      else P.curve(k === 'hole' ? function (x) { return x + 1; } : d.f, c.blue, null, undefined, undefined, 2.4);
+      if (q.hasSlope) through(q.x, q.y, q.s[0], c.teal, [7, 5], 2);
+      if (q.y !== null && q.y1 !== null && q.h !== 0) through(q.x, q.y, (q.y1 - q.y) / q.h, c.amber, null, 1.8);
+      if (k === 'hole') ring(1, 2);
+      if (k === 'step') { ring(0, 0); P.dot(P.X(0), P.Y(1), 5, c.blue); }
+      var up = q.y === null || q.y1 === null || (q.y1 - q.y) * q.h >= 0;
+      if (q.y1 !== null && q.h !== 0 && q.x1 >= d.x[0] && q.x1 <= d.x[1]) { P.dot(P.X(q.x1), P.Y(q.y1), 6, c.amber); if (Math.abs(P.X(q.x1) - P.X(q.x)) > 46) P.text('x₀ + h', P.X(q.x1) + (up ? -10 : 10), P.Y(q.y1) - 9, c.ink, up ? 'right' : 'left'); }
+      if (q.y !== null) { P.dot(P.X(q.x), P.Y(q.y), 6, c.ink); P.text('x₀', P.X(q.x) + (up ? 8 : -8), P.Y(q.y) + 19, c.ink, up ? 'left' : 'right'); }
+      else P.text('f(1) is missing', P.X(1) + 12, P.Y(2) + 20, c.ink, 'left');
+    } });
+    function verdict(q, k) {
+      if (k === 'hole' && near(q.x, 1)) return 'Limit exists, but f(1) is missing: not continuous, no derivative';
+      if (!q.hasLimit) return 'Jump: the limit DNE, so not continuous, no derivative';
+      if (!q.hasSlope) return 'Continuous, but a corner: the derivative DNE';
+      return 'Continuous and differentiable here';
+    }
+    function update() {
+      var q = state(), k = tab.get(), num = function (v) { return fmt(v, 2); };
+      var quot = q.h === 0 ? '0/0: h may not be 0' : q.y === null ? 'no value: f(1) is missing' : q.y1 === null ? 'no value: f(x₀ + h) is missing' : fmt((q.y1 - q.y) / q.h, 4);
+      w.readout([['Left limit at x₀', num(q.L[0])], ['Right limit at x₀', num(q.L[1])], ['Two-sided limit', q.hasLimit ? num(q.L[0]) : 'DNE', q.hasLimit ? '' : 'amber'], ['f(x₀)', q.y === null ? 'not defined' : num(q.y), q.y === null ? 'amber' : ''],
+        ['(f(x₀ + h) − f(x₀))/h', quot, 'amber'], ['Slope limits, left and right', q.s ? fmt(q.s[0], 2) + ' and ' + fmt(q.s[1], 2) : 'none'], ['f′(x₀)', q.hasSlope ? num(q.s[0]) : 'DNE', q.hasSlope ? 'teal' : 'amber'], ['Verdict', verdict(q, k), q.hasSlope ? 'teal' : 'amber']]);
+      cv.redraw();
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>
