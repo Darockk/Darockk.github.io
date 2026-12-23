@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 1: Foundations, Counting &amp; Probability Rules | Probability and Statistics</title>
+<meta name="description" content="Sample spaces, counting, the probability axioms, independence, conditional probability and Bayes’ theorem.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="1">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Probability and Statistics</a> / Module 1 of 4</p>
+<h1>Foundations, Counting & Probability Rules</h1>
+<p class="lede">Start with a list of what could happen. Learn to count it. Then finish with the rule for changing your mind when evidence arrives.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card topic" id="sample-space">
+<header class="topic-head"><span class="num">1.1</span><h2>Sample Space &amp; Events</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Hold one die in your hand. You escape the trap if it lands above 3. Your friend wins a bonus if it lands even. Before we ask who is luckier, let us list everything the die can show.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Here is the big idea: probability starts with a list. The full list is the sample space, and each roll lands on exactly one entry. An event is any part of that list you care about, such as “even”. The event happens when the actual roll is on your shorter list.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-sets"></div>
+<figcaption>Pick an operation and watch which faces turn blue. Circle A holds the even rolls, and circle B holds the rolls above 3.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Ω = {1, 2, 3, 4, 5, 6}</div>
+<div>A ∪ B = {ω : ω ∈ A or ω ∈ B}</div>
+<div>A ∩ B = {ω : ω ∈ A and ω ∈ B}</div>
+</div>
+<p class="inwords"><b>In words:</b> “A union B” collects every outcome in A, in B, or in both. “A intersect B” keeps only the outcomes in both.</p>
+<div class="formula">
+<div>A<sup>c</sup> = {ω ∈ Ω : ω ∉ A}</div>
+</div>
+<p class="inwords"><b>In words:</b> “A complement” is everything on the full list that A leaves out.</p>
+<dl class="sym">
+<div><dt>Ω, ω</dt><dd>“Omega” is the full list. Small ω is one outcome on it.</dd></div>
+<div><dt>{ … : … }</dt><dd>“The collection of … such that …”.</dd></div>
+<div><dt>A, B</dt><dd>Events: shorter lists taken from Ω.</dd></div>
+<div><dt>∈, ∉</dt><dd>“Is in” and “is not in”.</dd></div>
+<div><dt>P(A)</dt><dd>The probability of A. With equally likely outcomes, count A and divide by the count of Ω.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Roll one fair die. A = “even”, B = “greater than 3”. Find A ∪ B, A ∩ B, A<sup>c</sup> and P(A ∪ B).</p>
+<ol class="steps">
+<li>Write both lists: A = {2, 4, 6} and B = {4, 5, 6}.</li>
+<li>Union: take everything on either list, once. A ∪ B = {2, 4, 5, 6}.</li>
+<li>Intersection: keep the shared entries. A ∩ B = {4, 6}.</li>
+<li>Complement: take what A leaves out. A<sup>c</sup> = {1, 3, 5}.</li>
+<li>All 6 faces are equally likely, so we divide counts: P(A ∪ B) = <span class="frac"><span>4</span><span>6</span></span> = <span class="frac"><span>2</span><span>3</span></span> ≈ 0.667.</li>
+</ol>
+<p class="answer">P(A ∪ B) = 2/3 ≈ 0.667</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Everyday “or”</b><p>Often means one or the other, not both.</p></div><div><b>Probability “or”</b><p>Includes both. A roll of 4 is in A ∪ B, and we count it once.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You flip a coin twice. What is Ω? Which outcomes are in “at least one head”?</p>
+<details class="reveal"><summary>Show answer</summary><p>Ω = {HH, HT, TH, TT}. The event is {HH, HT, TH}. HT and TH are different outcomes.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="counting">
+<header class="topic-head"><span class="num">1.2</span><h2>Counting: Permutations &amp; Combinations</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Five friends start a club: Ana, Ben, Cy, Dee and Eli. First you choose a president, a treasurer and a secretary. Then you choose three people to carry chairs. Same five friends, same three picks, very different counts.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Make your choices one at a time and multiply the options at each stage. If the jobs differ, swapping two people gives a new result. That is a permutation. If only the group matters, swapping changes nothing. We counted each group several times, so we divide the repeats away. That is a combination.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-count"></div>
+<figcaption>Each letter is a friend’s initial. Each box is one group, and the strings inside are all its orderings. Drag r up and watch the boxes fill.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>n! = n × (n − 1) × … × 2 × 1,   with 0! = 1</div>
+</div>
+<p class="inwords"><b>In words:</b> “n factorial” counts the ways to line up n different things.</p>
+<div class="formula">
+<div><sub>n</sub>P<sub>r</sub> = <span class="frac"><span>n!</span><span>(n − r)!</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> “n P r” counts the ordered picks.</p>
+<div class="formula">
+<div><sub>n</sub>C<sub>r</sub> = <span class="frac"><span>n!</span><span>r! (n − r)!</span></span> = <span class="frac"><span><sub>n</sub>P<sub>r</sub></span><span>r!</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> “n choose r” is the ordered count divided by the r! orderings of each group.</p>
+<dl class="sym">
+<div><dt>n</dt><dd>How many different things you can pick from.</dd></div>
+<div><dt>r</dt><dd>How many you pick, using each at most once.</dd></div>
+<div><dt>r!</dt><dd>How many times the ordered count repeats each group.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>From 5 friends, count (a) ways to fill president, treasurer and secretary, and (b) ways to pick 3 chair-carriers.</p>
+<ol class="steps">
+<li>In (a) the jobs differ, so order matters. We have 5 choices, then 4, then 3.</li>
+<li>Multiply: <sub>5</sub>P<sub>3</sub> = 5 × 4 × 3 = 60. The formula agrees: <span class="frac"><span>5!</span><span>2!</span></span> = <span class="frac"><span>120</span><span>2</span></span> = 60.</li>
+<li>In (b) order does not matter. Each trio appeared 3! = 3 × 2 × 1 = 6 times.</li>
+<li>Divide the repeats away: <sub>5</sub>C<sub>3</sub> = <span class="frac"><span>60</span><span>6</span></span> = 10.</li>
+</ol>
+<p class="answer">60 ways to fill the jobs, but only 10 chair-carrying trios</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Permutation</b><p>Swap two picks and you get a new result. Think of a PIN.</p></div><div><b>Combination</b><p>Swap two picks and nothing changes. Think of a pizza’s toppings.</p></div></div>
+<p>A “combination lock” is really a permutation lock, because 1-2-3 opens it and 3-2-1 does not.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>A shop has 8 toppings and you pick 2 different ones. How many pizzas can you make?</p>
+<details class="reveal"><summary>Show answer</summary><p>Ham and olive is olive and ham, so order does not matter: ₈C₂ = (8 × 7) / 2 = 28.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="axioms">
+<header class="topic-head"><span class="num">1.3</span><h2>Probability Axioms</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A café owner tells you that 60% of customers buy coffee and 45% buy tea. “So 105% buy one or the other,” the owner says. You know that cannot be right. Three short rules show us what went wrong.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Picture one kilogram of sand spread over the sample space. No spot holds negative sand. The total is exactly 1. If two patches do not overlap, you can add their sand. Those three facts are the axioms, and every other rule here comes from them.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 290" role="img" aria-label="Venn diagram of 100 customers: 35 percent coffee only, 25 percent both, 20 percent tea only, 20 percent neither">
+<rect x="20" y="20" width="600" height="250" rx="10" class="fs lx"/>
+<text x="36" y="46" class="b">Ω = all customers, total 1.00</text>
+<circle cx="260" cy="155" r="95" class="fb o2 lb"/><circle cx="380" cy="155" r="95" class="ft o2 lt"/>
+<text x="215" y="150" class="mid b">0.35</text><text x="215" y="170" class="mid sm">coffee only</text>
+<text x="320" y="150" class="mid b">0.25</text><text x="320" y="170" class="mid sm">both</text>
+<text x="428" y="150" class="mid b">0.20</text><text x="428" y="170" class="mid sm">tea only</text>
+<text x="555" y="230" class="mid b">0.20</text><text x="555" y="250" class="mid sm">neither</text>
+<text x="150" y="95" class="end b">A: coffee</text><text x="150" y="113" class="end sm mu">P(A) = 0.60</text>
+<text x="488" y="95" class="b">B: tea</text><text x="488" y="113" class="sm mu">P(B) = 0.45</text>
+</svg></div>
+<figcaption>Four separate regions add up to exactly 1. Now look at “both”. It sits inside coffee and inside tea, so 0.60 + 0.45 counts it twice.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Axiom 1:  P(A) ≥ 0</div>
+<div>Axiom 2:  P(Ω) = 1</div>
+<div>Axiom 3:  P(A<sub>1</sub> ∪ A<sub>2</sub> ∪ …) = P(A<sub>1</sub>) + P(A<sub>2</sub>) + …   if no two overlap</div>
+</div>
+<p class="inwords"><b>In words:</b> No chance is negative. Something on the list must happen. Chances of separate events add.</p>
+<div class="formula">
+<div>P(A<sup>c</sup>) = 1 − P(A)</div>
+</div>
+<p class="inwords"><b>In words:</b> The chance that A fails is whatever A leaves over.</p>
+<div class="formula">
+<div>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</div>
+</div>
+<p class="inwords"><b>In words:</b> Add the two chances, then take away the overlap you counted twice.</p>
+<dl class="sym">
+<div><dt>P(A)</dt><dd>The probability of event A, from 0 to 1.</dd></div>
+<div><dt>Ω</dt><dd>The sample space: every possible outcome.</dd></div>
+<div><dt>A<sub>1</sub>, A<sub>2</sub>, …</dt><dd>A list of events, as long as you like.</dd></div>
+<div><dt>∪, ∩, <sup>c</sup></dt><dd>“Or”, “and”, “not”.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Coffee: P(A) = 0.60. Tea: P(B) = 0.45. Both: P(A ∩ B) = 0.25. Find the chance that a customer buys at least one, and the chance of neither.</p>
+<ol class="steps">
+<li>Start with the addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B).</li>
+<li>Put in the numbers: P(A ∪ B) = 0.60 + 0.45 − 0.25.</li>
+<li>Add, then take away the overlap: 1.05 − 0.25 = 0.80.</li>
+<li>“Neither” is the complement of “at least one”: 1 − 0.80 = 0.20.</li>
+</ol>
+<p class="answer">P(at least one) = 0.80 and P(neither) = 0.20</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>No overlap</b><p>P(A or B) = P(A) + P(B). Stop there.</p></div><div><b>Some overlap</b><p>P(A or B) = P(A) + P(B) − P(both). Forget the last term and you can pass 100%.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>A forecast says P(rain) = 0.7 and P(no rain) = 0.4. What is wrong?</p>
+<details class="reveal"><summary>Show answer</summary><p>Rain and no rain cover everything and never overlap. Their chances must add to 1, but these add to 1.1.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="mutually-exclusive">
+<header class="topic-head"><span class="num">1.4</span><h2>Mutually Exclusive Events</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Stand at a shop till. Each customer pays with exactly one method: card, cash or phone. You want the chance that the next customer uses card or cash. Nobody uses both, so there is no overlap to remove.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Mutually exclusive events, also called disjoint, cannot happen together. If one happens, the other is out. In a picture, their regions never touch. So the chance of “one or the other” is one area plus the other area.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 260" role="img" aria-label="Two separate circles: card with probability 0.55 and cash with probability 0.25, with phone 0.20 outside both">
+<rect x="20" y="20" width="600" height="220" rx="10" class="fs lx"/>
+<text x="36" y="46" class="b">Ω = one sale</text>
+<circle cx="215" cy="138" r="86" class="fb o2 lb"/><circle cx="415" cy="138" r="58" class="ft o2 lt"/>
+<text x="215" y="134" class="mid b">A: card</text><text x="215" y="156" class="mid">0.55</text>
+<text x="415" y="134" class="mid b">B: cash</text><text x="415" y="156" class="mid">0.25</text>
+<text x="555" y="190" class="mid b">phone</text><text x="555" y="212" class="mid">0.20</text>
+<path d="M305 138H353" class="la"/><path d="M305 132v12M353 132v12" class="la"/>
+<text x="329" y="72" class="mid sm">no overlap:</text><text x="329" y="89" class="mid sm">A ∩ B = ∅</text><path d="M329 96V130" class="lx dash"/>
+</svg></div>
+<figcaption>The two circle areas are in the ratio 0.55 to 0.25. Look at the gap between them. No sale lives there, because no sale is both.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>A ∩ B = ∅,   so   P(A ∩ B) = 0</div>
+</div>
+<p class="inwords"><b>In words:</b> A and B share no outcomes, so the chance of both is zero.</p>
+<div class="formula">
+<div>P(A ∪ B) = P(A) + P(B)</div>
+</div>
+<p class="inwords"><b>In words:</b> When two events cannot both happen, the chance of either one is the sum.</p>
+<dl class="sym">
+<div><dt>A, B</dt><dd>Two events, here “card” and “cash”.</dd></div>
+<div><dt>∩, ∪</dt><dd>“And”, “or”.</dd></div>
+<div><dt>∅</dt><dd>The empty set: a list with nothing on it.</dd></div>
+<div><dt>P(A ∩ B) = 0</dt><dd>This makes the last term of the general addition rule vanish.</dd></div>
+</dl>
+<p>The rule works for three or more events too, as long as no two of them overlap. If they also cover every possibility, their chances add to 1.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>P(card) = 0.55, P(cash) = 0.25, P(phone) = 0.20. Find P(card or cash).</p>
+<ol class="steps">
+<li>Check for overlap first. One sale uses one method, so P(card ∩ cash) = 0.</li>
+<li>Use the general rule: P(card ∪ cash) = 0.55 + 0.25 − 0.</li>
+<li>Add: 0.55 + 0.25 = 0.80.</li>
+<li>Check another way: 1 − P(phone) = 1 − 0.20 = 0.80. The two answers agree.</li>
+</ol>
+<p class="answer">P(card or cash) = 0.80</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Different</b><p>“Even” and “above 3” are different events. A roll of 4 is still both.</p></div><div><b>Mutually exclusive</b><p>“Even” and “odd” can never happen on the same roll.</p></div></div>
+<p>Ask one question: can both happen at once? If yes, they are not mutually exclusive.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You draw one card. Are “heart” and “king” mutually exclusive?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. The king of hearts is both, so subtract it once: 13/52 + 4/52 − 1/52 = 16/52 ≈ 0.308.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="independent">
+<header class="topic-head"><span class="num">1.5</span><h2>Independent Events</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A clinic keeps its vaccines in two fridges on separate power supplies. On any day, the first fails with chance 0.1 and the second with chance 0.2. The clinic is in trouble only if both fail. How worried should you be?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Two events are independent when news about one tells you nothing about the other. Look only at days when fridge one fails. Fridge two still fails on 20% of them. So we take 20% of a 10% slice, and “20% of” means multiply.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 660 330" role="img" aria-label="Two unit squares. Left, independent events overlap in a rectangle of area 0.20. Right, mutually exclusive events have no overlap.">
+<text x="165" y="22" class="mid b">Independent</text><text x="495" y="22" class="mid b">Mutually exclusive</text>
+<rect x="65" y="62" width="200" height="200" class="fs lx"/><rect x="65" y="62" width="80" height="200" class="fb o2 lb"/><rect x="65" y="162" width="200" height="100" class="ft o2 lt"/>
+<text x="105" y="52" class="mid sm">A: width 0.4</text><text x="272" y="216" class="sm">B: height 0.5</text>
+<text x="105" y="209" class="mid b">0.20</text><text x="105" y="227" class="mid sm">both</text>
+<text x="165" y="287" class="mid">P(A ∩ B) = 0.4 × 0.5 = 0.20</text>
+<text x="165" y="309" class="mid sm mu">B fills half of A and half of Ω</text>
+<rect x="395" y="62" width="200" height="200" class="fs lx"/><rect x="395" y="62" width="80" height="200" class="fb o2 lb"/><rect x="495" y="62" width="100" height="200" class="ft o2 lt"/>
+<text x="435" y="52" class="mid sm">A: width 0.4</text><text x="545" y="52" class="mid sm">B: width 0.5</text>
+<text x="435" y="167" class="mid b">A</text><text x="545" y="167" class="mid b">B</text>
+<text x="495" y="287" class="mid">P(A ∩ B) = 0, not 0.20</text>
+<text x="495" y="309" class="mid sm mu">B fills none of A, but half of Ω</text>
+</svg></div>
+<figcaption>Both squares have P(A) = 0.4 and P(B) = 0.5. On the left, B covers half of A, exactly as it covers half of everything. On the right, B covers none of A.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Independent:  P(A ∩ B) = P(A) × P(B)</div>
+</div>
+<p class="inwords"><b>In words:</b> The chance of both is one chance times the other.</p>
+<div class="formula">
+<div>Same idea:  P(A | B) = P(A),   when P(B) &gt; 0</div>
+</div>
+<p class="inwords"><b>In words:</b> Knowing B happened leaves the chance of A where it was.</p>
+<div class="formula">
+<div>If P(A) &gt; 0 and P(B) &gt; 0, then P(A) × P(B) &gt; 0.</div>
+<div>Mutually exclusive means P(A ∩ B) = 0.</div>
+</div>
+<p class="inwords"><b>In words:</b> One number is above zero and the other is zero. So two possible events cannot be both independent and mutually exclusive.</p>
+<dl class="sym">
+<div><dt>P(A ∩ B)</dt><dd>The chance that A and B both happen.</dd></div>
+<div><dt>P(A | B)</dt><dd>The chance of A once you know B happened.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Let F<sub>1</sub> mean “fridge one fails” and F<sub>2</sub> mean “fridge two fails”. They are independent, with P(F<sub>1</sub>) = 0.1 and P(F<sub>2</sub>) = 0.2. Find P(both fail) and P(at least one fails).</p>
+<ol class="steps">
+<li>Both fail: P(F<sub>1</sub> ∩ F<sub>2</sub>) = 0.1 × 0.2 = 0.02.</li>
+<li>Each one works with chance 1 − 0.1 = 0.9 and 1 − 0.2 = 0.8.</li>
+<li>Both work: 0.9 × 0.8 = 0.72. We can multiply because working is independent too.</li>
+<li>“At least one fails” is the opposite of “both work”: 1 − 0.72 = 0.28.</li>
+<li>Check with the addition rule: 0.1 + 0.2 − 0.02 = 0.28.</li>
+</ol>
+<p class="answer">P(both fail) = 0.02 and P(at least one fails) = 0.28</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Independent</b><p>They can happen together. One tells you nothing about the other. Multiply for “and”.</p></div><div><b>Mutually exclusive</b><p>They never happen together. One tells you the other is out. Add for “or”.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>A fair coin lands heads five times in a row. What is the chance of heads next?</p>
+<details class="reveal"><summary>Show answer</summary><p>Still 0.5. The coin has no memory, so tails is not “due”.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="conditional">
+<header class="topic-head"><span class="num">1.6</span><h2>Marginal, Conditional &amp; Joint Probability</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A tutor keeps a table of 200 students. Did each one attend the review session? Did each one pass? This one table can answer three different questions. The trick is knowing which number goes on the bottom.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Joint probability asks how common two facts are together, among everyone. Marginal probability asks about one fact and ignores the other. Conditional probability shrinks the world first. You keep only the students who fit the condition, then ask what share of them fit the event.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-table"></div>
+<figcaption>Pick a question, then check the denominator. The solid cell goes on top. The tinted cells are the group you divide by. You can click any count except the grand total.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>Joint:  P(A ∩ B) = <span class="frac"><span>count in both</span><span>grand total</span></span></div>
+<div>Marginal:  P(A) = P(A ∩ B) + P(A ∩ B<sup>c</sup>)</div>
+</div>
+<p class="inwords"><b>In words:</b> To get the chance of A alone, add A with B and A without B.</p>
+<div class="formula">
+<div>Conditional:  P(B | A) = <span class="frac"><span>P(A ∩ B)</span><span>P(A)</span></span>,   when P(A) &gt; 0</div>
+</div>
+<p class="inwords"><b>In words:</b> The chance of B given A is the overlap divided by the smaller world you now live in.</p>
+<dl class="sym">
+<div><dt>A, B</dt><dd>A means “attended” and B means “passed”.</dd></div>
+<div><dt>B<sup>c</sup></dt><dd>“Not B”: did not pass.</dd></div>
+<div><dt>P(B | A)</dt><dd>Read the bar as “given”. What follows it goes on the bottom.</dd></div>
+</dl>
+<p>Multiply both sides by P(A) and you get P(A ∩ B) = P(A) × P(B | A).</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Pick one of the 200 students at random. 80 attended (A), 150 passed (B), and 72 did both. Find the joint, the marginals and both conditionals.</p>
+<ol class="steps">
+<li>Joint: P(A ∩ B) = <span class="frac"><span>72</span><span>200</span></span> = 0.36.</li>
+<li>Marginals: P(A) = <span class="frac"><span>80</span><span>200</span></span> = 0.40 and P(B) = <span class="frac"><span>150</span><span>200</span></span> = 0.75.</li>
+<li>Passing, among those who attended: P(B | A) = <span class="frac"><span>0.36</span><span>0.40</span></span> = 0.90. Counts agree: <span class="frac"><span>72</span><span>80</span></span> = 0.90.</li>
+<li>Attending, among those who passed: P(A | B) = <span class="frac"><span>0.36</span><span>0.75</span></span> = 0.48. Counts agree: <span class="frac"><span>72</span><span>150</span></span> = 0.48.</li>
+<li>Independent? P(A) × P(B) = 0.40 × 0.75 = 0.30, which is not 0.36. So no.</li>
+</ol>
+<p class="answer">P(pass | attended) = 0.90, but P(attended | pass) = 0.48</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>P(pass | attended)</b><p>Bottom number: the 80 who attended. Answer: 0.90.</p></div><div><b>P(attended | pass)</b><p>Bottom number: the 150 who passed. Answer: 0.48.</p></div></div>
+<p>Same 72 on top, different world underneath. And neither number proves that the session caused the pass.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>What is P(pass | did not attend)?</p>
+<details class="reveal"><summary>Show answer</summary><p>Shrink the world to the 120 who stayed away. Of these, 78 passed: 78/120 = 0.65.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="bayes">
+<header class="topic-head"><span class="num">1.7</span><h2>Bayes’ Theorem</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Your screening test comes back positive. The test catches 90% of people who have the disease. It also wrongly flags 5% of people who do not. Only 1 person in 100 has the disease. How worried should you be?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Picture 1,000 people. About 10 are ill, and the test catches 9 of them. Of the 990 healthy people, 5% get flagged anyway. That is about 50 people. So you are standing in a crowd of 59 positives, and only 9 are ill.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-bayes"></div>
+<figcaption>Each dot is one person. Compare solid blue (ill, positive) with amber (healthy, positive). Now drag the base rate up and watch blue take over. Dots round to whole people.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>1.  P(D | +) = <span class="frac"><span>P(D ∩ +)</span><span>P(+)</span></span></div>
+<div>2.  P(D ∩ +) = P(+ | D) P(D)</div>
+<div>3.  P(D | +) = <span class="frac"><span>P(+ | D) P(D)</span><span>P(+ | D) P(D) + P(+ | D<sup>c</sup>) P(D<sup>c</sup>)</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The chance you are ill, given a positive, is the true positives divided by all the positives.</p>
+<dl class="sym">
+<div><dt>D, D<sup>c</sup></dt><dd>Has the disease, and does not.</dd></div>
+<div><dt>+</dt><dd>The test comes back positive.</dd></div>
+<div><dt>P(D)</dt><dd>The base rate, or prior: your chance before the test.</dd></div>
+<div><dt>P(+ | D)</dt><dd>Sensitivity: the share of ill people it catches.</dd></div>
+<div><dt>P(+ | D<sup>c</sup>)</dt><dd>False-positive rate: the share of healthy people it flags.</dd></div>
+<div><dt>P(D | +)</dt><dd>The posterior: your chance after the test.</dd></div>
+</dl>
+<p>Line 2 rearranges line 1. Line 3 counts both kinds of positive underneath.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>P(D) = 0.01, P(+ | D) = 0.90, P(+ | D<sup>c</sup>) = 0.05. Find P(D | +).</p>
+<ol class="steps">
+<li>Healthy share: P(D<sup>c</sup>) = 1 − 0.01 = 0.99.</li>
+<li>True positives: 0.90 × 0.01 = 0.0090.</li>
+<li>False positives: 0.05 × 0.99 = 0.0495.</li>
+<li>All positives: 0.0090 + 0.0495 = 0.0585.</li>
+<li>Divide: P(D | +) = <span class="frac"><span>0.0090</span><span>0.0585</span></span> = 0.1538.</li>
+</ol>
+<p class="answer">P(disease | positive) ≈ 0.154, or about 15%</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>P(positive | disease) = 0.90</b><p>Start with ill people. How many does the test catch?</p></div><div><b>P(disease | positive) = 0.154</b><p>Start with positive people. How many are ill?</p></div></div>
+<p>Swap these two and you commit the base-rate fallacy.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You take a second test, and its errors are independent of the first test’s errors. It is positive too. Now what?</p>
+<details class="reveal"><summary>Show answer</summary><p>Your new prior is 0.1538. So we get 0.1538 × 0.90 / (0.1538 × 0.90 + 0.8462 × 0.05) ≈ 0.77.</p></details>
+</div>
+</section>
+
+<section class="card extra" id="formula-strip">
+<header class="topic-head"><h2>Module 1 Formula Strip</h2></header>
+<div class="table-scroll"><table class="strip">
+<thead><tr><th>Idea</th><th>Use it when</th><th>Formula</th></tr></thead>
+<tbody>
+<tr><td>Complement</td><td>“Not A” or “at least one” is easier to flip</td><td>P(A<sup>c</sup>) = 1 − P(A)</td></tr>
+<tr><td>Permutation</td><td>Order matters, no reuse</td><td><sub>n</sub>P<sub>r</sub> = <span class="frac"><span>n!</span><span>(n − r)!</span></span></td></tr>
+<tr><td>Combination</td><td>Only membership matters</td><td><sub>n</sub>C<sub>r</sub> = <span class="frac"><span>n!</span><span>r! (n − r)!</span></span></td></tr>
+<tr><td>General addition</td><td>“A or B”, any events</td><td>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</td></tr>
+<tr><td>Mutually exclusive</td><td>A and B cannot both happen</td><td>P(A ∪ B) = P(A) + P(B)</td></tr>
+<tr><td>Conditional</td><td>You know A happened</td><td>P(B | A) = <span class="frac"><span>P(A ∩ B)</span><span>P(A)</span></span></td></tr>
+<tr><td>General multiplication</td><td>“A and B”, any events</td><td>P(A ∩ B) = P(A) P(B | A)</td></tr>
+<tr><td>Independent</td><td>A tells you nothing about B</td><td>P(A ∩ B) = P(A) P(B)</td></tr>
+<tr><td>Marginal (total probability)</td><td>Combine all routes to B</td><td>P(B) = P(B | A) P(A) + P(B | A<sup>c</sup>) P(A<sup>c</sup>)</td></tr>
+<tr><td>Bayes</td><td>Reverse a conditional</td><td>P(A | B) = <span class="frac"><span>P(B | A) P(A)</span><span>P(B)</span></span></td></tr>
+</tbody></table></div>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="index.html">← Course home</a><a class="btn primary" href="module-2-stats-discrete.html">Module 2 →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 1.1 set operations on one die */
+  (function () {
+    var w = PS.widget('w-sets'), cv;
+    var ops = {
+      A: ['A (even)', function (a, b) { return a; }], B: ['B (above 3)', function (a, b) { return b; }],
+      or: ['A ∪ B', function (a, b) { return a || b; }], and: ['A ∩ B', function (a, b) { return a && b; }],
+      not: ['Aᶜ', function (a) { return !a; }]
+    };
+    var tab = w.tabs({ label: 'Event to shade', value: 'or', options: Object.keys(ops).map(function (k) { return [k, ops[k][0]]; }), on: update });
+    var faces = { 2: [-1.05, 0], 4: [0, -0.38], 6: [0, 0.38], 5: [1.05, 0], 1: [-2.15, 0.62], 3: [2.15, 0.62] };
+    function hit(k) { return ops[tab.get()][1](k % 2 === 0, k > 3); }
+    cv = w.canvas({ height: 270, label: 'Venn diagram of die faces: A holds 2, 4, 6 and B holds 4, 5, 6; 1 and 3 are outside both', draw: function (ctx, W, H, c) {
+      var u = Math.min(105, W / 5.4), cx = W / 2, cy = 145;
+      ctx.strokeStyle = c.axis; ctx.lineWidth = 1.2; ctx.strokeRect(1, 1, W - 2, H - 2);
+      ctx.fillStyle = c.ink; ctx.textAlign = 'left'; ctx.fillText('Ω: all six faces', 12, 21);
+      [[-0.55, c.blue], [0.55, c.teal]].forEach(function (q) {
+        ctx.beginPath(); ctx.arc(cx + q[0] * u, cy, u, 0, 7); ctx.globalAlpha = 0.1; ctx.fillStyle = q[1]; ctx.fill();
+        ctx.globalAlpha = 1; ctx.strokeStyle = q[1]; ctx.lineWidth = 2; ctx.stroke();
+      });
+      ctx.fillStyle = c.ink; ctx.textAlign = 'center';
+      ctx.fillText('A: even', cx - 0.9 * u, cy - u - 6); ctx.fillText('B: above 3', cx + 0.9 * u, cy - u - 6);
+      Object.keys(faces).forEach(function (k) {
+        var x = cx + faces[k][0] * u, y = cy + faces[k][1] * u, on = hit(+k);
+        ctx.beginPath(); ctx.arc(x, y, Math.min(17, u * 0.24), 0, 7); ctx.fillStyle = on ? c.blue : c.card; ctx.fill();
+        ctx.strokeStyle = on ? c.blue : c.axis; ctx.lineWidth = 1.5; ctx.stroke();
+        ctx.fillStyle = on ? c.card : c.ink; ctx.save(); ctx.font = '600 16px ui-monospace, monospace'; ctx.fillText(k, x, y + 5.5); ctx.restore();
+      });
+    } });
+    function update() {
+      var s = [1, 2, 3, 4, 5, 6].filter(hit);
+      w.readout([['Event', ops[tab.get()][0]], ['Outcomes', '{' + s.join(', ') + '}', 'blue'], ['Probability (fair die)', s.length + '/6 = ' + fmt(s.length / 6, 3)]]);
+      if (cv) cv.redraw();
+    }
+    update();
+  })();
+
+  /* 1.2 permutations grouped into combinations */
+  (function () {
+    var w = PS.widget('w-count'), names = 'ABCDE';
+    var sn = w.slider({ label: 'n, friends available', min: 2, max: 5, step: 1, value: 5, on: update });
+    var sr = w.slider({ label: 'r, people chosen', min: 1, max: 5, step: 1, value: 3, on: update });
+    var slots = PS.el('div', 'slots'), groups = PS.el('div', 'groups');
+    groups.tabIndex = 0; groups.setAttribute('role', 'region'); groups.setAttribute('aria-label', 'All combinations with their orderings');
+    w.host.appendChild(slots); w.host.appendChild(groups);
+    function combos(a, r) {
+      if (r === 0) return [[]];
+      var out = [];
+      a.forEach(function (x, i) { combos(a.slice(i + 1), r - 1).forEach(function (t) { out.push([x].concat(t)); }); });
+      return out;
+    }
+    function perms(a) {
+      if (a.length < 2) return [a];
+      var out = [];
+      a.forEach(function (x, i) { perms(a.filter(function (_, j) { return j !== i; })).forEach(function (t) { out.push([x].concat(t)); }); });
+      return out;
+    }
+    function update() {
+      var n = sn.get(); if (sr.get() > n) sr.set(n);
+      var r = sr.get(), i, parts = [];
+      for (i = 0; i < r; i++) parts.push('<span class="slot"><small>choice ' + (i + 1) + '</small>' + (n - i) + ' option' + (n - i > 1 ? 's' : '') + '</span>');
+      slots.innerHTML = parts.join('×') + ' = ' + PS.nPr(n, r);
+      groups.innerHTML = combos(names.slice(0, n).split(''), r).map(function (g) {
+        return '<div class="group"><b>{' + g.join(', ') + '}</b>' + perms(g).map(function (p, k) { return '<span' + (k ? '' : ' class="first"') + '>' + p.join('') + '</span>'; }).join('') + '</div>';
+      }).join('');
+      w.readout([['Order matters: ₙPᵣ', PS.nPr(n, r), 'blue'], ['Orderings per group: r!', PS.factorial(r)],
+        ['Order ignored: ₙCᵣ', PS.nPr(n, r) + ' ÷ ' + PS.factorial(r) + ' = ' + PS.nCr(n, r), 'teal']]);
+    }
+    update();
+  })();
+
+  /* 1.6 one contingency table, three kinds of probability */
+  (function () {
+    var w = PS.widget('w-table');
+    var v = [[72, 8, 80], [78, 42, 120], [150, 50, 200]], R = ['attended', 'not attended'], C = ['pass', 'fail'];
+    var mode = 'cr', r = 0, c = 0;
+    var tab = w.tabs({ label: 'Question', value: mode, options: [['joint', 'Joint'], ['mr', 'Marginal: row'], ['mc', 'Marginal: column'], ['cr', 'Conditional on row'], ['cc', 'Conditional on column']],
+      on: function (m) { mode = m; if (r > 1) r = 0; if (c > 1) c = 0; update(); } });
+    var box = PS.el('div', 'table-scroll'), html = '<table class="cells"><thead><tr><th scope="col">200 students</th><th scope="col">Pass (B)</th><th scope="col">Fail (Bᶜ)</th><th scope="col">Row total</th></tr></thead><tbody>';
+    ['Attended (A)', 'Not attended (Aᶜ)', 'Column total'].forEach(function (lab, i) {
+      html += '<tr><th scope="row">' + lab + '</th>' + v[i].map(function (x, j) { return '<td data-r="' + i + '" data-c="' + j + '"><button type="button">' + x + '</button></td>'; }).join('') + '</tr>';
+    });
+    box.innerHTML = html + '</tbody></table>'; w.host.appendChild(box);
+    box.addEventListener('click', function (e) {
+      var td = e.target.closest('td'); if (!td) return;
+      var i = +td.getAttribute('data-r'), j = +td.getAttribute('data-c');
+      if (i === 2 && j === 2) return;
+      if (j === 2) { mode = 'mr'; r = i; } else if (i === 2) { mode = 'mc'; c = j; }
+      else { r = i; c = j; if (mode === 'mr' || mode === 'mc') mode = 'joint'; }
+      tab.set(mode); update();
+    });
+    function update() {
+      var num, den, name, isDen;
+      if (mode === 'joint') { num = [r, c]; den = [2, 2]; name = 'P(' + R[r] + ' ∩ ' + C[c] + ')'; isDen = function () { return true; }; }
+      if (mode === 'mr') { num = [r, 2]; den = [2, 2]; name = 'P(' + R[r] + ')'; isDen = function () { return true; }; }
+      if (mode === 'mc') { num = [2, c]; den = [2, 2]; name = 'P(' + C[c] + ')'; isDen = function () { return true; }; }
+      if (mode === 'cr') { num = [r, c]; den = [r, 2]; name = 'P(' + C[c] + ' | ' + R[r] + ')'; isDen = function (i) { return i === r; }; }
+      if (mode === 'cc') { num = [r, c]; den = [2, c]; name = 'P(' + R[r] + ' | ' + C[c] + ')'; isDen = function (i, j) { return j === c; }; }
+      box.querySelectorAll('td').forEach(function (td) {
+        var i = +td.getAttribute('data-r'), j = +td.getAttribute('data-c'), N = i === num[0] && j === num[1];
+        td.className = N ? 'numer' : isDen(i, j) ? 'denom' : '';
+      });
+      var a = v[num[0]][num[1]], b = v[den[0]][den[1]];
+      w.readout([['Question', name], ['Numerator', a, 'blue'], ['Denominator', b], ['Probability', a + '/' + b + ' = ' + fmt(a / b, 3), 'blue']]);
+    }
+    update();
+  })();
+
+  /* 1.7 base-rate icon array */
+  (function () {
+    var w = PS.widget('w-bayes'), cv, pct = function (d) { return function (x) { return x.toFixed(d) + '%'; }; };
+    var sd = w.slider({ label: 'Base rate P(D)', min: 0.5, max: 50, step: 0.5, value: 1, fmt: pct(1), on: update });
+    var ss = w.slider({ label: 'Sensitivity P(+ | D)', min: 0, max: 100, step: 1, value: 90, fmt: pct(0), on: update });
+    var sf = w.slider({ label: 'False-positive rate P(+ | Dᶜ)', min: 0, max: 100, step: 1, value: 5, fmt: pct(0), on: update });
+    w.legend([['blue', 'Ill, tests positive'], ['ink', 'Ill, missed by the test (ring)'], ['amber', 'Healthy, tests positive'], ['border', 'Healthy, tests negative']]);
+    function counts() {
+      var ill = Math.round(sd.get() * 10), tp = Math.round(ill * ss.get() / 100), fp = Math.round((1000 - ill) * sf.get() / 100);
+      return { ill: ill, tp: tp, fn: ill - tp, fp: fp, tn: 1000 - ill - fp };
+    }
+    cv = w.canvas({ height: function (W) { return W < 520 ? W * 1.6 : W * 0.5; }, label: 'One thousand dots, one per person, coloured by disease status and test result; exact counts are listed below', draw: function (ctx, W, H, c) {
+      var cols = W < 520 ? 25 : 50, s = W / cols, k = counts(), i;
+      for (i = 0; i < 1000; i++) {
+        var x = (i % cols + 0.5) * s, y = (Math.floor(i / cols) + 0.5) * s;
+        ctx.beginPath(); ctx.arc(x, y, s * 0.36, 0, 7);
+        if (i >= k.tp && i < k.ill) { ctx.strokeStyle = c.ink; ctx.lineWidth = 2; ctx.stroke(); continue; }
+        ctx.fillStyle = i < k.tp ? c.blue : i < k.ill + k.fp ? c.amber : c.border; ctx.fill();
+      }
+    } });
+    function update() {
+      var d = sd.get() / 100, s = ss.get() / 100, f = sf.get() / 100, k = counts(), pos = s * d + f * (1 - d);
+      w.readout([['Ill and positive', k.tp, 'blue'], ['Ill but missed', k.fn], ['Healthy but positive', k.fp, 'amber'], ['Healthy and negative', k.tn],
+        ['By dots', k.tp + k.fp ? k.tp + ' / ' + (k.tp + k.fp) : 'no positives'], ['Exact P(D | +)', pos > 0 ? fmt(s * d / pos, 4) : 'undefined', 'blue']]);
+      if (cv) cv.redraw();
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# operating systems
+.DS_Store
+Thumbs.db
+
+# editors
+.vscode/
+.idea/
+*.swp
+*~
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# temporary and cache files
+*.tmp
+*.bak
+*.log
+.cache/
+
+# secrets and local notes
+CLAUDE.md
+/DESIGN.md
+/verify.py
+/guides/probability/AUDIT.md
+.env
+*.local

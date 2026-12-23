@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 4: CLT, Inference, Hypothesis Tests &amp; References | Probability and Statistics</title>
+<meta name="description" content="The central limit theorem, confidence intervals, and z, t and chi-squared tests, with a formula sheet.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="4">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Probability and Statistics</a> / Module 4 of 4</p>
+<h1>CLT, Inference, Hypothesis Tests & References</h1>
+<p class="lede">You have one sample, and you want to say something about everyone. Let us do that carefully, and know how far the claim reaches.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card topic" id="clt">
+<header class="topic-head"><span class="num">4.1</span><h2>Central Limit Theorem (CLT)</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Most of a courier’s deliveries are quick, but a few drag on. So the times are lopsided. Now hundreds of depots each send you a mean of 36 such deliveries. Plot them, and the lopsided shape is almost gone.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>One delivery can easily be extreme. A mean of 36 is extreme only if many are slow together. That is rare. So the means crowd around the true mean, in a near-bell shape. The shape of the single deliveries hardly matters.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-clt"></div>
+<figcaption>On top are single values from a made-up population with mean 2. Below are 500 sample means. Start at n = 1, where they match. Now raise n and watch.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>X̄ ≈ N(μ, <span class="frac"><span>σ<sup>2</sup></span><span>n</span></span>)   for large n</div>
+</div>
+<p class="inwords"><b>In words:</b> For a large sample, the sample mean is close to normal, centred on the true mean.</p>
+<div class="formula">
+<div>SE = <span class="frac"><span>σ</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The standard error is σ divided by the square root of n.</p>
+<dl class="sym">
+<div><dt>μ, σ</dt><dd>The mean and SD of the population, meaning single values.</dd></div>
+<div><dt>n</dt><dd>How many values per sample.</dd></div>
+<div><dt>X̄</dt><dd>The sample mean before you collect the data, so it is random.</dd></div>
+<div><dt>x̄</dt><dd>The number you get afterwards.</dd></div>
+<div><dt>SE</dt><dd>The SD of X̄.</dd></div>
+</dl>
+<p>The draws must be independent and come from the same population. It needs a finite variance. Around n = 30 often works, but strong skew needs more.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Deliveries have μ = 30 and σ = 12 minutes. For n = 36, find P(X̄ &gt; 33).</p>
+<ol class="steps">
+<li>Standard error: <span class="frac"><span>12</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>36</span></span></span></span> = <span class="frac"><span>12</span><span>6</span></span> = 2 minutes.</li>
+<li>How many standard errors away is 33? z = <span class="frac"><span>33 − 30</span><span>2</span></span> = 1.5.</li>
+<li>Right tail: 1 − Φ(1.5) = 1 − 0.9332 = 0.0668.</li>
+</ol>
+<p class="answer">P(X̄ > 33) ≈ 0.067</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>σ = 12 minutes</b><p>How much single deliveries vary. More data never shrinks it.</p></div><div><b>σ/√n = 2 minutes</b><p>How much means of 36 vary. Four times the data halves it.</p></div></div>
+<p>The data stay skewed. Only the means become normal.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>How many deliveries bring the standard error down to 1 minute?</p>
+<details class="reveal"><summary>Show answer</summary><p>Set 12/√n = 1. Then √n = 12, so n = 144.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="confidence-intervals">
+<header class="topic-head"><span class="num">4.2</span><h2>Confidence Intervals (CI)</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You time 36 deliveries and get a mean of 31.5 minutes. Tomorrow another 36 would give another number. So report a range, and say how reliable your method is.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Picture a peg in the ground. The peg is the true mean, and it never moves. Your interval is a hoop you throw at it. Each new sample throws it somewhere else. A 95% method makes the hoop wide enough to catch the peg in 95% of throws.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-ci"></div>
+<figcaption>Each line is one interval from one new sample. Amber dashed lines missed the true mean. Click “Draw 1,000” and watch the running rate settle near your level.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>estimate ± margin of error</div>
+</div>
+<p class="inwords"><b>In words:</b> Start at your best guess and reach equally far both ways.</p>
+<div class="formula">
+<div>x̄ ± z* <span class="frac"><span>σ</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span>   when you know σ</div>
+</div>
+<p class="inwords"><b>In words:</b> Your sample mean, plus or minus z-star standard errors.</p>
+<div class="formula">
+<div>x̄ ± t* <span class="frac"><span>s</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span>   when you estimate σ with s</div>
+</div>
+<p class="inwords"><b>In words:</b> Same idea. The guess s makes you reach a bit further.</p>
+<dl class="sym">
+<div><dt>x̄, n</dt><dd>The mean and size of your sample.</dd></div>
+<div><dt>σ, s</dt><dd>The population SD, and the sample SD that stands in for it.</dd></div>
+<div><dt>z*</dt><dd>1.645, 1.960 or 2.576, for 90%, 95% or 99%.</dd></div>
+<div><dt>t*</dt><dd>The matching value from t with ν = n − 1 degrees of freedom.</dd></div>
+</dl>
+<p>You need independent data, plus a normal population or a large n.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>n = 36, x̄ = 31.5 minutes, and we know σ = 12. Build a 95% interval.</p>
+<ol class="steps">
+<li>Standard error: <span class="frac"><span>12</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>36</span></span></span></span> = <span class="frac"><span>12</span><span>6</span></span> = 2.</li>
+<li>Margin of error: 1.96 × 2 = 3.92.</li>
+<li>Lower end: 31.5 − 3.92 = 27.58.</li>
+<li>Upper end: 31.5 + 3.92 = 35.42.</li>
+</ol>
+<p class="answer">95% CI: 27.58 to 35.42 minutes</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Right</b><p>“95% of intervals built this way capture μ.” The 95% describes the method.</p></div><div><b>Wrong</b><p>“There is a 95% chance that μ is between 27.58 and 35.42.” This hoop has landed. It is over the peg or it is not.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You move from 95% to 99% with the same data. Is your interval more precise?</p>
+<details class="reveal"><summary>Show answer</summary><p>No, it is wider. The margin becomes 2.576 × 2 = 5.15.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="hypothesis-testing">
+<header class="topic-head"><span class="num">4.3</span><h2>Hypothesis Testing Mini-Primer</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Your friend’s coin lands heads 9 times in 10 flips. Is it rigged? Or is it a fair coin on a lucky run? We ask one sharp question: how often would a fair coin look at least this lopsided?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Start by assuming nothing special is going on. Then ask how surprising your data would be in that world. Very surprising? Reject the assumption. Not so surprising? You failed to reject it, which is not proof.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-test"></div>
+<div class="table-scroll" style="margin-top:18px"><table class="cells errs"><thead><tr><th scope="col">Your decision</th><th scope="col">H₀ is really true</th><th scope="col">H₀ is really false</th></tr></thead><tbody><tr><th scope="row">Reject H₀</th><td class="bad"><strong>Type I error</strong><br>false alarm, probability α</td><td class="good">Correct detection<br>power = 1 − β</td></tr><tr><th scope="row">Fail to reject H₀</th><td class="good">Correct<br>probability 1 − α</td><td class="bad"><strong>Type II error</strong><br>missed effect, probability β</td></tr></tbody></table></div>
+<figcaption>This chart covers z, t and χ² tests. (For the coin, we count exactly.) Move the observed statistic. Amber is the rejection region, with area α. A 2-tail test puts α/2 on each side. Blue is the p-value.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>test statistic = <span class="frac"><span>signal</span><span>noise</span></span> = <span class="frac"><span>estimate − value under H<sub>0</sub></span><span>standard error</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> How big is the gap, compared with ordinary wobble?</p>
+<div class="formula">
+<div>p-value = P(data at least this extreme | H<sub>0</sub>)</div>
+</div>
+<p class="inwords"><b>In words:</b> In a world where H-nought is true, how often would you see data this extreme or more?</p>
+<div class="formula">
+<div>Reject H<sub>0</sub> if p-value ≤ α</div>
+</div>
+<p class="inwords"><b>In words:</b> Reject when the p-value is at or below the limit you set in advance.</p>
+<dl class="sym">
+<div><dt>H<sub>0</sub>, H<sub>1</sub></dt><dd>The null hypothesis (“nothing special”), and the alternative.</dd></div>
+<div><dt>α</dt><dd>The false-alarm rate you accept. Choose it before you look.</dd></div>
+<div><dt>extreme</dt><dd>H<sub>1</sub> decides. “Greater” means the right tail, “less” the left tail, “different” both tails.</dd></div>
+<div><dt>β</dt><dd>The chance of missing a real effect.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>9 heads in 10 flips. Let p be the coin’s chance of heads. H<sub>0</sub>: p = 0.5. H<sub>1</sub>: p <span class="ne">≠</span> 0.5. Use α = 0.05.</p>
+<ol class="steps">
+<li>H<sub>1</sub> says “different”, so we need both tails: 9 or 10 heads, and 0 or 1 heads.</li>
+<li>Right side: <span class="frac"><span><sub>10</sub>C<sub>9</sub> + <sub>10</sub>C<sub>10</sub></span><span>2<sup>10</sup></span></span> = <span class="frac"><span>10 + 1</span><span>1024</span></span> = 0.01074.</li>
+<li>A fair coin is symmetric, so the left side is 0.01074 too.</li>
+<li>Add both sides: p-value = 2 × 0.01074 = 0.0215.</li>
+<li>Compare: 0.0215 ≤ 0.05, so we reject H<sub>0</sub>.</li>
+</ol>
+<p class="answer">p-value ≈ 0.021. Reject H₀: a fair coin would rarely do this</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>p-value</b><p>Assume H<sub>0</sub>. How surprising are the data?</p></div><div><b>Not the p-value</b><p>Given the data, how likely is H<sub>0</sub>? That is <a href="module-1-foundations.html#bayes">Bayes’ question</a>, and it needs a prior.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Your test gives a p-value of 0.30. Have you proved H₀?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. You failed to reject it. Your sample may be too small to show a real effect.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="z-test">
+<header class="topic-head"><span class="num">4.4</span><h2>z-Test</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A machine fills rice bags to 500 g. Years of records say single bags vary with an SD of 6 g. Today you weigh 36 bags and get a mean of 497.8 g. Is the machine drifting, or is this ordinary wobble?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Ask how many standard errors separate your mean from 500. One or less is an ordinary day. Two or more makes you suspicious. Because we know σ, our ruler is exact. So the standard normal curve tells us how rare the gap is.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-ztest"></div>
+<figcaption>This is the rice example. The machine could drift either way. So H₁, written before we weighed anything, says “different”, and we shade both tails.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>z = <span class="frac"><span>x̄ − μ<sub>0</sub></span><span>σ / <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The gap between your mean and the claim, counted in standard errors.</p>
+<div class="formula">
+<div>Proportion:  z = <span class="frac"><span>p̂ − p<sub>0</sub></span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>p<sub>0</sub>(1 − p<sub>0</sub>) / n</span></span></span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The same recipe for a share.</p>
+<div class="formula">
+<div>2-tail p-value = 2 × (1 − Φ(|z|))</div>
+</div>
+<p class="inwords"><b>In words:</b> Ignore the sign of z, take the right tail, and double it.</p>
+<dl class="sym">
+<div><dt>x̄, n</dt><dd>Your sample’s mean and size.</dd></div>
+<div><dt>μ<sub>0</sub>, σ</dt><dd>The claimed mean under H<sub>0</sub>, and the known population SD.</dd></div>
+<div><dt>p̂, p<sub>0</sub></dt><dd>“p-hat”, the share in your sample, and the claimed share. Neither is a p-value.</dd></div>
+</dl>
+<p>The data must be independent. Single values must be normal, or n must be large. For shares, np<sub>0</sub> and n(1 − p<sub>0</sub>) should be at least 10.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>μ<sub>0</sub> = 500, σ = 6, n = 36, x̄ = 497.8. Test H<sub>0</sub>: μ = 500 against H<sub>1</sub>: μ <span class="ne">≠</span> 500 at α = 0.05.</p>
+<ol class="steps">
+<li>Standard error: <span class="frac"><span>6</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>36</span></span></span></span> = <span class="frac"><span>6</span><span>6</span></span> = 1.</li>
+<li>z = <span class="frac"><span>497.8 − 500</span><span>1</span></span> = −2.2.</li>
+<li>Left tail: P(Z ≤ −2.2) = 0.0139.</li>
+<li>H<sub>1</sub> says “different”, so double it: 2 × 0.0139 = 0.0278.</li>
+<li>Compare: 0.0278 ≤ 0.05, so we reject H<sub>0</sub>.</li>
+</ol>
+<p class="answer">z = −2.2, p-value ≈ 0.028. Reject H₀: we have evidence that the mean fill is not 500 g</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Statistically significant</b><p>Data like these would be rare if the mean were 500 g.</p></div><div><b>Important</b><p>Does 2.2 g matter to anyone? The test cannot tell you.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You see 60 heads in 100 flips. What is z for H₀: p = 0.5?</p>
+<details class="reveal"><summary>Show answer</summary><p>SE = √(0.5 × 0.5/100) = 0.05, so z = (0.60 − 0.50)/0.05 = 2.0. The 2-tail p-value is about 0.046.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="t-test">
+<header class="topic-head"><span class="num">4.5</span><h2>t-Test</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A maker says its torch batteries last 10 hours. You test 9 of them. Their mean is 9.4 hours and their SD is 0.9. Nobody tells you the true spread. So you measure the gap with a ruler you built yourself.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>The question is the same as in the z-test: how big is the gap compared with the wobble? But now the wobble is a guess from nine numbers. A shaky ruler needs a bigger gap before we believe it. The t-distribution builds that caution in.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-ttest"></div>
+<figcaption>This is the battery example, with ν = 8. The rejection line is at ±2.306, and our −2.0 does not reach it. A z-test would put the line at ±1.960 and reject.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>t = <span class="frac"><span>x̄ − μ<sub>0</sub></span><span>s / <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span>,   ν = n − 1</div>
+</div>
+<p class="inwords"><b>In words:</b> The gap between your mean and the claim, counted in estimated standard errors.</p>
+<dl class="sym">
+<div><dt>x̄, s, n</dt><dd>The mean, SD and size of your sample.</dd></div>
+<div><dt>μ<sub>0</sub></dt><dd>The claimed mean under H<sub>0</sub>.</dd></div>
+<div><dt>ν</dt><dd>Degrees of freedom (df). It picks which t curve to use.</dd></div>
+</dl>
+<p>You need independent data. With a small n, the population must also be roughly normal.</p>
+<p><strong>Two-sample t-test:</strong> two separate groups. Compare their two means.</p>
+<p><strong>Paired t-test:</strong> the same subjects, measured twice. Take the differences and run the one-sample test on them.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Battery lives are roughly normal. n = 9, x̄ = 9.4, s = 0.9. Test H<sub>0</sub>: μ = 10 against H<sub>1</sub>: μ <span class="ne">≠</span> 10 at α = 0.05.</p>
+<ol class="steps">
+<li>Estimated standard error: <span class="frac"><span>0.9</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>9</span></span></span></span> = <span class="frac"><span>0.9</span><span>3</span></span> = 0.3.</li>
+<li>t = <span class="frac"><span>9.4 − 10</span><span>0.3</span></span> = <span class="frac"><span>−0.6</span><span>0.3</span></span> = −2.0.</li>
+<li>Degrees of freedom: ν = 9 − 1 = 8.</li>
+<li>Left tail of t with ν = 8: P(T ≤ −2.0) = 0.0403.</li>
+<li>H<sub>1</sub> says “different”, so double it: 2 × 0.0403 = 0.0805.</li>
+<li>Compare: 0.0805 &gt; 0.05, so we fail to reject H<sub>0</sub>.</li>
+</ol>
+<p class="answer">t = −2.0, p-value ≈ 0.081. Fail to reject H₀: the evidence is not strong enough</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>z-test</b><p>You know σ. Here it would give a p-value of 0.046, by pretending s is σ.</p></div><div><b>t-test</b><p>You only have s. The honest p-value is 0.081.</p></div></div>
+<p>“Fail to reject” never means “accept”. We did not prove 10 hours.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You time ten runners before and after a training plan. Which t-test do you need?</p>
+<details class="reveal"><summary>Show answer</summary><p>Paired. You have ten differences, so ν = 9.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="chi-squared-test">
+<header class="topic-head"><span class="num">4.6</span><h2>Chi-Squared (χ²) Test</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Go back to our 200 students from Module 1. Of the 80 who came to the review, 72 passed. Of the 120 who stayed away, 78 passed. Could luck alone make a table like this?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>First write down the table you would expect if there were no link. Then ask how far the real counts are from it. Missing by 10 is huge when you expected 5. It is nothing when you expected 5,000. So we divide by the expected count.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-chitest"></div>
+<figcaption>This is the student example, with ν = 1. Any mismatch, high or low, makes χ² bigger. So only the right tail counts.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>χ<sup>2</sup> = <span class="op"><i>&nbsp;</i><b>Σ</b><i>all cells</i></span> <span class="frac"><span>(O − E)<sup>2</sup></span><span>E</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> For each cell, square the miss, divide by what you expected, then add.</p>
+<div class="formula">
+<div>Goodness-of-fit:  ν = k − 1</div>
+</div>
+<p class="inwords"><b>In words:</b> One variable against a claimed pattern: categories minus one.</p>
+<div class="formula">
+<div>Independence:  E = <span class="frac"><span>row total × column total</span><span>grand total</span></span>,   ν = (r − 1)(c − 1)</div>
+</div>
+<p class="inwords"><b>In words:</b> Two variables: rows minus one, times columns minus one.</p>
+<dl class="sym">
+<div><dt>O, E</dt><dd>The observed count, and the expected count if H<sub>0</sub> is true.</dd></div>
+<div><dt>ν</dt><dd>Degrees of freedom (df).</dd></div>
+<div><dt>k, r, c</dt><dd>How many categories, rows and columns. This r is not a correlation.</dd></div>
+</dl>
+<p>Count each person once. Use raw counts, not percentages. Each E should be at least about 5.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Came: 72 pass, 8 fail. Stayed away: 78 pass, 42 fail. H<sub>0</sub>: coming and passing are independent. H<sub>1</sub>: they are linked. Use α = 0.05.</p>
+<ol class="steps">
+<li>Expected, came: <span class="frac"><span>80 × 150</span><span>200</span></span> = 60 pass and <span class="frac"><span>80 × 50</span><span>200</span></span> = 20 fail.</li>
+<li>Expected, stayed away: <span class="frac"><span>120 × 150</span><span>200</span></span> = 90 pass and <span class="frac"><span>120 × 50</span><span>200</span></span> = 30 fail.</li>
+<li>The misses O − E are 12, −12, −12 and 12. Each one squares to 144.</li>
+<li>χ<sup>2</sup> = <span class="frac"><span>144</span><span>60</span></span> + <span class="frac"><span>144</span><span>20</span></span> + <span class="frac"><span>144</span><span>90</span></span> + <span class="frac"><span>144</span><span>30</span></span> = 2.4 + 7.2 + 1.6 + 4.8 = 16.0.</li>
+<li>ν = (2 − 1)(2 − 1) = 1. The 5% critical value is 3.841, and 16.0 is far beyond it.</li>
+<li>Right tail with ν = 1: P(χ<sup>2</sup> ≥ 16.0) = 0.00006.</li>
+</ol>
+<p class="answer">χ² = 16.0, ν = 1, p-value ≈ 0.00006. Reject H₀: coming and passing are linked</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Big χ²</b><p>Strong evidence of a link.</p></div><div><b>Not from χ²</b><p>How strong the link is, or what causes it. Keen students may both come and pass.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Goodness-of-fit: you roll a die 60 times and count 5, 8, 9, 8, 10, 20. Is it fair at α = 0.05?</p>
+<details class="reveal"><summary>Show answer</summary><p>Each E = 10, so χ² = (25 + 4 + 1 + 4 + 0 + 100)/10 = 13.4 with ν = 5. That beats the critical value 11.07. Reject fairness: the p-value is about 0.020.</p></details>
+</div>
+</section>
+
+<section class="card extra" id="which-test">
+<header class="topic-head"><h2>Which Test Should I Use?</h2></header>
+<div class="svg-scroll"><svg viewBox="0 0 960 480" style="min-width:780px" role="img" aria-label="Decision flowchart. Counts in categories lead to chi-squared tests; one yes or no proportion leads to a z-test; numeric means lead to z, t, paired t or two-sample t tests.">
+<defs><marker id="fa" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--axis)"/></marker></defs>
+<path d="M480 56V88H150V120" class="lx none" marker-end="url(#fa)"/><text x="157" y="111" class="sm">counts in categories</text>
+<path d="M480 56V88H405V120" class="lx none" marker-end="url(#fa)"/><text x="412" y="111" class="sm">one proportion</text>
+<path d="M480 56V88H735V120" class="lx none" marker-end="url(#fa)"/><text x="742" y="111" class="sm">a numeric mean</text>
+<path d="M150 172V204H80V236" class="lx none" marker-end="url(#fa)"/><text x="87" y="227" class="sm">one variable</text>
+<path d="M150 172V204H222V236" class="lx none" marker-end="url(#fa)"/><text x="229" y="227" class="sm">two variables</text>
+<path d="M405 172V204H340V236" class="lx none" marker-end="url(#fa)"/><text x="347" y="227" class="sm">yes</text>
+<path d="M405 172V204H470V236" class="lx none" marker-end="url(#fa)"/><text x="477" y="227" class="sm">no</text>
+<path d="M735 172V204H625V236" class="lx none" marker-end="url(#fa)"/><text x="632" y="227" class="sm">one set</text>
+<path d="M735 172V204H850V236" class="lx none" marker-end="url(#fa)"/><text x="857" y="227" class="sm">two sets</text>
+<path d="M625 288V324H570V360" class="lx none" marker-end="url(#fa)"/><text x="577" y="351" class="sm">yes</text>
+<path d="M625 288V324H680V360" class="lx none" marker-end="url(#fa)"/><text x="687" y="351" class="sm">no</text>
+<path d="M850 288V324H795V360" class="lx none" marker-end="url(#fa)"/><text x="802" y="351" class="sm">yes</text>
+<path d="M850 288V324H900V360" class="lx none" marker-end="url(#fa)"/><text x="907" y="351" class="sm">no</text>
+<rect x="370" y="12" width="220" height="44" rx="8" class="fs li"/><text x="480" y="39" class="mid b">What are you studying?</text>
+<rect x="55" y="120" width="190" height="52" rx="8" class="fs li"/><text x="150" y="141.5" class="mid b">How many categorical</text><text x="150" y="160.5" class="mid b">variables?</text>
+<rect x="310" y="120" width="190" height="52" rx="8" class="fs li"/><text x="405" y="141.5" class="mid b">np₀ and n(1 − p₀)</text><text x="405" y="160.5" class="mid b">both at least 10?</text>
+<rect x="630" y="120" width="210" height="52" rx="8" class="fs li"/><text x="735" y="141.5" class="mid b">How many sets of</text><text x="735" y="160.5" class="mid b">measurements?</text>
+<rect x="14" y="236" width="132" height="76" rx="8" class="fb o2 lb"/><text x="80" y="260" class="mid b">χ² goodness-</text><text x="80" y="279" class="mid b">of-fit</text><text x="80" y="298" class="mid sm">ν = k − 1</text>
+<rect x="154" y="236" width="136" height="76" rx="8" class="fb o2 lb"/><text x="222" y="260" class="mid b">χ² test of</text><text x="222" y="279" class="mid b">independence</text><text x="222" y="298" class="mid sm">ν = (r − 1)(c − 1)</text>
+<rect x="302" y="236" width="116" height="76" rx="8" class="fb o2 lb"/><text x="360" y="269.5" class="mid b">z-test for a</text><text x="360" y="288.5" class="mid b">proportion</text>
+<rect x="426" y="236" width="96" height="76" rx="8" class="fb o2 lb"/><text x="474" y="260" class="mid b">Exact</text><text x="474" y="279" class="mid b">binomial</text><text x="474" y="298" class="mid b">test</text>
+<rect x="550" y="236" width="150" height="52" rx="8" class="fs li"/><text x="625" y="257.5" class="mid b">Is the true</text><text x="625" y="276.5" class="mid b">σ known?</text>
+<rect x="770" y="236" width="160" height="52" rx="8" class="fs li"/><text x="850" y="257.5" class="mid b">Same subjects</text><text x="850" y="276.5" class="mid b">measured twice?</text>
+<rect x="522" y="360" width="100" height="84" rx="8" class="fb o2 lb"/><text x="572" y="397.5" class="mid b">z-test</text><text x="572" y="416.5" class="mid sm">uses σ</text>
+<rect x="630" y="360" width="102" height="84" rx="8" class="fb o2 lb"/><text x="681" y="388" class="mid b">One-sample</text><text x="681" y="407" class="mid b">t-test</text><text x="681" y="426" class="mid sm">ν = n − 1</text>
+<rect x="742" y="360" width="100" height="84" rx="8" class="fb o2 lb"/><text x="792" y="388" class="mid b">Paired</text><text x="792" y="407" class="mid b">t-test</text><text x="792" y="426" class="mid sm">on differences</text>
+<rect x="850" y="360" width="102" height="84" rx="8" class="fb o2 lb"/><text x="901" y="388" class="mid b">Two-sample</text><text x="901" y="407" class="mid b">t-test</text><text x="901" y="426" class="mid sm">two groups</text>
+<text x="480" y="470" class="mid sm mu">Grey boxes ask a question. Blue boxes name a test.</text>
+</svg></div>
+<p style="margin-top:14px">Start at the top and answer one question at a time. Every path needs independent observations. The z- and t-tests also need roughly normal data, or a sample large enough for the CLT. The χ² tests need expected counts of about 5 or more. In the boxes, ν means degrees of freedom.</p>
+</section>
+
+<section class="card extra" id="cheat-sheet">
+<header class="topic-head"><h2>Master Formula Cheat-Sheet</h2></header>
+<h3 style="margin-top:20px"><a href="module-1-foundations.html">Counting and probability rules</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:32%"><col></colgroup><tbody>
+<tr><th scope="row">Permutations</th><td><sub>n</sub>P<sub>r</sub> = <span class="frac"><span>n!</span><span>(n − r)!</span></span></td></tr>
+<tr><th scope="row">Combinations</th><td><sub>n</sub>C<sub>r</sub> = <span class="frac"><span>n!</span><span>r! (n − r)!</span></span></td></tr>
+<tr><th scope="row">Complement</th><td>P(A<sup>c</sup>) = 1 − P(A)</td></tr>
+<tr><th scope="row">Addition</th><td>P(A ∪ B) = P(A) + P(B) − P(A ∩ B)</td></tr>
+<tr><th scope="row">Mutually exclusive</th><td>P(A ∩ B) = 0</td></tr>
+<tr><th scope="row">Independent</th><td>P(A ∩ B) = P(A) P(B)</td></tr>
+<tr><th scope="row">Conditional</th><td>P(B | A) = <span class="frac"><span>P(A ∩ B)</span><span>P(A)</span></span></td></tr>
+<tr><th scope="row">Bayes</th><td>P(A | B) = <span class="frac"><span>P(B | A) P(A)</span><span>P(B | A) P(A) + P(B | A<sup>c</sup>) P(A<sup>c</sup>)</span></span></td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="module-2-stats-discrete.html">Describing data and random variables</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:32%"><col></colgroup><tbody>
+<tr><th scope="row">Sample mean</th><td>x̄ = <span class="frac"><span>Σ x<sub>i</sub></span><span>n</span></span></td></tr>
+<tr><th scope="row">Sample variance</th><td>s<sup>2</sup> = <span class="frac"><span>Σ (x<sub>i</sub> − x̄)<sup>2</sup></span><span>n − 1</span></span></td></tr>
+<tr><th scope="row">Sample covariance</th><td>s<sub>xy</sub> = <span class="frac"><span>Σ (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</span><span>n − 1</span></span></td></tr>
+<tr><th scope="row">Sample correlation</th><td>r = <span class="frac"><span>s<sub>xy</sub></span><span>s<sub>x</sub> s<sub>y</sub></span></span></td></tr>
+<tr><th scope="row">Expected value</th><td>E[X] = Σ x p(x), or ∫ x f(x) dx</td></tr>
+<tr><th scope="row">Variance</th><td>Var(X) = E[X<sup>2</sup>] − (E[X])<sup>2</sup></td></tr>
+<tr><th scope="row">Conditional mean</th><td>E[Y | X = x] = Σ y p(y | x), or ∫ y f(y | x) dy</td></tr>
+<tr><th scope="row">Total expectation</th><td>E[Y] = Σ E[Y | X = x] p<sub>X</sub>(x), added over all x</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="module-2-stats-discrete.html#comparison">Discrete distributions</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:32%"><col></colgroup><tbody>
+<tr><th scope="row">Discrete Uniform(1..n)</th><td>P(X = x) = <span class="frac"><span>1</span><span>n</span></span>; mean <span class="frac"><span>n + 1</span><span>2</span></span>; variance <span class="frac"><span>n<sup>2</sup> − 1</span><span>12</span></span></td></tr>
+<tr><th scope="row">Bernoulli(p)</th><td>P(X = 1) = p; mean p; variance p(1 − p)</td></tr>
+<tr><th scope="row">Binomial(n, p)</th><td><sub>n</sub>C<sub>k</sub> p<sup>k</sup>(1 − p)<sup>n − k</sup>; mean np; variance np(1 − p)</td></tr>
+<tr><th scope="row">Poisson(λ = mean count)</th><td><span class="frac"><span>λ<sup>k</sup>e<sup>−λ</sup></span><span>k!</span></span>; mean λ; variance λ</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="module-3-continuous.html#reference-table">Continuous distributions</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:32%"><col></colgroup><tbody>
+<tr><th scope="row">PDF and CDF</th><td>P(a ≤ X ≤ b) = <span class="op"><i>b</i><b>∫</b><i>a</i></span> f(x) dx = F(b) − F(a);  F′(x) = f(x)</td></tr>
+<tr><th scope="row">Conditional PDF</th><td>f(y | x) = <span class="frac"><span>f(x, y)</span><span>f<sub>X</sub>(x)</span></span></td></tr>
+<tr><th scope="row">Continuous Uniform(a, b)</th><td>f = <span class="frac"><span>1</span><span>b − a</span></span>; mean <span class="frac"><span>a + b</span><span>2</span></span>; variance <span class="frac"><span>(b − a)<sup>2</sup></span><span>12</span></span></td></tr>
+<tr><th scope="row">Exponential(λ = rate)</th><td>f = λe<sup>−λt</sup>; P(T &gt; t) = e<sup>−λt</sup>; mean 1/λ; variance 1/λ<sup>2</sup></td></tr>
+<tr><th scope="row">Normal(μ, σ<sup>2</sup>)</th><td>f = <span class="frac"><span>1</span><span>σ<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2π</span></span></span></span> e<sup>−(x−μ)²/(2σ²)</sup>;  68%, 95%, 99.7% within 1, 2, 3 σ</td></tr>
+<tr><th scope="row">Z-score</th><td>Z = <span class="frac"><span>X − μ</span><span>σ</span></span></td></tr>
+<tr><th scope="row">Student’s t(ν)</th><td>mean 0 (ν &gt; 1); variance <span class="frac"><span>ν</span><span>ν − 2</span></span> (ν &gt; 2)</td></tr>
+<tr><th scope="row">Chi-squared(ν)</th><td>Z<sub>1</sub><sup>2</sup> + … + Z<sub>ν</sub><sup>2</sup>; mean ν; variance 2ν</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:20px"><a href="#clt">Inference</a></h3>
+<div class="table-scroll"><table class="strip"><colgroup><col style="width:32%"><col></colgroup><tbody>
+<tr><th scope="row">Standard error</th><td>SE = <span class="frac"><span>σ</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></td></tr>
+<tr><th scope="row">CI, σ known</th><td>x̄ ± z* <span class="frac"><span>σ</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></td></tr>
+<tr><th scope="row">CI, σ unknown</th><td>x̄ ± t*<sub>n − 1</sub> <span class="frac"><span>s</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></td></tr>
+<tr><th scope="row">z-test, mean</th><td>z = <span class="frac"><span>x̄ − μ<sub>0</sub></span><span>σ/<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></td></tr>
+<tr><th scope="row">z-test, proportion</th><td>z = <span class="frac"><span>p̂ − p<sub>0</sub></span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>p<sub>0</sub>(1 − p<sub>0</sub>)/n</span></span></span></span></td></tr>
+<tr><th scope="row">t-test, one sample</th><td>t = <span class="frac"><span>x̄ − μ<sub>0</sub></span><span>s/<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span>,  ν = n − 1</td></tr>
+<tr><th scope="row">χ² test</th><td>χ<sup>2</sup> = Σ <span class="frac"><span>(O − E)<sup>2</sup></span><span>E</span></span>;  ν = k − 1, or (r − 1)(c − 1)</td></tr>
+<tr><th scope="row">Critical values, two-sided</th><td>90%: 1.645   95%: 1.960   99%: 2.576 (Z)</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="card extra" id="references">
+<header class="topic-head"><h2>References &amp; Further Study</h2></header>
+<ul class="refs">
+<li><strong>Joseph K. Blitzstein and Jessica Hwang</strong>, <em>Introduction to Probability</em>. Story-driven and careful. Go here next after Modules 1 to 3.</li>
+<li><strong>Sheldon Ross</strong>, <em>A First Course in Probability</em>. A standard textbook with a very large set of problems.</li>
+<li><strong>Larry Wasserman</strong>, <em>All of Statistics: A Concise Course in Statistical Inference</em>. Fast and mathematical. Pick this one if you are comfortable with calculus.</li>
+<li><strong>NIST/SEMATECH</strong>, <em>e-Handbook of Statistical Methods</em>. A free online reference for running and checking real tests.</li>
+<li><strong>Brown University</strong>, <em>Seeing Theory</em>. Interactive visual explanations of probability and inference.</li>
+<li><strong>3Blue1Brown</strong> (Grant Sanderson). Animated videos, including ones on Bayes’ theorem and the central limit theorem.</li>
+<li><strong>StatQuest</strong> (Josh Starmer). Short, plain-language videos on distributions, p-values and common tests.</li>
+</ul>
+<p>Search for these by title and author. We give no links, because this site works fully offline.</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-3-continuous.html">← Module 3</a><a class="btn primary" href="index.html">Course home →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 4.1 CLT simulator */
+  (function () {
+    var w = PS.widget('w-clt'), seed = 11, means = [], c1, c2, BINS = 48, MAX = 8;
+    var R2 = Math.sqrt(1.2 * 1.2 + 0.3 * 0.3);
+    var pop = {
+      exp: { name: 'Exponential', mu: 2, sd: 2, pdf: function (x) { return 0.5 * Math.exp(-x / 2); }, draw: function (r) { return -2 * Math.log(1 - r()); } },
+      uni: { name: 'Continuous Uniform', mu: 2, sd: 4 / Math.sqrt(12), pdf: function (x) { return x <= 4 ? 0.25 : 0; }, draw: function (r) { return 4 * r(); } },
+      bi: { name: 'Bimodal', mu: 2, sd: R2, pdf: function (x) { return (PS.normalPDF(x, 0.8, 0.3) + PS.normalPDF(x, 3.2, 0.3)) / 2; }, draw: function (r) { return (r() < 0.5 ? 0.8 : 3.2) + 0.3 * PS.gaussian(r); } }
+    };
+    var tp = w.tabs({ label: 'Population', value: 'exp', options: [['exp', 'Skewed (Exponential)'], ['uni', 'Flat (Continuous Uniform)'], ['bi', 'Two humps']], on: run });
+    var tn = w.tabs({ label: 'Sample size n', value: 1, options: [1, 2, 5, 15, 30, 50].map(function (n) { return [n, String(n)]; }), on: run });
+    w.button('Draw 500 new means', function () { seed += 1; run(); }, true);
+    c1 = w.canvas({ height: 170, label: 'Population density with mean and standard deviation', draw: function (ctx, W, H, c) {
+      var p = pop[tp.get()], P = PS.plot(ctx, W, H, c, { x: [0, MAX], y: [0, 0.75], yticks: [0, 0.25, 0.5, 0.75], xlabel: 'single value x', ylabel: 'density', box: { t: 26 } });
+      P.area(p.pdf, 0, MAX, c.muted, 0.2);
+      if (tp.get() === 'uni') { P.curve(p.pdf, c.muted, null, 0, 4); P.line(P.X(4), P.Y(0.25), P.X(4), P.B, c.muted, 2); } else P.curve(p.pdf, c.muted);
+      P.vline(p.mu, c.amber, 'μ = 2');
+      P.text('Population: one value at a time', P.R, P.T + 12, c.ink, 'right', 'bold');
+    } });
+    c2 = w.canvas({ height: 280, label: 'Histogram of 500 sample means with the normal curve predicted by the central limit theorem', draw: function (ctx, W, H, c) {
+      var p = pop[tp.get()], n = +tn.get(), se = p.sd / Math.sqrt(n), bw = MAX / BINS, h = [], i, top = 0;
+      for (i = 0; i < BINS; i++) h.push(0);
+      means.forEach(function (m) { var k = Math.floor(m / bw); if (k >= 0 && k < BINS) h[k] += 1; });
+      h = h.map(function (q) { return q / means.length / bw; });
+      top = Math.max(PS.normalPDF(0) / se, Math.max.apply(null, h)) * 1.15;
+      var P = PS.plot(ctx, W, H, c, { x: [0, MAX], y: [0, top], xlabel: 'sample mean x̄', ylabel: 'density', box: { t: 30 } });
+      var px = P.X(bw) - P.X(0) - 1.5;
+      h.forEach(function (q, k) { P.bar((k + 0.5) * bw, q, px, c.blue, 0.6); });
+      P.curve(function (x) { return PS.normalPDF(x, p.mu, se); }, c.teal, null, undefined, undefined, 2.6);
+      P.vline(p.mu, c.amber, 'μ = 2');
+      P.text('500 means of n = ' + n, P.R, P.T + 12, c.ink, 'right', 'bold');
+      P.text('teal curve: Normal, SD = σ/√n = ' + fmt(se, 3), P.R, P.T + 30, c.muted, 'right');
+    } });
+    function run() {
+      var r = PS.rng(seed * 7919 + (+tn.get())), p = pop[tp.get()], n = +tn.get(), i, j, s;
+      means = [];
+      for (i = 0; i < 500; i++) { for (s = 0, j = 0; j < n; j++) s += p.draw(r); means.push(s / n); }
+      var out = means.filter(function (m) { return m < 0 || m >= MAX; }).length;
+      w.readout([['σ (single values)', fmt(p.sd, 3)], ['Predicted SE = σ/√n', fmt(p.sd / Math.sqrt(n), 3), 'teal'], ['SD of the 500 means', fmt(PS.sd(means), 3), 'blue'], ['Mean of the means', fmt(PS.mean(means), 3), 'amber']]
+        .concat(out ? [['Beyond the axis', out + ' of 500']] : []));
+      c1.redraw(); c2.redraw();
+    }
+    run();
+  })();
+
+  /* 4.2 confidence interval capture */
+  (function () {
+    var w = PS.widget('w-ci'), seed = 4, rows = [], hit = 0, total = 0, cv, MU = 30, SD = 12, Z = { 90: 1.6448536, 95: 1.959964, 99: 2.5758293 };
+    var tl = w.tabs({ label: 'Confidence level', value: 95, options: [[90, '90%'], [95, '95%'], [99, '99%']], on: reset });
+    var tn = w.tabs({ label: 'Sample size n', value: 36, options: [[9, '9'], [36, '36'], [144, '144']], on: reset });
+    w.button('Draw 20 new samples', function () { draw(1); }, true);
+    w.button('Draw 1,000', function () { draw(50); });
+    cv = w.canvas({ height: 420, label: 'Twenty confidence intervals against the true mean of 30; misses are amber and dashed', draw: function (ctx, W, H, c) {
+      var P = PS.plot(ctx, W, H, c, { x: [12, 48], y: [0, 20.5], yticks: [1, 5, 10, 15, 20], xlabel: 'delivery time (minutes)', ylabel: 'sample number', box: { t: 28 } });
+      P.vline(MU, c.ink, 'true mean μ = 30');
+      rows.forEach(function (q, i) {
+        var y = P.Y(i + 1), ok = q.ok, col = ok ? c.blue : c.amber;
+        P.line(P.X(q.lo), y, P.X(q.hi), y, col, ok ? 2 : 3, ok ? [] : [7, 4]);
+        [q.lo, q.hi].forEach(function (v) { P.line(P.X(v), y - 5, P.X(v), y + 5, col, 2); });
+        P.dot(P.X(q.m), y, 4.5, col);
+        if (!ok) P.text('miss', q.m > MU ? P.X(q.hi) + 8 : P.X(q.lo) - 8, y + 4, c.ink, q.m > MU ? 'left' : 'right', 'bold');
+      });
+    } });
+    function draw(batches) {
+      var n = +tn.get(), me = Z[tl.get()] * SD / Math.sqrt(n), b, i, k, s, r;
+      for (b = 0; b < batches; b++) {
+        r = PS.rng(seed++ * 104729); rows = [];
+        for (i = 0; i < 20; i++) {
+          for (s = 0, k = 0; k < n; k++) s += MU + SD * PS.gaussian(r);
+          var m = s / n, ok = Math.abs(m - MU) <= me;
+          rows.push({ m: m, lo: m - me, hi: m + me, ok: ok }); hit += ok ? 1 : 0; total++;
+        }
+      }
+      var h = rows.filter(function (q) { return q.ok; }).length;
+      w.readout([['This batch captured μ', h + ' of 20', 'blue'], ['Missed', String(20 - h), 'amber'], ['Margin z* × σ/√n', fmt(me, 2) + ' min'], ['All samples so far', hit + '/' + total + ' = ' + fmt(100 * hit / total, 1) + '%']]);
+      cv.redraw();
+    }
+    function reset() { hit = 0; total = 0; draw(1); }
+    reset();
+  })();
+
+  /* 4.3 to 4.6 hypothesis test explorer */
+  function tester(id, o) {
+    var w = PS.widget(id), cv, tab = { get: function () { return o.kind; } }, P;
+    if (!o.locked) tab = w.tabs({ label: 'Test', value: o.kind, options: [['z', 'z-test'], ['t', 't-test'], ['chi', 'χ² test']], on: function (k) { setRange(k, k === 'chi' ? 5 : 2.1); update(); } });
+    var ta = w.tabs({ label: 'α', value: o.alpha || '0.05', options: [['0.10', '0.10'], ['0.05', '0.05'], ['0.01', '0.01']], on: update });
+    var tt = w.tabs({ label: 'Tails (set by H₁)', value: o.tail || 'two', options: [['two', '2-tail'], ['right', '1-tail, right'], ['left', '1-tail, left']], on: update });
+    var ss = w.slider({ label: 'Observed statistic', min: -5, max: 5, step: 0.05, value: 0, fmt: function (x) { return fmt(x, 2); }, on: update });
+    var sd = w.slider({ label: 'ν, degrees of freedom', min: 1, max: 40, step: 1, value: o.df || 8, on: update });
+    function setRange(k, v) { ss.input.min = k === 'chi' ? 0 : -5; ss.input.max = k === 'chi' ? (o.max || 30) : 5; ss.set(v); }
+    setRange(o.kind, o.stat);
+    function calc() {
+      var k = tab.get(), df = sd.get(), a = +ta.get(), tail = k === 'chi' ? 'right' : tt.get(), x = ss.get(), r = { k: k, df: df, a: a, tail: tail, x: x };
+      r.pdf = k === 'z' ? function (q) { return PS.normalPDF(q); } : k === 't' ? function (q) { return PS.tPDF(q, df); } : function (q) { return PS.chi2PDF(Math.max(q, 1e-6), df); };
+      var cdf = k === 'z' ? function (q) { return PS.normalCDF(q); } : function (q) { return PS.tCDF(q, df); };
+      var inv = k === 'z' ? PS.normalInv : function (q) { return PS.tInv(q, df); };
+      if (k === 'chi') { r.crit = PS.chi2Inv(1 - a, df); r.p = PS.chi2SF(x, df); }
+      else if (tail === 'two') { r.crit = -inv(a / 2); r.p = Math.min(1, 2 * cdf(-Math.abs(x))); }
+      else if (tail === 'right') { r.crit = -inv(a); r.p = cdf(-x); }
+      else { r.crit = inv(a); r.p = cdf(x); }
+      r.reject = r.p <= a;
+      return r;
+    }
+    w.legend([['amber', 'Rejection region: total area α (2-tail: α/2 on each side)'], ['blue', 'p-value: at least as extreme as observed']]);
+    cv = w.canvas({ height: 300, label: 'Null distribution with rejection region and p-value shaded; the verdict is stated below', draw: function (ctx, W, H, c) {
+      var r = calc(), chi = r.k === 'chi', hi = chi ? Math.max(o.max || 0, Math.ceil(PS.chi2Inv(0.999, r.df) * 1.1), o.locked ? 0 : 30) : 5, x = chi ? [0, hi] : [-5, 5];
+      var top = !chi ? 0.45 : r.df === 1 ? 0.6 : r.df === 2 ? 0.55 : PS.chi2PDF(r.df - 2, r.df) * 1.2;
+      P = PS.plot(ctx, W, H, c, { x: x, y: [0, top], xlabel: (r.k === 'z' ? 'z' : r.k === 't' ? 't, with ν = ' + r.df : 'χ², with ν = ' + r.df) + ' (distribution if H₀ is true)', ylabel: 'density', box: { t: 46 } });
+      function both(v, col, al) {
+        if (r.tail === 'two') { P.area(r.pdf, Math.abs(v), x[1], col, al); P.area(r.pdf, x[0], -Math.abs(v), col, al); }
+        else if (r.tail === 'right') P.area(r.pdf, v, x[1], col, al); else P.area(r.pdf, x[0], v, col, al);
+      }
+      both(r.crit, c.amber, 0.45); both(r.x, c.blue, 0.35);
+      P.curve(r.pdf, c.ink, null, undefined, undefined, 2);
+      (r.tail === 'two' ? [r.crit, -r.crit] : [r.crit]).forEach(function (v) {
+        var left = r.x > v, px = P.X(v);
+        P.vline(v, c.amber, null, 0, [5, 4]);
+        P.text('critical ' + fmt(v, 3), px + (left ? -6 : 6), P.T - 6, c.ink, left ? 'right' : 'left');
+      });
+      P.vline(r.x, c.blue, 'observed ' + fmt(r.x, 2), -1);
+    } });
+    PS.drag(cv, function (x) { return Math.abs(P.X(ss.get()) - x) < 16 ? 'x' : null; }, function (_, x) {
+      ss.set(Math.min(+ss.input.max, Math.max(+ss.input.min, P.invX(x)))); update();
+    });
+    function update() {
+      var r = calc(), chi = r.k === 'chi';
+      sd.row.hidden = r.k === 'z';
+      ['two', 'left'].forEach(function (k) { tt.buttons[k].disabled = chi; });
+      if (chi) { if (tt.get() !== 'right') { tt.saved = tt.get(); tt.set('right'); } }
+      else if (tt.saved) { tt.set(tt.saved); tt.saved = null; r = calc(); }
+      w.readout([['Observed statistic', fmt(r.x, 2)], ['Critical value', (r.tail === 'two' ? '±' : '') + fmt(r.crit, 3), 'amber'], ['p-value', fmtP(r.p), 'blue'], ['Verdict at α = ' + ta.get(), r.reject ? 'Reject H₀' : 'Fail to reject H₀', r.reject ? 'amber' : 'teal']]);
+      cv.redraw();
+    }
+    function fmtP(p) { return PS.fmtP(p); }
+    update();
+  }
+  tester('w-test', { kind: 'z', stat: 2.1 });
+  tester('w-ztest', { kind: 'z', stat: -2.2, locked: true });
+  tester('w-ttest', { kind: 't', stat: -2, df: 8, locked: true });
+  tester('w-chitest', { kind: 'chi', stat: 16, df: 1, locked: true, max: 20 });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 3: Continuous Distributions, CDF &amp; Conditional PDF | Probability and Statistics</title>
+<meta name="description" content="Density and area, the CDF, and the uniform, exponential, normal, t and chi-squared distributions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="3">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Probability and Statistics</a> / Module 3 of 4</p>
+<h1>Continuous Distributions, CDF & Conditional PDF</h1>
+<p class="lede">Now a quantity can take any value in a range. Probability stops sitting on points and spreads out as area.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card topic" id="pdf">
+<header class="topic-head"><span class="num">3.1</span><h2>Continuous Random Variables &amp; PDF</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A tap drips once at some moment in each minute. Later moments are more likely than early ones. What is the chance the drop falls at exactly 0.75 minutes, with endless zeros after it? Zero. Ask about a stretch of time instead, and you get a real answer.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Pour one kilogram of sand along a line. The PDF tells you how deep the sand is at each point. PDF stands for Probability <strong>Density</strong> Function, and depth is not an amount. To get an amount of sand, you need depth and width. A single point has no width, so it holds no sand.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-pdf"></div>
+<figcaption>Shrink the window and watch two numbers. The depth stays large. The shaded area, which is the probability, goes to zero.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f(x) ≥ 0,   and   <span class="op"><i>∞</i><b>∫</b><i>−∞</i></span> f(x) dx = 1</div>
+</div>
+<p class="inwords"><b>In words:</b> The depth is never negative, and all the sand together weighs 1.</p>
+<div class="formula">
+<div>P(a ≤ X ≤ b) = <span class="op"><i>b</i><b>∫</b><i>a</i></span> f(x) dx</div>
+</div>
+<p class="inwords"><b>In words:</b> The chance of landing between a and b is the area under the curve between them.</p>
+<div class="formula">
+<div>P(X = x) = 0</div>
+</div>
+<p class="inwords"><b>In words:</b> One exact point has no width, so it has no probability.</p>
+<dl class="sym">
+<div><dt>X, x</dt><dd>The random time, and one particular time.</dd></div>
+<div><dt>f(x)</dt><dd>The density at x. It can be bigger than 1.</dd></div>
+<div><dt>dx</dt><dd>A tiny width. So f(x) dx is depth times width: one thin strip.</dd></div>
+<div><dt>∫</dt><dd>Add up all the strips.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>X has density f(x) = 2x for 0 ≤ x ≤ 1, and 0 elsewhere. Check that it is valid, then find P(0.5 ≤ X ≤ 0.8).</p>
+<ol class="steps">
+<li>To find area, undo the slope. The slope of x<sup>2</sup> is 2x, so the area under 2x builds up as x<sup>2</sup>.</li>
+<li>Total area: <span class="op"><i>1</i><b>∫</b><i>0</i></span> 2x dx = 1<sup>2</sup> − 0<sup>2</sup> = 1. And 2x is never negative here, so f is valid.</li>
+<li>The area we want: <span class="op"><i>0.8</i><b>∫</b><i>0.5</i></span> 2x dx = 0.8<sup>2</sup> − 0.5<sup>2</sup>.</li>
+<li>Work it out: 0.64 − 0.25 = 0.39.</li>
+</ol>
+<p class="answer">P(0.5 ≤ X ≤ 0.8) = 0.39</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Height f(x)</b><p>A density. Here f(0.9) = 1.8, and that is allowed.</p></div><div><b>Area under f</b><p>A probability. It can never pass 1.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>For a continuous X, is P(X ≤ 2) different from P(X &lt; 2)?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. They differ by P(X = 2), which is 0. For a discrete X, be careful: there the difference can matter.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="cdf">
+<header class="topic-head"><span class="num">3.2</span><h2>Cumulative Distribution Function (CDF)</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A phone maker does not ask how likely a battery is to last exactly 9 hours. It asks what share will be dead by hour 9. “By then” questions need a running total.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Walk along the number line from the far left, collecting probability as you go. The CDF, or cumulative distribution function, is how much you hold when you reach x. Discrete probability comes in lumps, so the graph jumps. Continuous probability comes smoothly, so the graph climbs.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 270" role="img" aria-label="Step-function CDF for number of heads in two coin flips: 0 below 0, 0.25 from 0, 0.75 from 1, and 1 from 2 onward">
+<text x="350" y="18" class="mid b">Discrete CDF: heads in two coin flips</text>
+<path d="M80 40H610M80 85H610M80 130H610M80 175H610" class="lg"/><path d="M80 220H610" class="lx"/>
+<text x="70" y="45" class="end sm mu">1.00</text><text x="70" y="90" class="end sm mu">0.75</text><text x="70" y="135" class="end sm mu">0.50</text><text x="70" y="180" class="end sm mu">0.25</text><text x="70" y="225" class="end sm mu">0</text>
+<path d="M80 220H195M205 175H325M335 85H455M465 40H610" class="lb"/>
+<path d="M200 215V180M330 170V90M460 80V45" class="lx dash"/>
+<circle cx="200" cy="220" r="5" class="fc lb"/><circle cx="330" cy="175" r="5" class="fc lb"/><circle cx="460" cy="85" r="5" class="fc lb"/>
+<circle cx="200" cy="175" r="6" class="fb"/><circle cx="330" cy="85" r="6" class="fb"/><circle cx="460" cy="40" r="6" class="fb"/>
+<text x="210" y="203" class="sm">jump 0.25 = P(X = 0)</text><text x="340" y="135" class="sm">jump 0.50 = P(X = 1)</text><text x="470" y="68" class="sm">jump 0.25 = P(X = 2)</text>
+<text x="200" y="240" class="mid">0</text><text x="330" y="240" class="mid">1</text><text x="460" y="240" class="mid">2</text>
+<text x="350" y="264" class="mid">x, number of heads</text><text transform="translate(22 130) rotate(-90)" class="mid">F(x) = P(X ≤ x)</text>
+</svg></div>
+<div id="w-cdf" style="margin-top:18px"></div>
+<figcaption>On the steps, the filled dot is the value of F at each jump. Below, drag a and b. The shaded area on top always equals the rise underneath.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>F(x) = P(X ≤ x)</div>
+</div>
+<p class="inwords"><b>In words:</b> F at x is the chance that X is x or less. The “or equal to” counts.</p>
+<div class="formula">
+<div>Discrete:  F(x) = <span class="op"><i>&nbsp;</i><b>Σ</b><i>k ≤ x</i></span> p(k)</div>
+<div>Continuous:  F(x) = <span class="op"><i>x</i><b>∫</b><i>−∞</i></span> f(u) du,   so F′(x) = f(x)</div>
+</div>
+<p class="inwords"><b>In words:</b> Add up everything up to x, including x. In the continuous case, the slope of F is the density f.</p>
+<div class="formula">
+<div>P(a &lt; X ≤ b) = F(b) − F(a)</div>
+</div>
+<p class="inwords"><b>In words:</b> Take everything up to b, then remove everything up to and including a.</p>
+<dl class="sym">
+<div><dt>X, x</dt><dd>The random variable, and the point where you stop.</dd></div>
+<div><dt>p(k), f(u)</dt><dd>The PMF and the PDF. Here k and u stand for the values you pass on the way to x.</dd></div>
+</dl>
+<p>For continuous X you may also write a ≤ X ≤ b, because the single point a has probability 0.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Use f(x) = 2x on [0, 1]. Find F(x), then P(0.3 ≤ X ≤ 0.6), then the median.</p>
+<ol class="steps">
+<li>Collect from 0 up to x: F(x) = <span class="op"><i>x</i><b>∫</b><i>0</i></span> 2u du = x<sup>2</sup> − 0<sup>2</sup> = x<sup>2</sup>, for 0 ≤ x ≤ 1.</li>
+<li>Check the slope: F′(x) = 2x, which is f(x) again.</li>
+<li>Subtract: F(0.6) − F(0.3) = 0.36 − 0.09 = 0.27.</li>
+<li>The median m has half the probability at or below it: m<sup>2</sup> = 0.5, so m = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>0.5</span></span> = 0.707.</li>
+</ol>
+<p class="answer">P(0.3 ≤ X ≤ 0.6) = 0.27, and the median is about 0.707</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>CDF, big F</b><p>Its height is a probability. It climbs from 0 to 1 and never falls.</p></div><div><b>PDF, small f</b><p>Its height is a density. It can rise, fall and pass 1.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>From the coin chart, what is P(X &gt; 1)?</p>
+<details class="reveal"><summary>Show answer</summary><p>Take the complement: 1 − F(1) = 1 − 0.75 = 0.25.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="conditional-pdf">
+<header class="topic-head"><span class="num">3.3</span><h2>Conditional PDF</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>In one school, tall students tend to have long arms. A tailor hears that a student’s height is exactly one SD above the mean. How do the arm spans of such students spread?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Picture a mound of sand on a table. Height runs left to right, and arm span runs front to back. Cut the mound with a knife at your chosen height. The cut face shows which arm spans are likely. Its area is not 1, so we divide by that area. Now it is a proper density.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 900 350" style="min-width:760px" role="img" aria-label="Three panels: contours of a joint density cut at x0 equals 1; the raw slice with area 0.242; the slice divided by 0.242 so its area is 1">
+<text x="175" y="20" class="mid b">1. Cut the mound at X = x₀</text><text x="455" y="20" class="mid b">2. Raw slice f(x₀, y)</text><text x="755" y="20" class="mid b">3. Divide by its area: f(y | x₀)</text>
+<rect x="61" y="51" width="228" height="228" class="fs lx"/>
+<path d="M239.6 100.4L236.5 97.9L233.0 95.8L229.0 94.3L224.6 93.3L219.9 92.8L214.8 92.9L209.4 93.6L203.7 94.8L197.8 96.5L191.8 98.8L185.6 101.5L179.3 104.7L173.0 108.4L166.7 112.6L160.5 117.1L154.4 122.0L148.5 127.2L142.7 132.7L137.2 138.5L132.0 144.4L127.1 150.5L122.6 156.7L118.4 163.0L114.7 169.3L111.5 175.6L108.8 181.8L106.5 187.8L104.8 193.7L103.6 199.4L102.9 204.8L102.8 209.9L103.3 214.6L104.3 219.0L105.8 223.0L107.9 226.5L110.4 229.6L113.5 232.1L117.0 234.2L121.0 235.7L125.4 236.7L130.1 237.2L135.2 237.1L140.6 236.4L146.3 235.2L152.2 233.5L158.2 231.2L164.4 228.5L170.7 225.3L177.0 221.6L183.3 217.4L189.5 212.9L195.6 208.0L201.5 202.8L207.3 197.3L212.8 191.5L218.0 185.6L222.9 179.5L227.4 173.3L231.6 167.0L235.3 160.7L238.5 154.4L241.2 148.2L243.5 142.2L245.2 136.3L246.4 130.6L247.1 125.2L247.2 120.1L246.7 115.4L245.7 111.0L244.2 107.0L242.1 103.5L239.6 100.4Z" class="fb o2"/><path d="M215.8 124.2L213.9 122.6L211.6 121.3L209.1 120.3L206.4 119.7L203.3 119.4L200.1 119.5L196.7 119.9L193.1 120.6L189.4 121.7L185.6 123.2L181.7 124.9L177.7 126.9L173.8 129.3L169.8 131.9L165.9 134.7L162.0 137.8L158.2 141.1L154.6 144.6L151.1 148.2L147.8 152.0L144.7 155.9L141.9 159.8L139.3 163.8L136.9 167.7L134.9 171.7L133.2 175.6L131.7 179.4L130.6 183.1L129.9 186.7L129.5 190.1L129.4 193.3L129.7 196.4L130.3 199.1L131.3 201.6L132.6 203.9L134.2 205.8L136.1 207.4L138.4 208.7L140.9 209.7L143.6 210.3L146.7 210.6L149.9 210.5L153.3 210.1L156.9 209.4L160.6 208.3L164.4 206.8L168.3 205.1L172.3 203.1L176.2 200.7L180.2 198.1L184.1 195.3L188.0 192.2L191.8 188.9L195.4 185.4L198.9 181.8L202.2 178.0L205.3 174.1L208.1 170.2L210.7 166.2L213.1 162.3L215.1 158.3L216.8 154.4L218.3 150.6L219.4 146.9L220.1 143.3L220.5 139.9L220.6 136.7L220.3 133.6L219.7 130.9L218.7 128.4L217.4 126.1L215.8 124.2Z" class="fb o2"/><path d="M195.4 144.6L194.4 143.8L193.3 143.1L192.1 142.7L190.7 142.3L189.2 142.2L187.6 142.2L185.9 142.4L184.1 142.8L182.2 143.4L180.3 144.1L178.3 145.0L176.4 146.0L174.4 147.1L172.4 148.4L170.4 149.9L168.5 151.4L166.6 153.1L164.8 154.8L163.1 156.6L161.4 158.5L159.9 160.4L158.4 162.4L157.1 164.4L156.0 166.4L155.0 168.3L154.1 170.3L153.4 172.2L152.8 174.1L152.4 175.9L152.2 177.6L152.2 179.2L152.3 180.7L152.7 182.1L153.1 183.3L153.8 184.4L154.6 185.4L155.6 186.2L156.7 186.9L157.9 187.3L159.3 187.7L160.8 187.8L162.4 187.8L164.1 187.6L165.9 187.2L167.8 186.6L169.7 185.9L171.7 185.0L173.6 184.0L175.6 182.9L177.6 181.6L179.6 180.1L181.5 178.6L183.4 176.9L185.2 175.2L186.9 173.4L188.6 171.5L190.1 169.6L191.6 167.6L192.9 165.6L194.0 163.6L195.0 161.7L195.9 159.7L196.6 157.8L197.2 155.9L197.6 154.1L197.8 152.4L197.8 150.8L197.7 149.3L197.3 147.9L196.9 146.7L196.2 145.6L195.4 144.6Z" class="fb o3"/>
+<path d="M239.6 100.4L236.5 97.9L233.0 95.8L229.0 94.3L224.6 93.3L219.9 92.8L214.8 92.9L209.4 93.6L203.7 94.8L197.8 96.5L191.8 98.8L185.6 101.5L179.3 104.7L173.0 108.4L166.7 112.6L160.5 117.1L154.4 122.0L148.5 127.2L142.7 132.7L137.2 138.5L132.0 144.4L127.1 150.5L122.6 156.7L118.4 163.0L114.7 169.3L111.5 175.6L108.8 181.8L106.5 187.8L104.8 193.7L103.6 199.4L102.9 204.8L102.8 209.9L103.3 214.6L104.3 219.0L105.8 223.0L107.9 226.5L110.4 229.6L113.5 232.1L117.0 234.2L121.0 235.7L125.4 236.7L130.1 237.2L135.2 237.1L140.6 236.4L146.3 235.2L152.2 233.5L158.2 231.2L164.4 228.5L170.7 225.3L177.0 221.6L183.3 217.4L189.5 212.9L195.6 208.0L201.5 202.8L207.3 197.3L212.8 191.5L218.0 185.6L222.9 179.5L227.4 173.3L231.6 167.0L235.3 160.7L238.5 154.4L241.2 148.2L243.5 142.2L245.2 136.3L246.4 130.6L247.1 125.2L247.2 120.1L246.7 115.4L245.7 111.0L244.2 107.0L242.1 103.5L239.6 100.4Z" class="lb none"/><path d="M215.8 124.2L213.9 122.6L211.6 121.3L209.1 120.3L206.4 119.7L203.3 119.4L200.1 119.5L196.7 119.9L193.1 120.6L189.4 121.7L185.6 123.2L181.7 124.9L177.7 126.9L173.8 129.3L169.8 131.9L165.9 134.7L162.0 137.8L158.2 141.1L154.6 144.6L151.1 148.2L147.8 152.0L144.7 155.9L141.9 159.8L139.3 163.8L136.9 167.7L134.9 171.7L133.2 175.6L131.7 179.4L130.6 183.1L129.9 186.7L129.5 190.1L129.4 193.3L129.7 196.4L130.3 199.1L131.3 201.6L132.6 203.9L134.2 205.8L136.1 207.4L138.4 208.7L140.9 209.7L143.6 210.3L146.7 210.6L149.9 210.5L153.3 210.1L156.9 209.4L160.6 208.3L164.4 206.8L168.3 205.1L172.3 203.1L176.2 200.7L180.2 198.1L184.1 195.3L188.0 192.2L191.8 188.9L195.4 185.4L198.9 181.8L202.2 178.0L205.3 174.1L208.1 170.2L210.7 166.2L213.1 162.3L215.1 158.3L216.8 154.4L218.3 150.6L219.4 146.9L220.1 143.3L220.5 139.9L220.6 136.7L220.3 133.6L219.7 130.9L218.7 128.4L217.4 126.1L215.8 124.2Z" class="lb none"/><path d="M195.4 144.6L194.4 143.8L193.3 143.1L192.1 142.7L190.7 142.3L189.2 142.2L187.6 142.2L185.9 142.4L184.1 142.8L182.2 143.4L180.3 144.1L178.3 145.0L176.4 146.0L174.4 147.1L172.4 148.4L170.4 149.9L168.5 151.4L166.6 153.1L164.8 154.8L163.1 156.6L161.4 158.5L159.9 160.4L158.4 162.4L157.1 164.4L156.0 166.4L155.0 168.3L154.1 170.3L153.4 172.2L152.8 174.1L152.4 175.9L152.2 177.6L152.2 179.2L152.3 180.7L152.7 182.1L153.1 183.3L153.8 184.4L154.6 185.4L155.6 186.2L156.7 186.9L157.9 187.3L159.3 187.7L160.8 187.8L162.4 187.8L164.1 187.6L165.9 187.2L167.8 186.6L169.7 185.9L171.7 185.0L173.6 184.0L175.6 182.9L177.6 181.6L179.6 180.1L181.5 178.6L183.4 176.9L185.2 175.2L186.9 173.4L188.6 171.5L190.1 169.6L191.6 167.6L192.9 165.6L194.0 163.6L195.0 161.7L195.9 159.7L196.6 157.8L197.2 155.9L197.6 154.1L197.8 152.4L197.8 150.8L197.7 149.3L197.3 147.9L196.9 146.7L196.2 145.6L195.4 144.6Z" class="lb none"/>
+<path d="M213 51V279" class="la"/><text x="219" y="68" class="sm b">x₀ = 1</text>
+<text x="70" y="70" class="sm mu">contours of f(x, y)</text>
+<text x="61" y="296" class="mid sm mu">−3</text><text x="175" y="296" class="mid sm mu">0</text><text x="289" y="296" class="mid sm mu">3</text>
+<text x="55" y="284" class="end sm mu">−3</text><text x="55" y="169" class="end sm mu">0</text><text x="55" y="56" class="end sm mu">3</text>
+<text x="175" y="320" class="mid">x, height (SDs from mean)</text><text transform="translate(22 165) rotate(-90)" class="mid">y, arm span (SDs)</text>
+<path d="M347 80H563M347 160H563" class="lg"/><path d="M347.0 280.0L349.4 280.0L351.8 280.0L354.2 280.0L356.6 280.0L359.0 280.0L361.4 280.0L363.8 280.0L366.2 280.0L368.6 280.0L371.0 279.9L373.4 279.9L375.8 279.9L378.2 279.9L380.6 279.8L383.0 279.8L385.4 279.7L387.8 279.6L390.2 279.5L392.6 279.3L395.0 279.1L397.4 278.9L399.8 278.6L402.2 278.3L404.6 277.9L407.0 277.4L409.4 276.8L411.8 276.2L414.2 275.4L416.6 274.5L419.0 273.5L421.4 272.3L423.8 271.0L426.2 269.6L428.6 268.0L431.0 266.2L433.4 264.3L435.8 262.3L438.2 260.2L440.6 257.9L443.0 255.6L445.4 253.2L447.8 250.7L450.2 248.3L452.6 245.9L455.0 243.6L457.4 241.4L459.8 239.3L462.2 237.4L464.6 235.7L467.0 234.3L469.4 233.2L471.8 232.4L474.2 231.9L476.6 231.7L479.0 231.9L481.4 232.4L483.8 233.2L486.2 234.3L488.6 235.7L491.0 237.4L493.4 239.3L495.8 241.4L498.2 243.6L500.6 245.9L503.0 248.3L505.4 250.7L507.8 253.2L510.2 255.6L512.6 257.9L515.0 260.2L517.4 262.3L519.8 264.3L522.2 266.2L524.6 268.0L527.0 269.6L529.4 271.0L531.8 272.3L534.2 273.5L536.6 274.5L539.0 275.4L541.4 276.2L543.8 276.8L546.2 277.4L548.6 277.9L551.0 278.3L553.4 278.6L555.8 278.9L558.2 279.1L560.6 279.3L563.0 279.5L563.0 280.0L347.0 280.0Z" class="fa o3 la"/><path d="M347 280H563" class="lx"/>
+<text x="341" y="84" class="end sm mu">0.5</text><text x="341" y="164" class="end sm mu">0.3</text><text x="341" y="284" class="end sm mu">0</text>
+<text x="347" y="297" class="mid sm mu">−3</text><text x="455" y="297" class="mid sm mu">0</text><text x="563" y="297" class="mid sm mu">3</text>
+<text x="477" y="215" class="mid sm b">area = f<tspan baseline-shift="sub" font-size="10">X</tspan>(1) = 0.242</text><text x="455" y="320" class="mid">y</text>
+<path d="M572 190H616M608 183l9 7l-9 7" class="li none"/><text x="594" y="178" class="mid sm b">÷ 0.242</text>
+<path d="M647 80H863M647 160H863" class="lg"/><path d="M647.0 280.0L649.4 280.0L651.8 280.0L654.2 280.0L656.6 280.0L659.0 280.0L661.4 279.9L663.8 279.9L666.2 279.9L668.6 279.8L671.0 279.8L673.4 279.7L675.8 279.6L678.2 279.4L680.6 279.2L683.0 279.0L685.4 278.7L687.8 278.3L690.2 277.8L692.6 277.2L695.0 276.4L697.4 275.5L699.8 274.3L702.2 272.9L704.6 271.2L707.0 269.2L709.4 266.9L711.8 264.1L714.2 260.9L716.6 257.2L719.0 253.0L721.4 248.2L723.8 242.8L726.2 236.9L728.6 230.3L731.0 223.0L733.4 215.2L735.8 206.9L738.2 198.0L740.6 188.7L743.0 179.0L745.4 169.1L747.8 159.0L750.2 149.0L752.6 139.0L755.0 129.4L757.4 120.3L759.8 111.7L762.2 104.0L764.6 97.1L767.0 91.3L769.4 86.7L771.8 83.3L774.2 81.2L776.6 80.5L779.0 81.2L781.4 83.3L783.8 86.7L786.2 91.3L788.6 97.1L791.0 104.0L793.4 111.7L795.8 120.3L798.2 129.4L800.6 139.0L803.0 149.0L805.4 159.0L807.8 169.1L810.2 179.0L812.6 188.7L815.0 198.0L817.4 206.9L819.8 215.2L822.2 223.0L824.6 230.3L827.0 236.9L829.4 242.8L831.8 248.2L834.2 253.0L836.6 257.2L839.0 260.9L841.4 264.1L843.8 266.9L846.2 269.2L848.6 271.2L851.0 272.9L853.4 274.3L855.8 275.5L858.2 276.4L860.6 277.2L863.0 277.8L863.0 280.0L647.0 280.0Z" class="ft o3 lt"/><path d="M647 280H863" class="lx"/>
+<path d="M776.6 226V80" class="lt dash"/>
+<text x="641" y="84" class="end sm mu">0.5</text><text x="641" y="164" class="end sm mu">0.3</text><text x="641" y="284" class="end sm mu">0</text>
+<text x="647" y="297" class="mid sm mu">−3</text><text x="755" y="297" class="mid sm mu">0</text><text x="863" y="297" class="mid sm mu">3</text>
+<text x="777" y="245" class="mid sm b">area = 1</text><text x="783" y="66" class="mid sm">E[Y | X = 1] = 0.6</text><text x="755" y="320" class="mid">y</text>
+<text x="605" y="343" class="mid sm mu">Vertical axes in panels 2 and 3: density, on the same scale</text>
+</svg></div>
+<figcaption>Go left to right: cut, look at the slice, rescale. The slice keeps its shape, and only its scale changes. This mound is bell-shaped with correlation 0.6. The dashed line marks the mean arm span in the slice.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f<sub>X</sub>(x) = <span class="op"><i>∞</i><b>∫</b><i>−∞</i></span> f(x, y) dy</div>
+</div>
+<p class="inwords"><b>In words:</b> Add up the slice at x over every y. This is the area of the cut face.</p>
+<div class="formula">
+<div>f(y | x) = <span class="frac"><span>f(x, y)</span><span>f<sub>X</sub>(x)</span></span>,   when f<sub>X</sub>(x) &gt; 0</div>
+</div>
+<p class="inwords"><b>In words:</b> The density of y given x is the slice divided by its own area.</p>
+<div class="formula">
+<div>E[Y | X = x] = <span class="op"><i>∞</i><b>∫</b><i>−∞</i></span> y f(y | x) dy</div>
+<div>Var(Y | X = x) = E[Y<sup>2</sup> | X = x] − (E[Y | X = x])<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> The mean and variance inside the slice, as in <a href="module-2-stats-discrete.html#conditional-expectation">Module 2</a>, with integrals for sums.</p>
+<dl class="sym">
+<div><dt>X, Y</dt><dd>Two random quantities. Small x and y are particular values. The x₀ in the picture is the x you chose.</dd></div>
+<div><dt>f(x, y)</dt><dd>The joint density: how deep the sand is over the point (x, y).</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Let f(x, y) = x + y on 0 ≤ x ≤ 1, 0 ≤ y ≤ 1. Find f(y | x = 0.5), then the conditional mean and variance.</p>
+<ol class="steps">
+<li>Area of the slice: f<sub>X</sub>(x) = <span class="op"><i>1</i><b>∫</b><i>0</i></span> (x + y) dy = x + <span class="frac"><span>1</span><span>2</span></span>. At x = 0.5 this is 0.5 + 0.5 = 1.</li>
+<li>Divide the slice by its area: f(y | 0.5) = <span class="frac"><span>0.5 + y</span><span>1</span></span> = 0.5 + y, for 0 ≤ y ≤ 1.</li>
+<li>Mean: <span class="op"><i>1</i><b>∫</b><i>0</i></span> y(0.5 + y) dy = <span class="frac"><span>0.5</span><span>2</span></span> + <span class="frac"><span>1</span><span>3</span></span> = 0.2500 + 0.3333 = 0.5833.</li>
+<li>Mean square: E[Y<sup>2</sup> | X = 0.5] = <span class="op"><i>1</i><b>∫</b><i>0</i></span> y<sup>2</sup>(0.5 + y) dy = <span class="frac"><span>0.5</span><span>3</span></span> + <span class="frac"><span>1</span><span>4</span></span> = 0.1667 + 0.2500 = 0.4167.</li>
+<li>Variance: 0.4167 − 0.5833<sup>2</sup> = 0.4167 − 0.3403 = 0.0764.</li>
+</ol>
+<p class="answer">f(y | 0.5) = 0.5 + y, with mean ≈ 0.583 and variance ≈ 0.076</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>P(X = x)</b><p>Always 0 here. Never divide by it.</p></div><div><b>f<sub>X</sub>(x)</b><p>The area of the slice. Divide by this.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>In the example, what is f(y | x) at x = 0?</p>
+<details class="reveal"><summary>Show answer</summary><p>The slice is f(0, y) = y, with area f<sub>X</sub>(0) = 1/2. So f(y | 0) = y ÷ 1/2 = 2y.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="uniform">
+<header class="topic-head"><span class="num">3.4</span><h2>Continuous Uniform Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A bus leaves every 12 minutes, and you never look at the timetable. You reach the stop at a random moment. Your wait could be anything from 0 to 12 minutes, and no stretch is more likely than another. How likely is a wait between 4 and 9 minutes?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Spread the sand perfectly level from one end to the other. Now the depth is the same everywhere. Probability depends only on how long your interval is, not on where it sits. Every answer is the area of a rectangle.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-uni"></div>
+<figcaption>Move the two ends apart. The rectangle gets wider, so it must get lower. Its area has to stay 1.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f(x) = <span class="frac"><span>1</span><span>b − a</span></span>   for a ≤ x ≤ b,   and 0 elsewhere</div>
+</div>
+<p class="inwords"><b>In words:</b> The height is one over the width, so width times height is 1.</p>
+<div class="formula">
+<div>F(x) = <span class="frac"><span>x − a</span><span>b − a</span></span>   for a ≤ x ≤ b</div>
+</div>
+<p class="inwords"><b>In words:</b> The chance of being at or below x is the share of the range you have covered.</p>
+<div class="formula">
+<div>E[X] = <span class="frac"><span>a + b</span><span>2</span></span>,   Var(X) = <span class="frac"><span>(b − a)<sup>2</sup></span><span>12</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The mean is the midpoint. The variance is the width squared, over 12.</p>
+<dl class="sym">
+<div><dt>X, x</dt><dd>The random value, and one particular value.</dd></div>
+<div><dt>a, b</dt><dd>The smallest and largest values X can take.</dd></div>
+<div><dt>f, F</dt><dd>The density, and the running total (the CDF).</dd></div>
+</dl>
+<p>Compare this with the <a href="module-2-stats-discrete.html#discrete-uniform">Discrete Uniform</a> in Module 2. There you had separate bars. Here you have one level sheet, and any single value has probability 0.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>The wait X is Continuous Uniform(0, 12), in minutes. Find P(4 ≤ X ≤ 9), the mean and the SD.</p>
+<ol class="steps">
+<li>Height: <span class="frac"><span>1</span><span>12 − 0</span></span> = <span class="frac"><span>1</span><span>12</span></span>.</li>
+<li>Area is width times height: (9 − 4) × <span class="frac"><span>1</span><span>12</span></span> = <span class="frac"><span>5</span><span>12</span></span> = 0.4167.</li>
+<li>Mean: <span class="frac"><span>0 + 12</span><span>2</span></span> = 6.</li>
+<li>Variance: <span class="frac"><span>(12 − 0)<sup>2</sup></span><span>12</span></span> = <span class="frac"><span>144</span><span>12</span></span> = 12, so SD = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>12</span></span> = 3.464.</li>
+</ol>
+<p class="answer">P(4 ≤ X ≤ 9) ≈ 0.417, mean 6 minutes, SD ≈ 3.46 minutes</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Discrete Uniform</b><p>Separate values. Each has probability 1/n.</p></div><div><b>Continuous Uniform</b><p>A whole interval. The height 1/(b − a) is a density, and on (0, 0.5) it is 2.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>For the same bus, what is the chance you wait more than 10 minutes?</p>
+<details class="reveal"><summary>Show answer</summary><p>That stretch is 2 minutes long: (12 − 10)/12 = 2/12 ≈ 0.167.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="exponential">
+<header class="topic-head"><span class="num">3.5</span><h2>Exponential Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>The help desk still gets a mean of 3 calls an hour. Now you want to fetch a coffee. You no longer ask how many calls will come. You ask how long until the next one.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Short gaps are common, and long gaps fade away. That is the Exponential. Here is the surprise: it has no memory. Suppose you have already waited an hour with no call. Your chance of waiting another half hour is the same as when you sat down.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-exp"></div>
+<figcaption>Drag w, the time you have already waited. The dashed curve shows the wait from then on. It is the same curve, moved along, and the two chances always match.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f(t) = λ e<sup>−λt</sup>,   t ≥ 0</div>
+<div>P(T &gt; t) = e<sup>−λt</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> The chance of waiting longer than t is e to the minus rate times time.</p>
+<div class="formula">
+<div>E[T] = <span class="frac"><span>1</span><span>λ</span></span>,   Var(T) = <span class="frac"><span>1</span><span>λ<sup>2</sup></span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The mean wait is one over the rate.</p>
+<div class="formula">
+<div>P(T &gt; w + t | T &gt; w) = <span class="frac"><span>e<sup>−λ(w + t)</sup></span><span>e<sup>−λw</sup></span></span> = e<sup>−λt</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> Having waited w, the chance of t more is what it was at the start.</p>
+<dl class="sym">
+<div><dt>T, t</dt><dd>The random waiting time, and one particular time.</dd></div>
+<div><dt>λ</dt><dd>The <strong>rate</strong>: events per hour. In a window of t hours, the <a href="module-2-stats-discrete.html#poisson">Poisson</a> mean is λt.</dd></div>
+<div><dt>w</dt><dd>How long you have waited already.</dd></div>
+</dl>
+<p>Some software asks for the scale β = 1/λ instead. That is the mean wait.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Calls arrive at a rate of λ = 3 per hour. Find P(no call for half an hour), the mean wait, and P(T &gt; 1.5 | T &gt; 1).</p>
+<ol class="steps">
+<li>Rate times time: λt = 3 × 0.5 = 1.5.</li>
+<li>P(T &gt; 0.5) = e<sup>−1.5</sup> = 0.2231.</li>
+<li>Mean wait: <span class="frac"><span>1</span><span>3</span></span> hour = 60 × <span class="frac"><span>1</span><span>3</span></span> = 20 minutes.</li>
+<li>After 1 quiet hour, w = 1: <span class="frac"><span>e<sup>−4.5</sup></span><span>e<sup>−3</sup></span></span> = <span class="frac"><span>0.011109</span><span>0.049787</span></span> = 0.2231. Same as before.</li>
+</ol>
+<p class="answer">P(T > 0.5) ≈ 0.223, mean wait 20 minutes, and past waiting changes nothing</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Poisson</b><p>Counts. “How many calls this hour?” Mean λ = 3 calls.</p></div><div><b>Exponential</b><p>Times. “How long until the next call?” Mean 1/λ = 1/3 hour.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Bus gaps are exponential with a mean of 10 minutes. You have waited 10 minutes already. What is your expected further wait?</p>
+<details class="reveal"><summary>Show answer</summary><p>Still 10 minutes. The process does not know you are there.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="normal">
+<header class="topic-head"><span class="num">3.6</span><h2>Normal (Gaussian) Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Measure the heights of a large group of adults and draw a bar chart. Most people sit near the middle. Fewer appear as you move out, on both sides. Height adds up many small influences, and sums like that tend to make a bell.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Two numbers tell you everything about a normal curve. The mean μ says where the middle is. The SD σ says how wide the bell spreads. Now measure in steps of σ from the middle. Every normal curve holds the same share in the same number of steps.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-norm"></div>
+<figcaption>Drag μ and the bell slides. Drag σ and it stretches. The percentage inside the band never moves. The teal dots, one σ out, are where the curve changes its bend.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>f(x) = <span class="frac"><span>1</span><span>σ <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2π</span></span></span></span> e<sup>−(x − μ)² / (2σ²)</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> Highest at the mean, then falling away faster and faster as you move out.</p>
+<div class="formula">
+<div>P(μ − σ ≤ X ≤ μ + σ) ≈ 0.68</div>
+<div>P(μ − 2σ ≤ X ≤ μ + 2σ) ≈ 0.95</div>
+<div>P(μ − 3σ ≤ X ≤ μ + 3σ) ≈ 0.997</div>
+</div>
+<p class="inwords"><b>In words:</b> About 68% lies within one SD of the mean, 95% within two, and 99.7% within three.</p>
+<dl class="sym">
+<div><dt>X, x</dt><dd>The random height, and one particular height.</dd></div>
+<div><dt>μ</dt><dd>“Mu”: the population mean. Here it is also the median and the mode.</dd></div>
+<div><dt>σ</dt><dd>“Sigma”: the population SD. The variance is σ<sup>2</sup>.</dd></div>
+<div><dt>1/(σ<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2π</span></span>)</dt><dd>The number that makes the total area 1.</dd></div>
+</dl>
+<p>We write X ~ N(μ, σ<sup>2</sup>). Careful: the second slot is the variance, not the SD.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Heights are normal with μ = 170 cm and σ = 8 cm. Which range holds about 95% of people? About what share are taller than 186 cm?</p>
+<ol class="steps">
+<li>About 95% lies within 2σ, and 2 × 8 = 16. (The 2 is a rounded 1.96.)</li>
+<li>The range: 170 − 16 = 154 and 170 + 16 = 186.</li>
+<li>Outside the range: 100% − 95% = 5%.</li>
+<li>The curve is symmetric, so half of that is above 186: 5% ÷ 2 = 2.5%.</li>
+</ol>
+<p class="answer">About 154 to 186 cm, and about 2.5% are taller than 186 cm (2.28% without rounding)</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Normal data</b><p>The 68-95-99.7 rule works.</p></div><div><b>Skewed data</b><p>The rule fails. Incomes and waiting times are not bells.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>About what share of these people are between 162 and 178 cm?</p>
+<details class="reveal"><summary>Show answer</summary><p>Those are one SD below and one SD above the mean, so about 68%.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="standard-normal">
+<header class="topic-head"><span class="num">3.7</span><h2>Standard Normal (Z) Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Mia scored 82 in history, where the mean was 70 and the SD was 8. She scored 75 in physics, where the mean was 60 and the SD was 15. The history mark is higher. But which result stands out more in its class?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Marks from different tests do not compare. So stop measuring in marks. Measure in SDs from the mean. That is a z-score. Subtract the mean, and the bell moves to 0. Divide by the SD, and its width becomes 1. Now one curve answers every normal question.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-z"></div>
+<figcaption>Drag the bound. The lower scale turns each mark x into its z-score. The shaded area is the same on both scales.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>z = <span class="frac"><span>x − μ</span><span>σ</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> How far is x from the mean, counted in SDs?</p>
+<div class="formula">
+<div>Φ(z) = P(Z ≤ z) = area to the left of z</div>
+</div>
+<p class="inwords"><b>In words:</b> Capital phi at z is the chance that Z is z or less. Tables give you this left-hand area.</p>
+<div class="formula">
+<div>Right tail:  P(Z &gt; z) = 1 − Φ(z)</div>
+<div>Between:  P(a ≤ X ≤ b) = Φ(<span class="frac"><span>b − μ</span><span>σ</span></span>) − Φ(<span class="frac"><span>a − μ</span><span>σ</span></span>)</div>
+</div>
+<p class="inwords"><b>In words:</b> For the right side, subtract from 1. For a middle piece, subtract two left areas.</p>
+<dl class="sym">
+<div><dt>x, μ, σ</dt><dd>One value, the population mean and the population SD.</dd></div>
+<div><dt>Z</dt><dd>A normal variable with mean 0 and SD 1, written N(0, 1).</dd></div>
+<div><dt>z</dt><dd>One particular z-score. Negative means below the mean.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Suppose marks in both classes are normal. History: μ = 70, σ = 8, and Mia scored 82. What share scored higher? Compare physics: 75, with μ = 60 and σ = 15.</p>
+<ol class="steps">
+<li>History: z = <span class="frac"><span>82 − 70</span><span>8</span></span> = <span class="frac"><span>12</span><span>8</span></span> = 1.5.</li>
+<li>Area to the left: Φ(1.5) = 0.9332.</li>
+<li>We want the right tail: 1 − 0.9332 = 0.0668.</li>
+<li>Physics: z = <span class="frac"><span>75 − 60</span><span>15</span></span> = <span class="frac"><span>15</span><span>15</span></span> = 1.0. That is closer to the mean than 1.5.</li>
+</ol>
+<p class="answer">About 6.7% beat Mia in history. That is her stronger result: z = 1.5 against 1.0</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>What z does</b><p>Shifts and rescales. Any data can have z-scores.</p></div><div><b>What z does not do</b><p>Make data normal. Skewed marks stay skewed, and then Φ gives wrong answers.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Φ(1.96) ≈ 0.975. What is P(−1.96 ≤ Z ≤ 1.96)?</p>
+<details class="reveal"><summary>Show answer</summary><p>Subtract the left areas: 0.975 − 0.025 = 0.95. This is where the 1.96 in 95% confidence intervals comes from.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="student-t">
+<header class="topic-head"><span class="num">3.8</span><h2>Student’s t-Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You weigh 16 bread rolls to check a baker’s claim. You would love to use z, but z needs σ, the true spread of all rolls. Nobody knows it. So you use s, the spread of your 16 rolls. And s is a guess too.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Now two things wobble: your mean and your ruler. Sometimes s comes out too small, and the ratio looks huge. The t-distribution makes room for that. It has a lower peak and fatter tails than Z. Collect more data, and s settles near σ. Then t turns into Z.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-t"></div>
+<figcaption>Drag ν up. The solid t curve closes in on the dashed Z curve. The tails close last.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>t = <span class="frac"><span>x̄ − μ</span><span>s / <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span>,   ν = n − 1</div>
+</div>
+<p class="inwords"><b>In words:</b> The gap between your mean and the true mean, counted in estimated standard errors.</p>
+<div class="formula">
+<div>Mean 0 for ν &gt; 1,   variance <span class="frac"><span>ν</span><span>ν − 2</span></span> for ν &gt; 2</div>
+</div>
+<p class="inwords"><b>In words:</b> The curve is centred at 0 and always wider than Z.</p>
+<div class="formula">
+<div>t<sub>ν</sub> → N(0, 1)   as ν → ∞</div>
+</div>
+<p class="inwords"><b>In words:</b> With endless data, t becomes Z.</p>
+<dl class="sym">
+<div><dt>x̄, s, n</dt><dd>The mean, SD and size of your sample.</dd></div>
+<div><dt>μ</dt><dd>The population mean.</dd></div>
+<div><dt>ν</dt><dd>“Nu”: degrees of freedom, or df. It counts the free pieces of information inside s.</dd></div>
+<div><dt>T</dt><dd>The same ratio before you collect the data, so it is random.</dd></div>
+</dl>
+<p>The draws must be independent. The fit is exact for a normal population and close for large n.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>16 rolls have mean x̄ = 52 g and SD s = 4 g. The baker claims μ = 50 g. If the claim is true, how unusual is this? Compare t with Z.</p>
+<ol class="steps">
+<li>Degrees of freedom: ν = 16 − 1 = 15.</li>
+<li>Estimated standard error: <span class="frac"><span>4</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>16</span></span></span></span> = <span class="frac"><span>4</span><span>4</span></span> = 1.</li>
+<li>t = <span class="frac"><span>52 − 50</span><span>1</span></span> = 2.</li>
+<li>Right tail of t with ν = 15: P(T ≥ 2) = 0.0320.</li>
+<li>Right tail of Z: P(Z ≥ 2) = 0.0228. The t tail is bigger by 0.0320 ÷ 0.0228 = 1.4 times.</li>
+</ol>
+<p class="answer">t = 2.0 with ν = 15. The right tail is about 0.032, not 0.023</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Use Z</b><p>You know the population σ.</p></div><div><b>Use t</b><p>You only have the sample s.</p></div></div>
+<p>Do not ask “is n small?” Ask “do I know σ?”</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Which has more area to the right of 2: t with ν = 4, or t with ν = 40?</p>
+<details class="reveal"><summary>Show answer</summary><p>ν = 4. About 0.058 against 0.026. Less data means fatter tails.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="chi-squared">
+<header class="topic-head"><span class="num">3.9</span><h2>Chi-Squared (χ²) Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You throw a dart at the centre of a board. You miss a little sideways and a little up or down. To score the total miss, square each part and add. Squaring stops left and right from cancelling. How big should that total be by luck alone?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Chi-squared is a sum of squared Z values. Squares are never negative, so the curve starts at 0. Add only a few squares, and most totals are small with a long tail to the right. Add many, and the curve begins to look like a bell.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-lab"></div>
+<figcaption>This is the Distribution Shape Lab. Drag ν up and watch the long tail pull in. Then try the other tabs. Hover to read f, the density, and F, the area to the left.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>χ<sup>2</sup><sub>ν</sub> = Z<sub>1</sub><sup>2</sup> + Z<sub>2</sub><sup>2</sup> + … + Z<sub>ν</sub><sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> “Chi-squared with ν degrees of freedom” adds up ν squared Z values.</p>
+<div class="formula">
+<div>Mean = ν,   Variance = 2ν</div>
+</div>
+<p class="inwords"><b>In words:</b> Each square has mean 1 and variance 2, and we add ν of them.</p>
+<div class="formula">
+<div>f(x) = <span class="frac"><span>x<sup>ν/2 − 1</sup> e<sup>−x/2</sup></span><span>2<sup>ν/2</sup> Γ(ν/2)</span></span>,   x &gt; 0</div>
+</div>
+<p class="inwords"><b>In words:</b> A power of x pulls the curve up. Then e to the minus x/2 brings it down.</p>
+<dl class="sym">
+<div><dt>Z<sub>1</sub>, Z<sub>2</sub>, …</dt><dd>Independent standard normal values.</dd></div>
+<div><dt>ν</dt><dd>Degrees of freedom (df): how many squares you add.</dd></div>
+<div><dt>x</dt><dd>One particular total.</dd></div>
+<div><dt>Γ</dt><dd>“Gamma”, a factorial that also takes fractions. Software computes it for you.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Three independent Z values come out as 1.2, −0.5 and 2.0. Find the χ<sup>2</sup> total, and the chance of a total at least that large.</p>
+<ol class="steps">
+<li>Square each: 1.2<sup>2</sup> = 1.44, (−0.5)<sup>2</sup> = 0.25, 2.0<sup>2</sup> = 4.00.</li>
+<li>Add: 1.44 + 0.25 + 4.00 = 5.69, with ν = 3.</li>
+<li>What is typical? The mean is 3, and the SD is <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2 × 3</span></span> = 2.449.</li>
+<li>So we are <span class="frac"><span>5.69 − 3</span><span>2.449</span></span> = 1.10 SDs above the mean.</li>
+<li>Right tail of χ<sup>2</sup> with ν = 3: P(χ<sup>2</sup> ≥ 5.69) = 0.128.</li>
+</ol>
+<p class="answer">χ² = 5.69. Luck alone gives a total this large about 12.8% of the time</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Z</b><p>Can be negative. Symmetric about 0.</p></div><div><b>χ²</b><p>Never negative. Bunched near 0, with a long right tail.</p></div></div>
+<p>Got a negative χ²? Check your squares.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>What are the mean and SD of χ² with ν = 8?</p>
+<details class="reveal"><summary>Show answer</summary><p>The mean is 8. The variance is 2 × 8 = 16, so the SD is 4.</p></details>
+</div>
+</section>
+
+<section class="card extra" id="reference-table">
+<header class="topic-head"><h2>Continuous Distributions Reference Table</h2></header>
+<div class="table-scroll"><table class="strip">
+<thead><tr><th>Distribution</th><th>Use it for</th><th>Support</th><th>PDF</th><th>Mean</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><td>Continuous Uniform(a, b)</td><td>No stretch of the range is favoured</td><td class="f">a ≤ x ≤ b</td><td class="f"><span class="frac"><span>1</span><span>b − a</span></span></td><td class="f"><span class="frac"><span>a + b</span><span>2</span></span></td><td><span class="frac"><span>(b − a)<sup>2</sup></span><span>12</span></span></td></tr>
+<tr><td>Exponential(λ = rate)</td><td>Waiting time to the next event</td><td class="f">t ≥ 0</td><td class="f">λe<sup>−λt</sup></td><td class="f">1/λ</td><td>1/λ<sup>2</sup></td></tr>
+<tr><td>Normal(μ, σ<sup>2</sup>)</td><td>Sums of many small effects</td><td class="f">all real x</td><td class="f"><span class="frac"><span>1</span><span>σ<span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2π</span></span></span></span> e<sup>−(x−μ)²/(2σ²)</sup></td><td class="f">μ</td><td>σ<sup>2</sup></td></tr>
+<tr><td>Standard Normal Z</td><td>Any normal, after standardising</td><td class="f">all real z</td><td class="f"><span class="frac"><span>1</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2π</span></span></span></span> e<sup>−z²/2</sup></td><td class="f">0</td><td>1</td></tr>
+<tr><td>Student’s t(ν)</td><td>Means when σ is estimated by s</td><td class="f">all real t</td><td class="f">∝ (1 + t<sup>2</sup>/ν)<sup>−(ν+1)/2</sup></td><td class="f">0 (ν &gt; 1)</td><td><span class="frac"><span>ν</span><span>ν − 2</span></span> (ν &gt; 2)</td></tr>
+<tr><td>Chi-squared χ<sup>2</sup>(ν)</td><td>Totals of squared standard misses</td><td class="f">x &gt; 0</td><td class="f">∝ x<sup>ν/2 − 1</sup>e<sup>−x/2</sup></td><td class="f">ν</td><td>2ν</td></tr>
+</tbody></table></div>
+<p style="margin-top:12px">Read ∝ as “proportional to”. We left out the constant that makes the total area 1. In the t and χ<sup>2</sup> rows, ν is the degrees of freedom.</p>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-2-stats-discrete.html">← Module 2</a><a class="btn primary" href="module-4-inference.html">Module 4 →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+  function f1(x) { return fmt(x, 1); }
+  function f2(x) { return fmt(x, 2); }
+
+  /* 3.1 shrinking window */
+  (function () {
+    var w = PS.widget('w-pdf'), cv;
+    var sa = w.slider({ label: 'Left edge a', min: 0, max: 0.9, step: 0.05, value: 0.5, fmt: f2, on: update });
+    var sw = w.slider({ label: 'Window width (stops at x = 1)', min: 0, max: 0.5, step: 0.01, value: 0.3, fmt: f2, on: update });
+    function b() { return Math.min(1, sa.get() + sw.get()); }
+    cv = w.canvas({ height: 290, label: 'Density f(x) = 2x on 0 to 1 with the area between a and b shaded', draw: function (ctx, W, H, c) {
+      var a = sa.get(), P = PS.plot(ctx, W, H, c, { x: [0, 1.1], y: [0, 2.2], xlabel: 'x (minutes)', ylabel: 'density f(x)' });
+      P.area(function (x) { return 2 * x; }, a, b(), c.blue, 0.35);
+      P.curve(function (x) { return 2 * x; }, c.blue, null, 0, 1);
+      P.line(P.X(1), P.Y(2), P.X(1), P.Y(0), c.blue, 1.5, [4, 4]);
+      P.line(P.X(1), P.B, P.R, P.B, c.blue, 2.5);
+      P.line(P.X(a), P.Y(2 * a), P.X(a), P.B, c.blue, 1.5); P.line(P.X(b()), P.Y(2 * b()), P.X(b()), P.B, c.blue, 1.5);
+      P.text('f(x) = 2x', P.X(0.8), P.Y(1.75), c.ink, 'right', 'bold');
+      P.text('area = probability', P.L + 8, P.T + 14, c.muted, 'left');
+    } });
+    function update() {
+      var a = sa.get(), z = b(), mid = (a + z) / 2, width = z - a;
+      w.readout([['Window', '[' + f2(a) + ', ' + f2(z) + ']'], ['Density at its centre', f2(2 * mid)], ['Width', f2(width)], ['P(a ≤ X ≤ b) = area', fmt(z * z - a * a, 4), 'blue']]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* 3.2 synchronised PDF and CDF */
+  (function () {
+    var w = PS.widget('w-cdf'), P1, P2, c1, c2, a = -1, b = 0.5;
+    var D = {
+      norm: { x: [-4, 4], pdf: function (x) { return PS.normalPDF(x); }, cdf: function (x) { return PS.normalCDF(x); }, top: 0.45 },
+      exp: { x: [0, 6], pdf: function (x) { return x < 0 ? 0 : Math.exp(-x); }, cdf: function (x) { return x < 0 ? 0 : 1 - Math.exp(-x); }, top: 1.1 }
+    };
+    var tab = w.tabs({ label: 'Distribution', value: 'norm', options: [['norm', 'Normal(0, 1)'], ['exp', 'Exponential(1)']], on: function (k) {
+      a = k === 'norm' ? -1 : 0.5; b = k === 'norm' ? 0.5 : 2;
+      [sa, sb].forEach(function (s) { s.input.min = D[k].x[0]; s.input.max = D[k].x[1]; }); update();
+    } });
+    var sa = w.slider({ label: 'a', min: -4, max: 4, step: 0.05, value: a, fmt: f2, on: function (v) { a = Math.min(v, b); update(); } });
+    var sb = w.slider({ label: 'b', min: -4, max: 4, step: 0.05, value: b, fmt: f2, on: function (v) { b = Math.max(v, a); update(); } });
+    c1 = w.canvas({ height: 220, label: 'PDF with area between a and b shaded', draw: function (ctx, W, H, c) {
+      var d = D[tab.get()];
+      P1 = PS.plot(ctx, W, H, c, { x: d.x, y: [0, d.top], ylabel: 'PDF f(x)', box: { t: 28, b: 26, r: 60 } });
+      P1.area(d.pdf, a, b, c.blue, 0.35); P1.curve(d.pdf, c.blue);
+      P1.vline(a, c.amber, b - a > 0.4 ? 'a' : ''); P1.vline(b, c.amber, b - a > 0.4 ? 'b' : 'a, b');
+    } });
+    c2 = w.canvas({ height: 250, label: 'CDF with the rise from F(a) to F(b) marked', draw: function (ctx, W, H, c) {
+      var d = D[tab.get()], Fa = d.cdf(a), Fb = d.cdf(b);
+      P2 = PS.plot(ctx, W, H, c, { x: d.x, y: [0, 1.05], yticks: [0, 0.25, 0.5, 0.75, 1], xlabel: 'x', ylabel: 'CDF F(x)', box: { t: 14, r: 60 } });
+      P2.curve(d.cdf, c.teal);
+      [[a, Fa], [b, Fb]].forEach(function (q) {
+        P2.line(P2.X(q[0]), P2.T, P2.X(q[0]), P2.B, c.amber, 1.6);
+        P2.line(P2.X(q[0]), P2.Y(q[1]), P2.R + 8, P2.Y(q[1]), c.muted, 1, [4, 4]);
+        P2.dot(P2.X(q[0]), P2.Y(q[1]), 5.5, c.teal);
+      });
+      P2.line(P2.R + 8, P2.Y(Fa), P2.R + 8, P2.Y(Fb), c.blue, 5);
+      P2.text('rise', P2.R + 15, (P2.Y(Fa) + P2.Y(Fb)) / 2 + 4, c.ink, 'left', 'bold');
+    } });
+    function wire(cv, get) {
+      PS.drag(cv, function (x) {
+        var P = get(), da = Math.abs(P.X(a) - x), db = Math.abs(P.X(b) - x);
+        if (Math.min(da, db) > 16) return null;
+        return da < db || (da === db && x < P.X(a)) ? 'a' : 'b';
+      }, function (h, x) {
+        var P = get(), d = D[tab.get()], v = Math.round(Math.min(d.x[1], Math.max(d.x[0], P.invX(x))) * 20) / 20;
+        if (h === 'a') a = Math.min(v, b); else b = Math.max(v, a);
+        update();
+      });
+    }
+    wire(c1, function () { return P1; }); wire(c2, function () { return P2; });
+    function update() {
+      var d = D[tab.get()]; sa.set(a); sb.set(b);
+      w.readout([['F(a)', fmt(d.cdf(a), 4), 'teal'], ['F(b)', fmt(d.cdf(b), 4), 'teal'], ['P(a ≤ X ≤ b) = F(b) − F(a)', fmt(d.cdf(b) - d.cdf(a), 4), 'blue']]);
+      c1.redraw(); c2.redraw();
+    }
+    update();
+  })();
+
+  /* 3.4, 3.8, 3.9 Distribution Shape Lab */
+  function lab(id, start, locked) {
+    var w = PS.widget(id), cv, P, tab = { get: function () { return start; } };
+    if (!locked) tab = w.tabs({ label: 'Distribution', value: start, options: [['uni', 'Continuous Uniform(a, b)'], ['exp', 'Exponential(λ)'], ['t', 't(ν) against Z'], ['chi', 'χ²(ν)']], on: update });
+    var dfs = [1, 2, 3, 4, 5, 6, 8, 10, 15, 20, 30, 50, 100];
+    var sa = w.slider({ label: 'a, lower end', min: 0, max: 10, step: 0.5, value: 0, fmt: f1, on: function (v) { if (v >= sb.get()) sb.set(v + 0.5); update(); } });
+    var sb = w.slider({ label: 'b, upper end', min: 0.5, max: 15, step: 0.5, value: 12, fmt: f1, on: function (v) { if (v <= sa.get()) sa.set(v - 0.5); update(); } });
+    var sl = w.slider({ label: 'λ, rate', min: 0.2, max: 3, step: 0.1, value: 1, fmt: f1, on: update });
+    var st = w.slider({ label: 'ν, degrees of freedom', min: 0, max: dfs.length - 1, step: 1, value: 1, fmt: function (i) { return String(dfs[i]); }, on: update });
+    var sk = w.slider({ label: 'ν, degrees of freedom', min: 1, max: 40, step: 1, value: 3, on: update });
+    var leg = w.legend([['blue', 't(ν), solid'], ['teal', 'Z = N(0, 1), dashed']]);
+    function g() {
+      var d = tab.get(), a = sa.get(), b = sb.get(), l = sl.get(), v = dfs[st.get()], k = sk.get();
+      if (d === 'uni') return { x: [0, 16], top: 1.25 / Math.max(b - a, 0.5), pdf: function (x) { return x >= a && x <= b ? 1 / (b - a) : 0; }, cdf: function (x) { return Math.min(1, Math.max(0, (x - a) / (b - a))); }, mean: (a + b) / 2, v: (b - a) * (b - a) / 12, name: 'Continuous Uniform(' + a + ', ' + b + ')', xl: locked ? 'x (minutes)' : 'x' };
+      if (d === 'exp') return { x: [0, 8], top: Math.max(1, l * 1.1), pdf: function (x) { return l * Math.exp(-l * x); }, cdf: function (x) { return 1 - Math.exp(-l * x); }, mean: 1 / l, v: 1 / l / l, name: 'Exponential(' + f1(l) + ')', xl: 'x' };
+      if (d === 't') return { x: [-5, 5], top: 0.45, pdf: function (x) { return PS.tPDF(x, v); }, cdf: function (x) { return PS.tCDF(x, v); }, mean: v > 1 ? 0 : NaN, v: v > 2 ? v / (v - 2) : v === 2 ? Infinity : NaN, name: 't(' + v + ')', xl: 'value (t or z)', df: v };
+      return { x: [0, k <= 5 ? 16 : k + 5 * Math.sqrt(2 * k)], top: k === 1 ? 1 : k === 2 ? 0.55 : PS.chi2PDF(k - 2, k) * 1.2, pdf: function (x) { return PS.chi2PDF(Math.max(x, 1e-6), k); }, cdf: function (x) { return PS.chi2CDF(x, k); }, mean: k, v: 2 * k, name: 'χ²(' + k + ')', xl: 'x (sum of ' + k + ' squared Z value' + (k > 1 ? 's' : '') + ')', k: k };
+    }
+    cv = w.canvas({ height: 300, label: 'Density curve of the selected distribution', draw: function (ctx, W, H, c) {
+      var q = g(), d = tab.get();
+      P = PS.plot(ctx, W, H, c, { x: q.x, y: [0, q.top], xlabel: q.xl, ylabel: 'density f(x)', box: { t: 30 } });
+      P.area(q.pdf, q.x[0], q.x[1], c.blue, 0.13);
+      if (d === 'uni') {
+        var a = sa.get(), b = sb.get(), h = 1 / (b - a);
+        P.line(P.X(a), P.Y(h), P.X(b), P.Y(h), c.blue, 2.2); P.line(P.X(a), P.Y(h), P.X(a), P.B, c.blue, 1.5, [4, 4]); P.line(P.X(b), P.Y(h), P.X(b), P.B, c.blue, 1.5, [4, 4]);
+        P.text('area = ' + f1(b - a) + ' × ' + fmt(h, 3) + ' = 1', P.R, P.T + 12, c.ink, 'right');
+      } else {
+        if (d === 't') P.curve(function (x) { return PS.normalPDF(x); }, c.teal, [7, 5]);
+        P.curve(q.pdf, c.blue, null, undefined, undefined, 2.4);
+      }
+      if (isFinite(q.mean) && d !== 't') P.vline(q.mean, c.amber, 'mean ' + f2(q.mean));
+    } });
+    PS.hover(cv, function (x, y) {
+      if (x < P.L || x > P.R || y > P.B) return null;
+      var v = P.invX(x), q = g(); return 'x = ' + f2(v) + '  f = ' + fmt(q.pdf(v), 3) + '  F = ' + fmt(q.cdf(v), 3);
+    });
+    function num(x) { return isNaN(x) ? 'undefined' : fmt(x, 3); }
+    function update() {
+      var d = tab.get(), q = g();
+      sa.row.hidden = sb.row.hidden = d !== 'uni'; sl.row.hidden = d !== 'exp'; st.row.hidden = d !== 't'; sk.row.hidden = d !== 'chi'; leg.style.display = d === 't' ? '' : 'none';
+      var r = [['Distribution', q.name, 'blue'], ['Mean', num(q.mean), 'amber'], ['Variance', num(q.v)]];
+      if (d === 'uni') r.push(['Height 1/(b − a)', fmt(1 / (sb.get() - sa.get()), 4)]);
+      if (d === 'exp') r.push(['Median = ln 2 / λ', fmt(Math.LN2 / sl.get(), 3)]);
+      if (d === 't') r.push(['P(T > 2)', fmt(1 - PS.tCDF(2, q.df), 4), 'blue'], ['P(Z > 2)', fmt(PS.normalCDF(-2), 4), 'teal']);
+      if (d === 'chi') r.push(['Skewness √(8/ν)', fmt(Math.sqrt(8 / q.k), 2)]);
+      w.readout(r); cv.redraw();
+    }
+    update();
+  }
+  lab('w-uni', 'uni', true);
+  lab('w-t', 't', true);
+  lab('w-lab', 'chi', false);
+
+  /* 3.5 memoryless waiting */
+  (function () {
+    var w = PS.widget('w-exp'), cv;
+    var sl = w.slider({ label: 'λ, calls per hour', min: 0.5, max: 5, step: 0.5, value: 3, fmt: f1, on: update });
+    var ss = w.slider({ label: 'w, hours already waited', min: 0, max: 1.5, step: 0.05, value: 0.5, fmt: f2, on: update });
+    var st = w.slider({ label: 't, further wait to test', min: 0, max: 1, step: 0.05, value: 0.5, fmt: f2, on: update });
+    w.legend([['blue', 'Wait from the start (solid); shaded = beyond t'], ['teal', 'Wait after w quiet hours (dashed); shaded = beyond w + t']]);
+    cv = w.canvas({ height: 290, label: 'Exponential density and the identical shifted density after waiting w hours', draw: function (ctx, W, H, c) {
+      var l = sl.get(), s = ss.get(), t = st.get(), P = PS.plot(ctx, W, H, c, { x: [0, 3], y: [0, l * 1.1], xlabel: 'time since you started waiting (hours)', ylabel: 'density f(t)', box: { t: 30 } });
+      function f(x) { return l * Math.exp(-l * x); } function g(x) { return l * Math.exp(-l * (x - s)); }
+      P.area(f, t, 3, c.blue, 0.25); P.area(g, s + t, 3, c.teal, 0.25);
+      P.curve(f, c.blue, null, 0, 3, 2.4); P.curve(g, c.teal, [7, 5], s, 3, 2.4);
+      P.vline(s, c.amber, 'w = ' + f2(s));
+    } });
+    function update() {
+      var l = sl.get(), s = ss.get(), t = st.get();
+      w.readout([['P(T > t)', fmt(Math.exp(-l * t), 4), 'blue'], ['P(T > w + t | T > w)', fmt(Math.exp(-l * (s + t)) / Math.exp(-l * s), 4), 'teal'], ['Mean wait 1/λ', fmt(60 / l, 1) + ' min'], ['Poisson P(0 calls in t)', fmt(PS.poissonPMF(0, l * t), 4)]]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* 3.6 normal anatomy */
+  (function () {
+    var w = PS.widget('w-norm'), cv;
+    var sm = w.slider({ label: 'μ, mean (cm)', min: 155, max: 185, step: 1, value: 170, on: update });
+    var ss = w.slider({ label: 'σ, SD (cm)', min: 4, max: 14, step: 1, value: 8, on: update });
+    var tab = w.tabs({ label: 'Band', value: 1, options: [[1, '±1σ'], [2, '±2σ'], [3, '±3σ']], on: update });
+    cv = w.canvas({ height: 310, label: 'Normal curve with the chosen number of standard deviations shaded', draw: function (ctx, W, H, c) {
+      var m = sm.get(), s = ss.get(), k = +tab.get(), i;
+      var P = PS.plot(ctx, W, H, c, { x: [120, 220], y: [0, 0.108], yticks: [0, 0.02, 0.04, 0.06, 0.08, 0.1], ylabel: 'density f(x)', box: { t: 30, b: 60 } });
+      function f(x) { return PS.normalPDF(x, m, s); }
+      P.area(f, m - k * s, m + k * s, c.blue, 0.28); P.curve(f, c.blue, null, undefined, undefined, 2.4);
+      P.vline(m, c.amber, 'μ = ' + m);
+      for (i = -3; i <= 3; i++) if (i) {
+        var x = P.X(m + i * s); if (x < P.L || x > P.R) continue;
+        P.line(x, P.Y(f(m + i * s)), x, P.B, c.muted, 1, [3, 3]);
+        if ((P.X(m + s) - P.X(m)) > 26 || i % 2) P.text((i > 0 ? '+' : '−') + Math.abs(i) + 'σ', x, P.B + 34, c.ink);
+      }
+      P.text('x, height (cm)', (P.L + P.R) / 2, P.B + 53, c.ink);
+      [-1, 1].forEach(function (q) { P.dot(P.X(m + q * s), P.Y(f(m + q * s)), 5, c.teal); });
+      P.text('teal dots: bend points at μ ± σ', P.R, P.T + 2, c.muted, 'right');
+    } });
+    function update() {
+      var m = sm.get(), s = ss.get(), k = +tab.get();
+      w.readout([['Band', (m - k * s) + ' to ' + (m + k * s) + ' cm'], ['Area inside', fmt(100 * (2 * PS.normalCDF(k) - 1), 2) + '%', 'blue'], ['Area in each tail', fmt(100 * PS.normalCDF(-k), 2) + '%'], ['Peak height', fmt(PS.normalPDF(0) / s, 4)]]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* 3.7 z-score explorer */
+  (function () {
+    var w = PS.widget('w-z'), cv, P;
+    var mode = w.tabs({ label: 'Area wanted', value: 'right', options: [['left', 'P(X ≤ b)'], ['mid', 'P(a ≤ X ≤ b)'], ['right', 'P(X ≥ a)']], on: update });
+    var sm = w.slider({ label: 'μ, mean', min: 50, max: 90, step: 1, value: 70, on: update });
+    var ss = w.slider({ label: 'σ, SD', min: 4, max: 16, step: 1, value: 8, on: update });
+    var sa = w.slider({ label: 'a, lower bound', min: 20, max: 120, step: 0.5, value: 82, fmt: f1, on: function (v) { if (v > sb.get()) sb.set(v); update(); } });
+    var sb = w.slider({ label: 'b, upper bound', min: 20, max: 120, step: 0.5, value: 90, fmt: f1, on: function (v) { if (v < sa.get()) sa.set(v); update(); } });
+    cv = w.canvas({ height: 330, label: 'Normal curve with shaded area, showing both x and z scales', draw: function (ctx, W, H, c) {
+      var m = sm.get(), s = ss.get(), k = mode.get(), a = k === 'left' ? -1e9 : sa.get(), b = k === 'right' ? 1e9 : sb.get(), i;
+      P = PS.plot(ctx, W, H, c, { x: [20, 120], y: [0, 0.108], yticks: [0, 0.02, 0.04, 0.06, 0.08, 0.1], ylabel: 'density f(x)', box: { t: 30, b: 78 } });
+      function f(x) { return PS.normalPDF(x, m, s); }
+      P.area(f, a, b, c.blue, 0.35); P.curve(f, c.blue, null, undefined, undefined, 2.4);
+      if (k !== 'left') P.vline(a, c.amber, 'a = ' + f1(a)); if (k !== 'right') P.vline(b, c.amber, 'b = ' + f1(b), k === 'mid' && P.X(b) - P.X(a) < 70 ? -1 : 0);
+      P.text('x, mark', (P.L + P.R) / 2, P.B + 33, c.ink);
+      var zy = P.B + 44; P.line(P.L, zy, P.R, zy, c.teal, 1.3);
+      for (i = -12; i <= 12; i++) { var x = P.X(m + i * s); if (x < P.L || x > P.R || ((P.X(m + s) - P.X(m)) < 20 && i % 2)) continue; P.line(x, zy, x, zy + 5, c.teal, 1.3); P.text(String(i).replace('-', '−'), x, zy + 18, c.muted); }
+      P.text('z = (x − μ)/σ', (P.L + P.R) / 2, zy + 32, c.ink);
+    } });
+    PS.drag(cv, function (x) {
+      var k = mode.get(), da = k === 'left' ? 1e9 : Math.abs(P.X(sa.get()) - x), db = k === 'right' ? 1e9 : Math.abs(P.X(sb.get()) - x);
+      return Math.min(da, db) > 16 ? null : da < db ? 'a' : 'b';
+    }, function (h, x) {
+      var v = Math.round(Math.min(120, Math.max(20, P.invX(x))) * 2) / 2;
+      if (h === 'a') sa.set(mode.get() === 'mid' ? Math.min(v, sb.get()) : v); else sb.set(mode.get() === 'mid' ? Math.max(v, sa.get()) : v);
+      update();
+    });
+    function update() {
+      var m = sm.get(), s = ss.get(), k = mode.get(), za = (sa.get() - m) / s, zb = (sb.get() - m) / s, r = [];
+      sa.row.hidden = k === 'left'; sb.row.hidden = k === 'right';
+      if (k !== 'left') r.push(['z for a', '(' + f1(sa.get()) + ' − ' + m + ')/' + s + ' = ' + f2(za), 'teal']);
+      if (k !== 'right') r.push(['z for b', '(' + f1(sb.get()) + ' − ' + m + ')/' + s + ' = ' + f2(zb), 'teal']);
+      var p = k === 'left' ? PS.normalCDF(zb) : k === 'right' ? PS.normalCDF(-za) : PS.normalCDF(zb) - PS.normalCDF(za);
+      r.push([k === 'left' ? 'Φ(z)' : k === 'right' ? '1 − Φ(z)' : 'Φ(z for b) − Φ(z for a)', fmt(p, 4), 'blue']);
+      w.readout(r); cv.redraw();
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>

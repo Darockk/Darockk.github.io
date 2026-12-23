@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects | Munish Daroch</title>
+<meta name="description" content="Projects by Munish Daroch: CT denoising, CT–MRI image fusion, drug screening, and an interactive probability and statistics guide.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="shared/styles.css">
+<script src="shared/app.js"></script>
+</head>
+<body class="home">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="index.html">Home</a>
+<a href="publications.html">Publications</a>
+<a href="projects.html" aria-current="page">Projects</a>
+<a href="guides/index.html">Guides</a>
+<a href="cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<main id="main">
+<div class="wrap">
+<h1>Projects</h1>
+<p class="lede">Teaching tools and research projects in medical imaging and drug screening.</p>
+<section class="block">
+<h2>Interactive study guides</h2>
+<div class="card guide">
+<h3><a href="guides/probability/index.html">Probability and Statistics</a></h3>
+<p>An interactive guide that starts with one die and ends with real hypothesis tests. You can read all of it offline.</p>
+<p class="facts"><span>4 modules</span><span>31 topics</span><span>25 interactive widgets</span></p>
+<div class="overall">
+<a class="btn primary" href="guides/probability/index.html">Open the guide</a>
+<div class="meter" role="progressbar" aria-label="Topics done in Probability and Statistics" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-meter="ps1" data-total="31"><i></i></div>
+<span data-progress="ps1" data-total="31">31 topics</span>
+</div>
+</div>
+</section>
+<section class="block">
+<h2>Research projects</h2>
+<!-- To add a repository: copy a card and link it with
+     <a class="btn" href="FULL ADDRESS" target="_blank" rel="noopener noreferrer">View on GitHub</a> -->
+<div class="grid">
+<article class="card">
+<h3>MQ-FlowNet</h3>
+<p>A multi-query flow-matched transport aggregation network for low-dose CT denoising, built on conditional flow matching and rectified flow.</p>
+<div class="foot"><span>WACV 2027 (Accepted — Oral)</span><a class="btn" href="publications.html#mq-flownet">Publication</a></div>
+</article>
+<article class="card">
+<h3>ESCAN</h3>
+<p>A self-attention-driven, multi-level adaptive complementary fusion network for CT–MRI imaging.</p>
+<div class="foot"><span>ICIP 2026</span><a class="btn" href="publications.html#escan">Publication</a></div>
+</article>
+<article class="card">
+<h3>NoisConFuse-Net</h3>
+<p>A CT denoising network with a noise-perturbed encoder, a complementary fused dual decoder and a CLIP-based contrastive regulariser.</p>
+<div class="foot"><span>IJCNN 2025</span><a class="btn" href="publications.html#noisconfuse-net">Publication</a></div>
+</article>
+<article class="card">
+<h3>CSIR-IHBT Drug Screening Ensemble</h3>
+<p>Random Forest, XGBoost, neural network and stacked classifiers that separate active from inactive drug molecules for a target receptor.</p>
+<div class="foot"><span>Internship, 2022</span><a class="btn" href="cv.html#internships">Details in CV</a></div>
+</article>
+</div>
+<p class="after">GitHub profile: <a href="https://github.com/Darockk" target="_blank" rel="noopener noreferrer">github.com/Darockk</a></p>
+</section>
+</div>
+</main>
+</body>
+</html>

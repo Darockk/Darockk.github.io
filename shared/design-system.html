@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system | Munish Daroch</title>
+<meta name="description" content="Specimen page showing every colour, type style and component used on this site, in light and dark themes.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../shared/styles.css">
+<script src="../shared/math.js"></script>
+<script src="../shared/app.js"></script>
+</head>
+<body class="spec">
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar">
+<a class="brand" href="../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../publications.html">Publications</a>
+<a href="../projects.html">Projects</a>
+<a href="../guides/index.html">Guides</a>
+<a href="../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<main id="main">
+<div class="wrap">
+<h1>Design system</h1>
+<p class="lede">Every component on this site, in one place. Change a token in styles.css and check it here first.</p>
+<section class="block" id="tokens">
+<h2>Colour tokens</h2>
+<p>Use the token, never a hex value. The theme button at the top switches all of them.</p>
+<div class="swatches">
+<div class="swatch"><i style="background:var(--bg)"></i>paper<br><code>--bg</code></div>
+<div class="swatch"><i style="background:var(--card)"></i>card<br><code>--card</code></div>
+<div class="swatch"><i style="background:var(--sunk)"></i>wells: formulas, table heads<br><code>--sunk</code></div>
+<div class="swatch"><i style="background:var(--ink)"></i>text<br><code>--ink</code></div>
+<div class="swatch"><i style="background:var(--muted)"></i>captions<br><code>--muted</code></div>
+<div class="swatch"><i style="background:var(--border)"></i>hairlines<br><code>--border</code></div>
+<div class="swatch"><i style="background:var(--axis)"></i>chart axes<br><code>--axis</code></div>
+<div class="swatch"><i style="background:var(--blue)"></i>links, main series<br><code>--blue</code></div>
+<div class="swatch"><i style="background:var(--teal)"></i>answers, second series<br><code>--teal</code></div>
+<div class="swatch"><i style="background:var(--amber)"></i>warnings, third series<br><code>--amber</code></div>
+</div>
+</section>
+<section class="block" id="type">
+<h2>Type</h2>
+<h1>Serif heading, level 1</h1>
+<h2 style="margin-bottom:10px">Serif heading, level 2</h2>
+<h3>Serif heading, level 3</h3>
+<p>Body text is the reader’s own system sans-serif at 17 pixels. Lines stop near 68 characters, because long lines are hard to follow.</p>
+<p class="m">Mono with tabular figures: 0.0228 + 0.9772 = 1.0000</p>
+</section>
+<section class="block" id="nav">
+<h2>Navigation</h2>
+<p>Every page carries this markup. Only the depth of the paths and the current page change. Here it is on Home, then inside a guide.</p>
+<div class="barspec"><nav class="sitenav" aria-label="Main">
+<a href="../index.html" aria-current="page">Home</a>
+<a href="../publications.html">Publications</a>
+<a href="../projects.html">Projects</a>
+<a href="../guides/index.html">Guides</a>
+<a href="../cv.html">CV</a>
+</nav></div>
+<div class="barspec"><nav class="sitenav" aria-label="Main">
+<a href="../index.html">Home</a>
+<a href="../publications.html">Publications</a>
+<a href="../projects.html">Projects</a>
+<a href="../guides/index.html" aria-current="true">Guides</a>
+<a href="../cv.html">CV</a>
+</nav></div>
+</section>
+<section class="block" id="hero">
+<h2>Profile hero</h2>
+<div class="hero" style="margin-bottom:0">
+<img class="photo" src="../assets/profile.jpg" alt="Munish Daroch" width="1032" height="1221">
+<div>
+<h3 style="font-size:1.9rem">Munish Daroch</h3>
+<p class="lede">Ph.D. Research Scholar (Intelligent Systems) &amp; Senior Research Fellow</p>
+<p class="where">MANAS Lab, School of Computing and Electrical Engineering, Indian Institute of Technology Mandi, Himachal Pradesh, India</p>
+<p>I am a Ph.D. Research Scholar (Senior Research Fellow) at MANAS Lab, School of Computing and Electrical Engineering, Indian Institute of Technology Mandi, working at the intersection of computer vision, generative AI, and trustworthy medical imaging. My research focuses on building reliable, clinically grounded deep learning systems—spanning low-dose CT restoration and flow-matching models, 3D cross-modal medical image synthesis, multimodal medical image fusion, neuroimaging analysis, and hallucination-aware medical vision-language models. Alongside research, I actively teach, lead hands-on labs, and mentor students in machine learning, deep learning, generative AI, data science, and agentic AI systems.</p>
+<ul class="linkrow">
+<li><a href="mailto:d22001@students.iitmandi.ac.in">d22001@students.iitmandi.ac.in</a></li>
+<li><a href="https://scholar.google.com/citations?user=WjN9FYYAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+<li><a href="https://github.com/Darockk" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+<li><a href="https://www.linkedin.com/in/munish-daroch-64913a174" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+<li><a href="https://www.researchgate.net/scientific-contributions/Munish-Daroch-2275080107" target="_blank" rel="noopener noreferrer">ResearchGate</a></li>
+</ul>
+</div>
+</div>
+</section>
+<section class="block" id="publication">
+<h2>Publication entry</h2>
+<article class="pub" data-year="2025" data-type="Conference">
+<h3>NoisConFuse-Net: Noise Perturbed Encoder with Complementary Fused Dual Decoder and CLIP based Contrastive Regulariser for CT Denoising</h3>
+<p><strong>M. Daroch</strong>, R. R. Jha, A. Nigam</p>
+<p class="meta">International Joint Conference on Neural Networks (IJCNN), pp. 1–7, 2025</p>
+<div class="actions">
+<a class="btn" href="https://doi.org/10.1109/IJCNN64981.2025.11227577" target="_blank" rel="noopener noreferrer">DOI</a>
+<details class="bib"><summary>Show BibTeX</summary>
+<pre>@inproceedings{daroch2025noisconfusenet,
+  author    = {Daroch, M. and Jha, R. R. and Nigam, A.},
+  title     = {NoisConFuse-Net: Noise Perturbed Encoder with Complementary Fused Dual Decoder and CLIP based Contrastive Regulariser for CT Denoising},
+  booktitle = {International Joint Conference on Neural Networks (IJCNN)},
+  pages     = {1--7},
+  year      = {2025},
+  doi       = {10.1109/IJCNN64981.2025.11227577}
+}</pre>
+</details>
+</div>
+</article>
+</section>
+<section class="block" id="guide-card">
+<h2>Guide card</h2>
+<p>One per finished guide. The meter and the “topics done” text read the ticks saved in this browser.</p>
+<div class="card guide">
+<h3><a href="../guides/probability/index.html">Probability and Statistics</a></h3>
+<p>You start with one die and finish by running real hypothesis tests.</p>
+<p class="facts"><span>4 modules</span><span>31 topics</span><span>25 interactive widgets</span></p>
+<div class="overall">
+<a class="btn primary" href="../guides/probability/index.html">Open the guide</a>
+<div class="meter" role="progressbar" aria-label="Topics done in Probability and Statistics" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-meter="ps1" data-total="31"><i></i></div>
+<span data-progress="ps1" data-total="31">31 topics</span>
+</div>
+</div>
+</section>
+<section class="block" id="card-spec">
+<h2>Six-part study card</h2>
+<p>Story, core intuition, visualization, math and symbols, worked example, don’t confuse. A quick check may follow. This one comes from the probability guide.</p>
+</section>
+<section class="card topic" id="study-card">
+<header class="topic-head"><span class="num">1.4</span><h2>Mutually Exclusive Events</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Stand at a shop till. Each customer pays with exactly one method: card, cash or phone. You want the chance that the next customer uses card or cash. Nobody uses both, so there is no overlap to remove.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Mutually exclusive events, also called disjoint, cannot happen together. If one happens, the other is out. In a picture, their regions never touch. So the chance of “one or the other” is one area plus the other area.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 640 260" role="img" aria-label="Two separate circles: card with probability 0.55 and cash with probability 0.25, with phone 0.20 outside both">
+<rect x="20" y="20" width="600" height="220" rx="10" class="fs lx"/>
+<text x="36" y="46" class="b">Ω = one sale</text>
+<circle cx="215" cy="138" r="86" class="fb o2 lb"/><circle cx="415" cy="138" r="58" class="ft o2 lt"/>
+<text x="215" y="134" class="mid b">A: card</text><text x="215" y="156" class="mid">0.55</text>
+<text x="415" y="134" class="mid b">B: cash</text><text x="415" y="156" class="mid">0.25</text>
+<text x="555" y="190" class="mid b">phone</text><text x="555" y="212" class="mid">0.20</text>
+<path d="M305 138H353" class="la"/><path d="M305 132v12M353 132v12" class="la"/>
+<text x="329" y="72" class="mid sm">no overlap:</text><text x="329" y="89" class="mid sm">A ∩ B = ∅</text><path d="M329 96V130" class="lx dash"/>
+</svg></div>
+<figcaption>The two circle areas are in the ratio 0.55 to 0.25. Look at the gap between them. No sale lives there, because no sale is both.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>A ∩ B = ∅,   so   P(A ∩ B) = 0</div>
+</div>
+<p class="inwords"><b>In words:</b> A and B share no outcomes, so the chance of both is zero.</p>
+<div class="formula">
+<div>P(A ∪ B) = P(A) + P(B)</div>
+</div>
+<p class="inwords"><b>In words:</b> When two events cannot both happen, the chance of either one is the sum.</p>
+<dl class="sym">
+<div><dt>A, B</dt><dd>Two events, here “card” and “cash”.</dd></div>
+<div><dt>∩, ∪</dt><dd>“And”, “or”.</dd></div>
+<div><dt>∅</dt><dd>The empty set: a list with nothing on it.</dd></div>
+<div><dt>P(A ∩ B) = 0</dt><dd>This makes the last term of the general addition rule vanish.</dd></div>
+</dl>
+<p>The rule works for three or more events too, as long as no two of them overlap. If they also cover every possibility, their chances add to 1.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>P(card) = 0.55, P(cash) = 0.25, P(phone) = 0.20. Find P(card or cash).</p>
+<ol class="steps">
+<li>Check for overlap first. One sale uses one method, so P(card ∩ cash) = 0.</li>
+<li>Use the general rule: P(card ∪ cash) = 0.55 + 0.25 − 0.</li>
+<li>Add: 0.55 + 0.25 = 0.80.</li>
+<li>Check another way: 1 − P(phone) = 1 − 0.20 = 0.80. The two answers agree.</li>
+</ol>
+<p class="answer">P(card or cash) = 0.80</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Different</b><p>“Even” and “above 3” are different events. A roll of 4 is still both.</p></div><div><b>Mutually exclusive</b><p>“Even” and “odd” can never happen on the same roll.</p></div></div>
+<p>Ask one question: can both happen at once? If yes, they are not mutually exclusive.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You draw one card. Are “heart” and “king” mutually exclusive?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. The king of hearts is both, so subtract it once: 13/52 + 4/52 − 1/52 = 16/52 ≈ 0.308.</p></details>
+</div>
+</section>
+<section class="block" id="math">
+<h2>Math block</h2>
+<div class="formula"><div>s = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span><span class="frac"><span>1</span><span>n − 1</span></span> <span class="op"><i>n</i><b>Σ</b><i>i=1</i></span> (x<sub>i</sub> − x̄)<sup>2</sup></span></span></div></div>
+<p class="inwords"><b>In words:</b> Square each distance from the mean, add them, divide by n − 1, then take the square root.</p>
+<dl class="sym"><div><dt>x̄</dt><dd>“x-bar”, the mean of your sample.</dd></div><div><dt>n</dt><dd>How many values you have.</dd></div></dl>
+</section>
+<section class="block" id="contrast">
+<h2>“Don’t confuse” contrast box</h2>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>PDF height</b><p>A density. It can pass 1.</p></div><div><b>PDF area</b><p>A probability. It never passes 1.</p></div></div>
+</div>
+</section>
+<section class="block" id="widget">
+<h2>Slider widget</h2>
+<figure>
+<div id="w-spec"></div>
+<figcaption>Drag the slider. The shaded area is the share of a normal curve within that many standard deviations of the mean.</figcaption>
+</figure>
+</section>
+<section class="block" id="check">
+<h2>Quick check</h2>
+<div class="part check">
+<h3>Quick check</h3>
+<p>About what share of a normal curve lies within 2 standard deviations of the mean?</p>
+<details class="reveal"><summary>Show answer</summary><p>About 95%. Set the slider above to 2 and read 0.9545.</p></details>
+</div>
+</section>
+<section class="block" id="table">
+<h2>Table</h2>
+<div class="table-scroll"><table class="strip">
+<thead><tr><th>Distribution</th><th>Use it for</th><th>Mean</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><td>Bernoulli(p)</td><td>One yes/no trial</td><td class="f">p</td><td>p(1 − p)</td></tr>
+<tr><td>Binomial(n, p)</td><td>Successes in n independent trials</td><td class="f">np</td><td>np(1 − p)</td></tr>
+<tr><td>Poisson(λ = mean count)</td><td>Events in one window</td><td class="f">λ</td><td>λ</td></tr>
+</tbody></table></div>
+</section>
+<section class="block" id="preview">
+<h2>Light and dark side by side</h2>
+<div class="duo">
+<div data-theme="light">
+<h3>Light theme</h3>
+<p>Body text in ink, with a <a href="#preview">link</a> and a <span class="todo">placeholder</span>.</p>
+<p><button class="btn primary" type="button">Primary</button> <button class="btn" type="button">Secondary</button></p>
+<div class="formula"><div>SE = <span class="frac"><span>σ</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></div></div>
+<p class="inwords"><b>In words:</b> more data, less wobble.</p>
+<p class="answer">SE = 2 minutes</p>
+<div class="part confuse"><h3>Don’t confuse</h3><div class="versus"><div><b>PDF height</b><p>A density. It can pass 1.</p></div><div><b>PDF area</b><p>A probability. It never passes 1.</p></div></div></div>
+</div>
+<div data-theme="dark">
+<h3>Dark theme</h3>
+<p>Body text in ink, with a <a href="#preview">link</a> and a <span class="todo">placeholder</span>.</p>
+<p><button class="btn primary" type="button">Primary</button> <button class="btn" type="button">Secondary</button></p>
+<div class="formula"><div>SE = <span class="frac"><span>σ</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>n</span></span></span></span></div></div>
+<p class="inwords"><b>In words:</b> more data, less wobble.</p>
+<p class="answer">SE = 2 minutes</p>
+<div class="part confuse"><h3>Don’t confuse</h3><div class="versus"><div><b>PDF height</b><p>A density. It can pass 1.</p></div><div><b>PDF area</b><p>A probability. It never passes 1.</p></div></div></div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var w = PS.widget('w-spec'), cv;
+  var s = w.slider({ label: 'Standard deviations from the mean', min: 0, max: 4, step: 0.1, value: 1, fmt: function (x) { return PS.fmt(x, 1); }, on: update });
+  cv = w.canvas({ height: 260, label: 'Standard normal curve with the middle area shaded', draw: function (ctx, W, H, c) {
+    var k = s.get(), P = PS.plot(ctx, W, H, c, { x: [-4, 4], y: [0, 0.45], xlabel: 'z', ylabel: 'density' });
+    P.area(function (x) { return PS.normalPDF(x); }, -k, k, c.blue, 0.3);
+    P.curve(function (x) { return PS.normalPDF(x); }, c.blue);
+  } });
+  function update() {
+    var k = s.get(), a = 2 * PS.normalCDF(k) - 1;
+    w.readout([['Area inside', PS.fmt(a, 4), 'blue'], ['Area outside', PS.fmt(1 - a, 4), 'amber']]);
+    cv.redraw();
+  }
+  update();
+})();
+</script>
+</body>
+</html>

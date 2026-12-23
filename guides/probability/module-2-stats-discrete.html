@@ -1,0 +1,800 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Module 2: Descriptive Stats, Random Variables &amp; Discrete Distributions | Probability and Statistics</title>
+<meta name="description" content="Mean, spread, correlation, random variables, and the uniform, Bernoulli, binomial and Poisson distributions.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231E293B'/%3E%3Cpath d='M5 24C12 24 12 8 16 8S20 24 27 24' fill='none' stroke='%23FAF9F6' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../shared/styles.css">
+<script src="course.js"></script>
+<script src="../../shared/math.js"></script>
+<script src="../../shared/app.js"></script>
+</head>
+<body data-module="2">
+<a class="skip" href="#main">Skip to content</a>
+<div class="readbar" aria-hidden="true"><i></i></div>
+<header class="topbar">
+<button class="btn" id="toc-toggle" type="button" aria-controls="sidebar">Contents</button>
+<a class="brand" href="../../index.html">Munish Daroch</a>
+<nav class="sitenav" aria-label="Main">
+<a href="../../index.html">Home</a>
+<a href="../../publications.html">Publications</a>
+<a href="../../projects.html">Projects</a>
+<a href="../../guides/index.html" aria-current="true">Guides</a>
+<a href="../../cv.html">CV</a>
+</nav>
+<button class="btn" id="theme-toggle" type="button">Dark mode</button>
+</header>
+<div class="scrim"></div>
+<div class="layout">
+<nav class="sidebar" id="sidebar" aria-label="Table of contents"></nav>
+<main id="main">
+<div class="wrap">
+<p class="crumb"><a href="../index.html">Guides</a> / <a href="index.html">Probability and Statistics</a> / Module 2 of 4</p>
+<h1>Descriptive Stats, Random Variables & Discrete Distributions</h1>
+<p class="lede">First you summarise data you already have. Then you describe the numbers chance is about to produce, one countable value at a time.</p>
+<p class="keylink">Met a symbol you do not know? Look it up in the <a href="index.html#notation">Notation Key</a>.</p>
+<noscript><p class="card">The text, formulas and diagrams work without JavaScript, but the interactive widgets need it switched on.</p></noscript>
+<section class="card topic" id="center-spread">
+<header class="topic-head"><span class="num">2.1</span><h2>Mean, Median, Mode &amp; Standard Deviation</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You time five customers at a coffee bar. They wait 2, 4, 4, 5 and 10 minutes. The manager puts up a sign: “Typical wait, 5 minutes.” But four of the five waited 5 minutes or less. Is the sign fair?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Put five equal weights on a ruler, at 2, 4, 4, 5 and 10. The mean is where the ruler balances. The median is the middle value after you sort. The mode is the value you see most often. The standard deviation tells you roughly how far values sit from the mean.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-dots"></div>
+<figcaption>Drag the 10 to the right and watch. The mean chases it and the shaded SD band widens. The median does not move.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>x̄ = <span class="frac"><span>1</span><span>n</span></span> <span class="op"><i>n</i><b>Σ</b><i>i=1</i></span> x<sub>i</sub></div>
+</div>
+<p class="inwords"><b>In words:</b> Add up all the values, then divide by how many there are.</p>
+<div class="formula">
+<div>s = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span><span class="frac"><span>1</span><span>n − 1</span></span> <span class="op"><i>n</i><b>Σ</b><i>i=1</i></span> (x<sub>i</sub> − x̄)<sup>2</sup></span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> Square each distance from the mean, add them, divide by n − 1, then take the square root.</p>
+<dl class="sym">
+<div><dt>x<sub>i</sub>, n</dt><dd>The i-th value, and how many values you have.</dd></div>
+<div><dt>Σ</dt><dd>“Add up”, from the first value to the last.</dd></div>
+<div><dt>x̄</dt><dd>“x-bar”, the mean of your sample.</dd></div>
+<div><dt>s, s<sup>2</sup></dt><dd>Sample standard deviation (SD), and its square, the sample variance.</dd></div>
+<div><dt>n − 1</dt><dd>Use it for a sample. It corrects for distances from x̄ running a little small.</dd></div>
+<div><dt>μ, σ</dt><dd>The mean and SD of a whole population. There, divide by n.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Five customers are a sample from all customers. Their waits are 2, 4, 4, 5, 10 minutes. Find the mean, median, mode and sample SD.</p>
+<ol class="steps">
+<li>Mean: <span class="frac"><span>2 + 4 + 4 + 5 + 10</span><span>5</span></span> = <span class="frac"><span>25</span><span>5</span></span> = 5.</li>
+<li>Median: the third of five sorted values is 4. (With an even count, take the mean of the middle two.)</li>
+<li>Mode: 4 appears twice, more than any other value.</li>
+<li>Distances from the mean: −3, −1, −1, 0, 5. Square and add: 9 + 1 + 1 + 0 + 25 = 36.</li>
+<li>This is a sample, so divide by n − 1: s<sup>2</sup> = <span class="frac"><span>36</span><span>5 − 1</span></span> = 9, and s = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>9</span></span> = 3.</li>
+</ol>
+<p class="answer">Mean 5, median 4, mode 4, sample SD 3 minutes</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Mean</b><p>Feels every value. One huge income drags it up.</p></div><div><b>Median</b><p>Feels only the middle. One huge income changes nothing.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>The 10-minute wait was really 100 minutes. What happens to the mean and the median?</p>
+<details class="reveal"><summary>Show answer</summary><p>The mean jumps to 115/5 = 23. The median stays at 4.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="correlation">
+<header class="topic-head"><span class="num">2.2</span><h2>Covariance &amp; Correlation</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A teacher writes down hours studied and quiz score for five students. More study seems to go with higher scores. A colleague uses minutes instead of hours and gets a number 60 times bigger. Same students, same story, different number.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Ask one question about each student: are they above both means, or below both? If so, they push the covariance up. If they are above one and below the other, they pull it down. Covariance carries units, so we divide the units away. What is left is the correlation, always between −1 and 1.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-scatter"></div>
+<figcaption>Here are 50 made-up students. Blue corners push up and amber corners pull down. Switch hours to minutes. The covariance grows 60 times, and r does not move.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>s<sub>xy</sub> = <span class="frac"><span>1</span><span>n − 1</span></span> <span class="op"><i>n</i><b>Σ</b><i>i=1</i></span> (x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)</div>
+</div>
+<p class="inwords"><b>In words:</b> Multiply each student’s two distances from the means, add them, and divide by n − 1.</p>
+<div class="formula">
+<div>r = <span class="frac"><span>s<sub>xy</sub></span><span>s<sub>x</sub> s<sub>y</sub></span></span>,   −1 ≤ r ≤ 1</div>
+</div>
+<p class="inwords"><b>In words:</b> Divide the covariance by both standard deviations.</p>
+<dl class="sym">
+<div><dt>x<sub>i</sub>, y<sub>i</sub></dt><dd>Student i’s hours and score. There are n students.</dd></div>
+<div><dt>x̄, ȳ</dt><dd>The two sample means.</dd></div>
+<div><dt>s<sub>xy</sub></dt><dd>The sample covariance. For a whole population we write Cov(X, Y).</dd></div>
+<div><dt>s<sub>x</sub>, s<sub>y</sub></dt><dd>The two sample SDs.</dd></div>
+<div><dt>r</dt><dd>The sample correlation: how closely the points follow a straight line.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>A sample of five students. Hours x: 1, 2, 3, 4, 5. Scores y: 2, 4, 5, 4, 5. Find s<sub>xy</sub> and r.</p>
+<ol class="steps">
+<li>Means: x̄ = <span class="frac"><span>15</span><span>5</span></span> = 3 and ȳ = <span class="frac"><span>20</span><span>5</span></span> = 4.</li>
+<li>Multiply the distances and add: (−2)(−2) + (−1)(0) + (0)(1) + (1)(0) + (2)(1) = 4 + 0 + 0 + 0 + 2 = 6.</li>
+<li>Divide by n − 1, which is 4: s<sub>xy</sub> = <span class="frac"><span>6</span><span>4</span></span> = 1.5.</li>
+<li>Variances: s<sub>x</sub><sup>2</sup> = <span class="frac"><span>4 + 1 + 0 + 1 + 4</span><span>4</span></span> = 2.5 and s<sub>y</sub><sup>2</sup> = <span class="frac"><span>4 + 0 + 1 + 0 + 1</span><span>4</span></span> = 1.5.</li>
+<li>Divide by both SDs: r = <span class="frac"><span>1.5</span><span><span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2.5</span></span> × <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>1.5</span></span></span></span> = <span class="frac"><span>1.5</span><span>1.5811 × 1.2247</span></span> = <span class="frac"><span>1.5</span><span>1.9365</span></span> = 0.775.</li>
+</ol>
+<p class="answer">Sample covariance 1.5 and r ≈ 0.775, a fairly strong upward trend</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Correlation</b><p>The two move together. That is all r can tell you.</p></div><div><b>Causation</b><p>Changing one changes the other. You need an experiment or a strong argument.</p></div></div>
+<p>Also, r = 0 rules out only a straight-line trend. A perfect U-shape can have r = 0.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Ice-cream sales and drownings rise together. Does ice cream cause drowning?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. Hot weather raises both. We call it a confounder.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="random-variables">
+<header class="topic-head"><span class="num">2.3</span><h2>Random Variables</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You flip two coins and win one dollar for each head. The coins say things like “HT”. Your wallet wants a number: 0, 1 or 2. Something has to turn coin faces into dollars.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>That something is a random variable. It is a rule that gives every outcome one number. The rule never changes. All the luck is in which outcome you get.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 0 660 320" role="img" aria-label="Four outcomes HH, HT, TH, TT mapped by X, the number of heads, onto the numbers 2, 1, 1 and 0">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L8 4L0 8z" class="fb"/></marker></defs>
+<text x="110" y="24" class="mid b">Sample space Ω</text><text x="330" y="24" class="mid b tb">rule X: count the heads</text><text x="540" y="24" class="mid b">Real numbers</text>
+<rect x="50" y="40" width="120" height="250" rx="12" class="fs lx"/>
+<text x="110" y="78" class="mid b">HH</text><text x="110" y="138" class="mid b">HT</text><text x="110" y="198" class="mid b">TH</text><text x="110" y="258" class="mid b">TT</text>
+<path d="M135 73L472 73" class="lb none" marker-end="url(#ar)"/><path d="M135 133L472 160" class="lb none" marker-end="url(#ar)"/><path d="M135 193L472 168" class="lb none" marker-end="url(#ar)"/><path d="M135 253L472 253" class="lb none" marker-end="url(#ar)"/>
+<path d="M490 45V285" class="lx"/>
+<circle cx="490" cy="73" r="7" class="fb"/><circle cx="490" cy="164" r="7" class="fb"/><circle cx="490" cy="253" r="7" class="fb"/>
+<text x="508" y="78" class="b">2</text><text x="508" y="169" class="b">1</text><text x="508" y="258" class="b">0</text>
+<text x="532" y="78">P(X = 2) = 1/4</text><text x="532" y="169">P(X = 1) = 2/4</text><text x="532" y="258">P(X = 0) = 1/4</text>
+<text x="110" y="311" class="mid sm mu">each outcome: 1/4</text><text x="540" y="311" class="mid sm mu">value of X (heads, or dollars)</text>
+</svg></div>
+<figcaption>Follow the arrows. Each outcome has exactly one. HT and TH both land on 1, so their two quarters add up to one half.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>X : Ω → ℝ</div>
+</div>
+<p class="inwords"><b>In words:</b> X takes an outcome and gives you back a real number.</p>
+<div class="formula">
+<div>P(X = x) = P({ω ∈ Ω : X(ω) = x})</div>
+</div>
+<p class="inwords"><b>In words:</b> For the chance that X equals x, add the chances of every outcome that lands on x.</p>
+<dl class="sym">
+<div><dt>X</dt><dd>Capital: the random variable, before you flip.</dd></div>
+<div><dt>x</dt><dd>Lowercase: one particular number, such as 1.</dd></div>
+<div><dt>Ω, ω</dt><dd>The sample space, and one outcome in it.</dd></div>
+<div><dt>ℝ</dt><dd>The real numbers: the whole number line.</dd></div>
+<div><dt>X(ω)</dt><dd>The number X gives to outcome ω. Here X(HT) = 1.</dd></div>
+</dl>
+<p>Can you list the possible values, like 0, 1, 2? Then X is discrete. Do they fill a whole interval, like a waiting time? Then X is continuous. We meet those in Module 3.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Flip two fair coins. X = number of heads. Find P(X = 1) and P(X ≥ 1).</p>
+<ol class="steps">
+<li>Apply the rule: X(HH) = 2, X(HT) = 1, X(TH) = 1, X(TT) = 0.</li>
+<li>Collect the outcomes that land on 1: {HT, TH}.</li>
+<li>Add their chances: P(X = 1) = <span class="frac"><span>1</span><span>4</span></span> + <span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>1</span><span>2</span></span>.</li>
+<li>“X ≥ 1” means 1 or 2, so include HH: P(X ≥ 1) = <span class="frac"><span>1</span><span>2</span></span> + <span class="frac"><span>1</span><span>4</span></span> = <span class="frac"><span>3</span><span>4</span></span>.</li>
+</ol>
+<p class="answer">P(X = 1) = 0.50 and P(X ≥ 1) = 0.75</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Capital X</b><p>The question. “How many heads will I get?”</p></div><div><b>Lowercase x</b><p>One possible answer. “1 head.”</p></div></div>
+<p>So P(X = x) asks: how likely is this answer?</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>With the same coins, let Y = 1 if the flips match and Y = 0 if they do not. What is P(Y = 1)?</p>
+<details class="reveal"><summary>Show answer</summary><p>HH and TT match, so P(Y = 1) = 1/4 + 1/4 = 1/2. One experiment can carry many random variables.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="pmf">
+<header class="topic-head"><span class="num">2.4</span><h2>Discrete Random Variables &amp; PMF</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>You run a bike shop. On 10% of mornings nobody brings a repair. On 40% you get one, on 30% two, and on 20% three. You want one number for planning, and one number for how much mornings vary.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Put a bar over each value, as tall as its probability. That is a probability mass function, or PMF. The mean is where the bars balance. It is also what you get per morning over a very long run. The variance is the mean squared distance from that balance point.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div class="svg-scroll"><svg viewBox="0 40 640 285" role="img" aria-label="Bar chart of the PMF: 0 repairs 0.1, 1 repair 0.4, 2 repairs 0.3, 3 repairs 0.2, with the mean at 1.6 and one SD either side">
+<path d="M80 70H600M80 110H600M80 150H600M80 190H600" class="lg"/><path d="M80 230H600" class="lx"/>
+<text x="70" y="75" class="end sm mu">0.4</text><text x="70" y="115" class="end sm mu">0.3</text><text x="70" y="155" class="end sm mu">0.2</text><text x="70" y="195" class="end sm mu">0.1</text><text x="70" y="235" class="end sm mu">0</text>
+<path d="M110 230v-36q0-4 4-4h52q4 0 4 4v36zM230 230v-156q0-4 4-4h52q4 0 4 4v156zM350 230v-116q0-4 4-4h52q4 0 4 4v116zM470 230v-76q0-4 4-4h52q4 0 4 4v76z" class="fb"/>
+<text x="140" y="182" class="mid b">0.10</text><text x="260" y="62" class="mid b">0.40</text><text x="380" y="102" class="mid b">0.30</text><text x="500" y="142" class="mid b">0.20</text>
+<text x="140" y="250" class="mid">0</text><text x="260" y="250" class="mid">1</text><text x="380" y="250" class="mid">2</text><text x="500" y="250" class="mid">3</text>
+<path d="M332 233l9 15h-18z" class="fa"/><path d="M222 262H442M222 256v12M442 256v12" class="la"/>
+<text x="332" y="282" class="mid sm b">E[X] = 1.6, with ±1 SD (0.92) either side</text>
+<text x="340" y="316" class="mid">x, repairs in one morning</text>
+<text transform="translate(24 150) rotate(-90)" class="mid">P(X = x)</text>
+</svg></div>
+<figcaption>The bar heights add to exactly 1. The amber triangle marks the balance point, 1.6. The amber line reaches one SD to each side.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>p(x) = P(X = x) ≥ 0,   and   <span class="op"><i>&nbsp;</i><b>Σ</b><i>all x</i></span> p(x) = 1</div>
+</div>
+<p class="inwords"><b>In words:</b> No bar is negative, and all the bars together make 1.</p>
+<div class="formula">
+<div>μ = E[X] = <span class="op"><i>&nbsp;</i><b>Σ</b><i>all x</i></span> x · p(x)</div>
+</div>
+<p class="inwords"><b>In words:</b> Multiply each value by its chance, then add.</p>
+<div class="formula">
+<div>Var(X) = E[(X − μ)<sup>2</sup>] = E[X<sup>2</sup>] − μ<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> The mean of the squares, minus the square of the mean.</p>
+<dl class="sym">
+<div><dt>X, x</dt><dd>The random count, and one possible value.</dd></div>
+<div><dt>p(x)</dt><dd>The chance that X equals x. (Later, p alone will mean a success chance.)</dd></div>
+<div><dt>E[X], μ</dt><dd>The expected value: the mean of X.</dd></div>
+<div><dt>Var(X), σ</dt><dd>The variance σ<sup>2</sup>. Its square root σ is the SD.</dd></div>
+</dl>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>p(0) = 0.1, p(1) = 0.4, p(2) = 0.3, p(3) = 0.2. Find E[X], Var(X) and the SD.</p>
+<ol class="steps">
+<li>Is it a valid PMF? 0.1 + 0.4 + 0.3 + 0.2 = 1, and nothing is negative. Yes.</li>
+<li>E[X] = 0(0.1) + 1(0.4) + 2(0.3) + 3(0.2) = 0 + 0.4 + 0.6 + 0.6 = 1.6.</li>
+<li>E[X<sup>2</sup>] = 0(0.1) + 1(0.4) + 4(0.3) + 9(0.2) = 0 + 0.4 + 1.2 + 1.8 = 3.4.</li>
+<li>Var(X) = 3.4 − 1.6<sup>2</sup> = 3.4 − 2.56 = 0.84.</li>
+<li>SD: σ = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>0.84</span></span> = 0.917. There is no n − 1 here, because the PMF is the whole population.</li>
+</ol>
+<p class="answer">E[X] = 1.6 repairs, Var(X) = 0.84, SD ≈ 0.92</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Expected value</b><p>1.6 repairs, the long-run mean.</p></div><div><b>A value you expect to see</b><p>0, 1, 2 or 3. No morning ever has 1.6 repairs.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>A PMF has p(1) = 0.5, p(2) = 0.3 and p(3) = c. What is c?</p>
+<details class="reveal"><summary>Show answer</summary><p>The bars must add to 1, so c = 1 − 0.5 − 0.3 = 0.2.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="conditional-expectation">
+<header class="topic-head"><span class="num">2.5</span><h2>Conditional Expectation &amp; Variance</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Your kiosk sells 0, 1 or 2 umbrellas an hour. Over all hours, sales look dull. Now split the log into dry hours and rainy hours. Suddenly you have two very different businesses.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Conditional expectation is a mean taken inside one slice. Keep only the rainy hours. Rescale their probabilities so they add to 1. Then find the mean as usual. The conditional variance is the spread left inside that slice.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-cond"></div>
+<figcaption>Click “Rain” and watch one row turn into its own bar chart. We divided the row by its total, so the bars add to 1. X = 1 means rain. Y counts umbrellas.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>p(y | x) = <span class="frac"><span>p(x, y)</span><span>p<sub>X</sub>(x)</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> Take the row for x and divide each entry by the row total.</p>
+<div class="formula">
+<div>E[Y | X = x] = <span class="op"><i>&nbsp;</i><b>Σ</b><i>y</i></span> y · p(y | x)</div>
+<div>Var(Y | X = x) = E[Y<sup>2</sup> | X = x] − (E[Y | X = x])<sup>2</sup></div>
+</div>
+<p class="inwords"><b>In words:</b> The same mean and variance recipes, used inside one slice.</p>
+<div class="formula">
+<div>E[Y] = <span class="op"><i>&nbsp;</i><b>Σ</b><i>x</i></span> E[Y | X = x] · p<sub>X</sub>(x)</div>
+</div>
+<p class="inwords"><b>In words:</b> The overall mean is the slice means, weighted by how common each slice is. This is the Law of Total Expectation.</p>
+<dl class="sym">
+<div><dt>p(x, y)</dt><dd>The chance of this x and this y together.</dd></div>
+<div><dt>p<sub>X</sub>(x)</dt><dd>The row total: how common the slice is.</dd></div>
+<div><dt>p(y | x)</dt><dd>The chance of y once you know x.</dd></div>
+</dl>
+<p>For continuous variables, sums become integrals. See <a href="module-3-continuous.html#conditional-pdf">Conditional PDF</a>.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Dry row: p(0, y) = 0.30, 0.18, 0.12 for y = 0, 1, 2. Rainy row: p(1, y) = 0.04, 0.12, 0.24.</p>
+<ol class="steps">
+<li>Row totals: 0.30 + 0.18 + 0.12 = 0.60 dry, and 0.04 + 0.12 + 0.24 = 0.40 rainy.</li>
+<li>Divide the rainy row by 0.40: p(y | 1) = 0.1, 0.3, 0.6.</li>
+<li>E[Y | X = 1] = 0(0.1) + 1(0.3) + 2(0.6) = 0.3 + 1.2 = 1.5.</li>
+<li>E[Y<sup>2</sup> | X = 1] = 0(0.1) + 1(0.3) + 4(0.6) = 0.3 + 2.4 = 2.7.</li>
+<li>Var(Y | X = 1) = 2.7 − 1.5<sup>2</sup> = 2.7 − 2.25 = 0.45.</li>
+<li>Divide the dry row by 0.60: 0.5, 0.3, 0.2. So E[Y | X = 0] = 0(0.5) + 1(0.3) + 2(0.2) = 0.7.</li>
+<li>Weight the two means: E[Y] = 0.7(0.60) + 1.5(0.40) = 0.42 + 0.60 = 1.02.</li>
+</ol>
+<p class="answer">E[Y | rain] = 1.5, Var(Y | rain) = 0.45, overall E[Y] = 1.02</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>E[Y | X = 1]</b><p>You picked the slice. This is one number: 1.5.</p></div><div><b>E[Y | X]</b><p>The slice is still open. This is random: 0.7 or 1.5.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Is E[Y] the plain mean of 0.7 and 1.5, which is 1.1?</p>
+<details class="reveal"><summary>Show answer</summary><p>No. Dry hours are more common, so they get more weight. The answer is 1.02.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="discrete-uniform">
+<header class="topic-head"><span class="num">2.6</span><h2>Discrete Uniform Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>Six balls sit in a drum, numbered 1 to 6. All have the same size and weight. You reach in and take one. You have no reason to favour any ball, so every number gets the same chance.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>“Uniform” means flat. You have a list of separate values, and each one is equally likely. So probability turns into counting: how many values you want, divided by how many there are.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-duni"></div>
+<figcaption>Drag n up. More bars must share the same total of 1, so every bar gets shorter. The mean stays in the middle.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>P(X = x) = <span class="frac"><span>1</span><span>n</span></span>,   for x = 1, 2, …, n</div>
+</div>
+<p class="inwords"><b>In words:</b> Every value gets the same share: one over the number of values.</p>
+<div class="formula">
+<div>E[X] = <span class="frac"><span>n + 1</span><span>2</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> The mean is halfway between 1 and n.</p>
+<div class="formula">
+<div>Var(X) = <span class="frac"><span>n<sup>2</sup> − 1</span><span>12</span></span></div>
+</div>
+<p class="inwords"><b>In words:</b> Square the number of values, subtract 1, and divide by 12.</p>
+<dl class="sym">
+<div><dt>X, x</dt><dd>The number you draw, and one possible value.</dd></div>
+<div><dt>n</dt><dd>How many values are on the list. Here it is not a sample size.</dd></div>
+<div><dt>E[X], Var(X)</dt><dd>The mean and the variance of X.</dd></div>
+</dl>
+<p>What if the list runs from a to b in steps of 1? Then n = b − a + 1, and the mean is (a + b)/2. The variance formula stays the same, because sliding the whole list does not change its spread.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Draw one ball from 1 to 6. Find P(X ≥ 5), the mean, the variance and the SD.</p>
+<ol class="steps">
+<li>“X ≥ 5” includes 5 itself, so two values work: {5, 6}. P(X ≥ 5) = <span class="frac"><span>2</span><span>6</span></span> = 0.333.</li>
+<li>Mean: <span class="frac"><span>6 + 1</span><span>2</span></span> = 3.5.</li>
+<li>Variance: <span class="frac"><span>6<sup>2</sup> − 1</span><span>12</span></span> = <span class="frac"><span>36 − 1</span><span>12</span></span> = <span class="frac"><span>35</span><span>12</span></span> = 2.917.</li>
+<li>SD: <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>2.917</span></span> = 1.708.</li>
+</ol>
+<p class="answer">P(X ≥ 5) ≈ 0.333, mean 3.5, variance ≈ 2.917, SD ≈ 1.71</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>One die</b><p>Discrete uniform. Every face has chance 1/6.</p></div><div><b>Total of two dice</b><p>Not uniform. A 7 can happen six ways, and a 2 only one way.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>You draw a random digit from 0 to 9. What are its mean and variance?</p>
+<details class="reveal"><summary>Show answer</summary><p>Here n = 10. The mean is (0 + 9)/2 = 4.5, and the variance is (100 − 1)/12 = 8.25.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="bernoulli">
+<header class="topic-head"><span class="num">2.7</span><h2>Bernoulli Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A basketball player steps up for one free throw. She makes 70% of them. Only two things can happen: in or out. Score it 1 for in and 0 for out.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>That is a whole distribution: one trial, two results. We call it Bernoulli. Now find the mean of a long list of 0s and 1s. You add up the ones and divide by the length of the list. So the mean is the share of ones, which is p.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-bern"></div>
+<figcaption>Slide p from 0 to 1. The mean line goes with it. The shaded SD band is widest at p = 0.5. At 0 or 1 nothing is uncertain, and the band disappears.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>P(X = 1) = p,   P(X = 0) = 1 − p</div>
+</div>
+<p class="inwords"><b>In words:</b> Success has chance p, and failure gets what is left.</p>
+<div class="formula">
+<div>E[X] = 1 · p + 0 · (1 − p) = p</div>
+</div>
+<p class="inwords"><b>In words:</b> The mean of a 0-or-1 variable is the chance of a 1.</p>
+<div class="formula">
+<div>Var(X) = E[X<sup>2</sup>] − p<sup>2</sup> = p − p<sup>2</sup> = p(1 − p)</div>
+</div>
+<p class="inwords"><b>In words:</b> The variance is the chance of success times the chance of failure.</p>
+<dl class="sym">
+<div><dt>X</dt><dd>1 if the trial succeeds, 0 if it fails.</dd></div>
+<div><dt>p</dt><dd>The chance of success, from 0 to 1.</dd></div>
+<div><dt>E[X<sup>2</sup>]</dt><dd>Also p, because 1<sup>2</sup> = 1 and 0<sup>2</sup> = 0.</dd></div>
+</dl>
+<p>“Success” is only a name for the thing you count. It can be a missed payment or a broken part. Pick one meaning and keep it for the whole problem.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>One free throw with p = 0.7. Find the mean, the variance and the SD.</p>
+<ol class="steps">
+<li>Failure: P(X = 0) = 1 − 0.7 = 0.3.</li>
+<li>Mean: E[X] = 1(0.7) + 0(0.3) = 0.7.</li>
+<li>Variance: 0.7 × 0.3 = 0.21.</li>
+<li>SD: <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>0.21</span></span> = 0.458.</li>
+</ol>
+<p class="answer">Mean 0.7, variance 0.21, SD ≈ 0.458</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Bernoulli</b><p>One trial. The answer is 0 or 1.</p></div><div><b>Binomial</b><p>Many trials. The answer is how many successes you got.</p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>Which is harder to predict: a trial with p = 0.5, or one with p = 0.9?</p>
+<details class="reveal"><summary>Show answer</summary><p>The one with p = 0.5. Its variance is 0.25. The other has 0.9 × 0.1 = 0.09.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="binomial">
+<header class="topic-head"><span class="num">2.8</span><h2>Binomial Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>The same player now takes five free throws. You want the chance of exactly three makes. One way is hit, hit, hit, miss, miss. Another is miss, hit, miss, hit, hit. How many ways are there?</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Two questions solve it. How likely is one pattern? How many patterns are there? Every pattern with three hits has the same chance, so we multiply the two answers. The number of patterns is “5 choose 3”, straight from <a href="module-1-foundations.html#counting">Module 1</a>.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-pmf"></div>
+<figcaption>Drag n up and watch the bars spread into a mound. The amber line is the mean, and the band is one SD each way. Use the tabs to compare with Bernoulli and Poisson.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>P(X = k) = <sub>n</sub>C<sub>k</sub> p<sup>k</sup> (1 − p)<sup>n − k</sup>,   k = 0, 1, …, n</div>
+</div>
+<p class="inwords"><b>In words:</b> The number of patterns, times the chance of k successes, times the chance of the n − k failures.</p>
+<div class="formula">
+<div>E[X] = np,   Var(X) = np(1 − p)</div>
+</div>
+<p class="inwords"><b>In words:</b> Both are n times the Bernoulli answer.</p>
+<dl class="sym">
+<div><dt>X, k</dt><dd>The number of successes, and one possible count.</dd></div>
+<div><dt>n, p</dt><dd>The number of trials, and the chance of success on each.</dd></div>
+<div><dt><sub>n</sub>C<sub>k</sub></dt><dd>How many ways to choose which k trials succeed.</dd></div>
+</dl>
+<p>Check three conditions first. You fix n before you start. The trials are independent. The chance p is the same every time.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>n = 5 independent shots, each with p = 0.7. Find P(X = 3), the mean and the SD.</p>
+<ol class="steps">
+<li>Count the patterns: <sub>5</sub>C<sub>3</sub> = <span class="frac"><span>5!</span><span>3! 2!</span></span> = <span class="frac"><span>120</span><span>6 × 2</span></span> = 10.</li>
+<li>Chance of one pattern: 0.7<sup>3</sup> × 0.3<sup>2</sup> = 0.343 × 0.09 = 0.03087.</li>
+<li>Multiply: P(X = 3) = 10 × 0.03087 = 0.3087.</li>
+<li>Mean: 5 × 0.7 = 3.5.</li>
+<li>Variance: 5 × 0.7 × 0.3 = 1.05, so SD = <span class="rt"><svg viewBox="0 0 10 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12L3 10L6 20L10 0"/></svg><span>1.05</span></span> = 1.025.</li>
+</ol>
+<p class="answer">P(X = 3) = 0.3087, mean 3.5, SD ≈ 1.025</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Exactly 3</b><p>P(X = 3) = 0.3087. One bar.</p></div><div><b>At least 3</b><p>P(X ≥ 3) = 0.8369. Add the bars at 3, 4 and 5.</p></div></div>
+<p>Dealing cards without replacement is not Binomial, because p changes after every card.</p>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>What is the chance she makes all five?</p>
+<details class="reveal"><summary>Show answer</summary><p>₅C₅ × 0.7⁵ × 0.3⁰ = 1 × 0.16807 × 1 ≈ 0.168.</p></details>
+</div>
+</section>
+
+<section class="card topic" id="poisson">
+<header class="topic-head"><span class="num">2.9</span><h2>Poisson Distribution</h2></header>
+<div class="part story">
+<h3>Story</h3>
+<p>A help desk gets a mean of 3 calls an hour. Thousands of customers could call, and each one almost never does. So what is n? Nobody knows. But we do know the mean, and that turns out to be enough.</p>
+</div>
+<div class="part core">
+<h3>Core intuition</h3>
+<p>Poisson is <strong>discrete</strong>. It counts events: 0, 1, 2, and so on. Cut the hour into many tiny slots. Each slot has a tiny chance of a call. That is a Binomial with huge n and tiny p, and its mean np stays at 3. Keep cutting, and you reach the Poisson.</p>
+</div>
+<div class="part viz">
+<h3>Visualization</h3>
+<figure>
+<div id="w-pois"></div>
+<figcaption>Drag n up while the mean stays fixed. The blue Binomial bars settle onto the teal Poisson dots.</figcaption>
+</figure>
+</div>
+<div class="part math">
+<h3>Math &amp; symbols</h3>
+<div class="formula">
+<div>P(X = k) = <span class="frac"><span>λ<sup>k</sup> e<sup>−λ</sup></span><span>k!</span></span>,   k = 0, 1, 2, …</div>
+</div>
+<p class="inwords"><b>In words:</b> Take λ to the power k, times e to the minus λ, over k factorial.</p>
+<div class="formula">
+<div>λ = np,   as n → ∞ and p → 0</div>
+</div>
+<p class="inwords"><b>In words:</b> Keep the mean fixed while the slots get smaller.</p>
+<div class="formula">
+<div>E[X] = λ,   Var(X) = λ</div>
+</div>
+<p class="inwords"><b>In words:</b> The mean and the variance are the same number.</p>
+<dl class="sym">
+<div><dt>X, k</dt><dd>The number of events, and one possible count.</dd></div>
+<div><dt>λ</dt><dd>“Lambda”: the mean count in one window.</dd></div>
+<div><dt>e</dt><dd>About 2.718. The chance of no events is e<sup>−λ</sup>.</dd></div>
+</dl>
+<p>Events must come one at a time, independently, at a steady rate.</p>
+</div>
+<div class="part example">
+<h3>Worked example</h3>
+<p>Calls have mean λ = 3 in one hour. Find P(X = 2) and P(X ≥ 1).</p>
+<ol class="steps">
+<li>Put in k = 2: P(X = 2) = <span class="frac"><span>3<sup>2</sup> × e<sup>−3</sup></span><span>2!</span></span>.</li>
+<li>Work out the pieces: 3<sup>2</sup> = 9, e<sup>−3</sup> = 0.049787, and 2! = 2.</li>
+<li>Combine: <span class="frac"><span>9 × 0.049787</span><span>2</span></span> = <span class="frac"><span>0.448084</span><span>2</span></span> = 0.2240.</li>
+<li>For “at least 1”, start from no calls: P(X = 0) = <span class="frac"><span>1 × 0.049787</span><span>1</span></span> = 0.0498.</li>
+<li>Take the complement: P(X ≥ 1) = 1 − 0.0498 = 0.9502.</li>
+</ol>
+<p class="answer">P(X = 2) ≈ 0.224 and P(X ≥ 1) ≈ 0.950</p>
+</div>
+<div class="part confuse">
+<h3>Don’t confuse</h3>
+<div class="versus"><div><b>Poisson</b><p>How many calls this hour? A count: 0, 1, 2, …</p></div><div><b>Exponential</b><p>How long until the next call? A time, any number above 0. <a href="module-3-continuous.html#exponential">See Module 3.</a></p></div></div>
+</div>
+<div class="part check">
+<h3>Quick check</h3>
+<p>The mean is 3 calls an hour. What is the chance of no calls in half an hour?</p>
+<details class="reveal"><summary>Show answer</summary><p>The window changed, so λ changes too: 3 × 0.5 = 1.5. Then P(X = 0) = e<sup>−1.5</sup> ≈ 0.223.</p></details>
+</div>
+</section>
+
+<section class="card extra" id="comparison">
+<header class="topic-head"><h2>Discrete Distributions Compared</h2></header>
+<div class="table-scroll"><table class="strip">
+<thead><tr><th>Distribution</th><th>Meaning</th><th>Support</th><th>PMF</th><th>Mean</th><th>Variance</th></tr></thead>
+<tbody>
+<tr><td>Discrete Uniform(1..n)</td><td>One pick, all values equally likely</td><td class="f">1, 2, …, n</td><td class="f"><span class="frac"><span>1</span><span>n</span></span></td><td class="f"><span class="frac"><span>n + 1</span><span>2</span></span></td><td><span class="frac"><span>n<sup>2</sup> − 1</span><span>12</span></span></td></tr>
+<tr><td>Bernoulli(p)</td><td>One yes/no trial</td><td class="f">0, 1</td><td class="f">p<sup>x</sup>(1 − p)<sup>1 − x</sup></td><td class="f">p</td><td>p(1 − p)</td></tr>
+<tr><td>Binomial(n, p)</td><td>Successes in n independent trials</td><td class="f">0, 1, …, n</td><td class="f"><sub>n</sub>C<sub>k</sub> p<sup>k</sup>(1 − p)<sup>n − k</sup></td><td class="f">np</td><td>np(1 − p)</td></tr>
+<tr><td>Poisson(λ)</td><td>Events in a fixed window at a steady rate</td><td class="f">0, 1, 2, …</td><td class="f"><span class="frac"><span>λ<sup>k</sup>e<sup>−λ</sup></span><span>k!</span></span></td><td class="f">λ</td><td>λ</td></tr>
+</tbody></table></div>
+</section>
+
+<nav class="pager" aria-label="Module navigation"><a class="btn" href="module-1-foundations.html">← Module 1</a><a class="btn primary" href="module-3-continuous.html">Module 3 →</a></nav>
+</div>
+</main>
+</div>
+<script>
+(function () {
+  'use strict';
+  var fmt = PS.fmt;
+
+  /* 2.1 draggable dot plot */
+  (function () {
+    var w = PS.widget('w-dots'), v = [2, 4, 4, 5, 10], cv, P;
+    var s = w.slider({ label: 'Last customer’s wait (min)', min: 0, max: 30, step: 0.5, value: 10, on: function (x) { v[4] = x; update(); } });
+    w.button('Reset', function () { v = [2, 4, 4, 5, 10]; s.set(10); update(); });
+    function stats() {
+      var a = v.slice().sort(function (p, q) { return p - q; }), n = {}, top = 0;
+      a.forEach(function (x) { n[x] = (n[x] || 0) + 1; top = Math.max(top, n[x]); });
+      var modes = Object.keys(n).filter(function (k) { return n[k] === top; }).map(Number).sort(function (p, q) { return p - q; });
+      return { mean: PS.mean(v), med: a[2], sd: PS.sd(v), mode: top === 1 ? 'none' : modes.join(', ') };
+    }
+    function level(i) { return v.slice(0, i).filter(function (x) { return x === v[i]; }).length; }
+    function xy(i) { return [P.X(v[i]), P.B - 14 - level(i) * 24]; }
+    cv = w.canvas({ height: 270, label: 'Dot plot of five waiting times with mean, median and one standard deviation band', draw: function (ctx, W, H, c) {
+      var q = stats();
+      P = PS.plot(ctx, W, H, c, { x: [0, 30], y: [0, 1], yticks: [], box: { l: 72, r: 18, t: 44, b: 62 } });
+      P.area(function () { return 1; }, q.mean - q.sd, q.mean + q.sd, c.amber, 0.13);
+      P.vline(q.mean, c.amber); P.vline(q.med, c.teal, null, 0, [5, 4]);
+      var right = q.mean >= q.med, X1 = P.X(q.mean), X2 = P.X(q.med);
+      P.text('mean ' + fmt(q.mean, 1), X1 + (right ? 6 : -6), P.T - 8, c.ink, right ? 'left' : 'right', 'bold');
+      P.text('median ' + fmt(q.med, 1), X2 + (right ? -6 : 6), P.T - 8, c.ink, right ? 'right' : 'left', 'bold');
+      P.text('shaded: mean ± 1 SD', P.R, P.T - 28, c.muted, 'right');
+      P.text('wait (minutes), triangle = balance point', (P.L + P.R) / 2, P.B + 54, c.ink);
+      ctx.fillStyle = c.amber; ctx.beginPath(); var x = P.X(q.mean), y = P.B + 24;
+      ctx.moveTo(x, y); ctx.lineTo(x + 8, y + 12); ctx.lineTo(x - 8, y + 12); ctx.fill();
+      v.forEach(function (_, i) { var p = xy(i); P.dot(p[0], p[1], 11, c.blue); });
+    } });
+    PS.drag(cv, function (x, y) {
+      for (var i = 4; i >= 0; i--) { var p = xy(i); if (Math.hypot(p[0] - x, p[1] - y) < 18) return i; }
+      return null;
+    }, function (i, x) { v[i] = Math.round(Math.min(30, Math.max(0, P.invX(x))) * 2) / 2; if (i === 4) s.set(v[4]); update(); });
+    function update() {
+      var q = stats();
+      w.readout([['Mean', fmt(q.mean, 2), 'amber'], ['Median', fmt(q.med, 1), 'teal'], ['Mode', q.mode], ['Sample SD (n − 1)', fmt(q.sd, 2)], ['Data', v.slice().sort(function (a, b) { return a - b; }).join(', ')]]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* 2.2 scatter with exact sample correlation */
+  (function () {
+    var w = PS.widget('w-scatter'), rand = PS.rng(7), n = 50, x = [], z = [], i, cv;
+    for (i = 0; i < n; i++) { x.push(PS.gaussian(rand)); z.push(PS.gaussian(rand)); }
+    function std(a) { var m = PS.mean(a), s = PS.sd(a); return a.map(function (q) { return (q - m) / s; }); }
+    x = std(x);
+    var b = x.reduce(function (s, q, k) { return s + q * z[k]; }, 0) / x.reduce(function (s, q) { return s + q * q; }, 0);
+    z = std(z.map(function (q, k) { return q - b * x[k]; }));
+    var sr = w.slider({ label: 'Correlation r', min: -1, max: 1, step: 0.05, value: 0.75, fmt: function (q) { return fmt(q, 2); }, on: update });
+    var unit = w.tabs({ label: 'Unit for study time', value: 1, options: [[1, 'hours'], [60, 'minutes']], on: update });
+    function data() {
+      var r = sr.get(), u = +unit.get(), k = Math.sqrt(Math.max(0, 1 - r * r));
+      return { X: x.map(function (q) { return (5 + 1.5 * q) * u; }), Y: x.map(function (q, j) { return 60 + 10 * (r * q + k * z[j]); }) };
+    }
+    cv = w.canvas({ height: 330, label: 'Scatter plot of study time against score with mean lines', draw: function (ctx, W, H, c) {
+      var u = +unit.get(), d = data();
+      var P = PS.plot(ctx, W, H, c, { x: [0, 10 * u], y: [20, 100], xlabel: 'study time (' + (u === 1 ? 'hours' : 'minutes') + ')', ylabel: 'score (points)' });
+      var mx = P.X(5 * u), my = P.Y(60);
+      ctx.globalAlpha = 0.07; ctx.fillStyle = c.blue; ctx.fillRect(mx, P.T, P.R - mx, my - P.T); ctx.fillRect(P.L, my, mx - P.L, P.B - my);
+      ctx.fillStyle = c.amber; ctx.fillRect(P.L, P.T, mx - P.L, my - P.T); ctx.fillRect(mx, my, P.R - mx, P.B - my); ctx.globalAlpha = 1;
+      P.line(mx, P.T, mx, P.B, c.muted, 1, [5, 4]); P.line(P.L, my, P.R, my, c.muted, 1, [5, 4]);
+      P.text('mean of x', mx, P.T - 7, c.muted); P.text('mean of y', P.R - 4, my - 6, c.muted, 'right');
+      P.text('product +', P.R - 6, P.T + 16, c.ink, 'right'); P.text('product −', P.L + 6, P.T + 16, c.ink, 'left');
+      P.text('product +', P.L + 6, P.B - 8, c.ink, 'left'); P.text('product −', P.R - 6, P.B - 8, c.ink, 'right');
+      d.X.forEach(function (q, k) { P.dot(P.X(q), P.Y(d.Y[k]), 5, c.blue); });
+    } });
+    function update() {
+      var d = data(), mx = PS.mean(d.X), my = PS.mean(d.Y);
+      var cov = d.X.reduce(function (s, q, k) { return s + (q - mx) * (d.Y[k] - my); }, 0) / (n - 1);
+      w.readout([['Sample covariance s<sub>xy</sub>', fmt(cov, 2) + (+unit.get() === 1 ? ' hour-points' : ' minute-points'), 'amber'], ['s<sub>x</sub>, SD of study time', fmt(PS.sd(d.X), 2)], ['s<sub>y</sub>, SD of score', fmt(PS.sd(d.Y), 2)],
+        ['r = s<sub>xy</sub> ÷ (s<sub>x</sub> × s<sub>y</sub>)', fmt(cov / PS.sd(d.X) / PS.sd(d.Y), 2), 'blue']]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* shared PMF chart: bars, mean line, SD band, hover values */
+  function pmfChart(w, height, get) {
+    var P, cv = w.canvas({ height: height, label: 'Probability mass function bar chart with mean and one standard deviation band; values are listed below', draw: function (ctx, W, H, c) {
+      var g = get(), top = 0, k;
+      for (k = g.lo; k <= g.hi; k++) top = Math.max(top, g.f(k), g.dots ? g.dots(k) : 0);
+      var ymax = top > 0.5 ? 1 : top * 1.2, step = Math.max(1, Math.ceil((g.hi - g.lo + 1) / (W / 34))), xt = [];
+      for (k = g.lo; k <= g.hi; k += step) xt.push(k);
+      P = PS.plot(ctx, W, H, c, { x: [g.lo - 0.6, g.hi + 0.6], y: [0, ymax], xticks: xt, xlabel: g.xlabel, ylabel: 'P(X = ' + (g.sym || 'k') + ')', box: { t: 30 } });
+      P.area(function () { return ymax; }, g.mean - g.sd, g.mean + g.sd, c.amber, 0.13);
+      var bw = Math.max(2, Math.min(46, (P.X(1) - P.X(0)) - 3));
+      for (k = g.lo; k <= g.hi; k++) P.bar(k, g.f(k), bw, c.blue, g.dots ? 0.55 : 1);
+      if (g.dots) for (k = g.lo; k <= g.hi; k++) P.dot(P.X(k), P.Y(g.dots(k)), 5.5, c.teal);
+      P.vline(g.mean, c.amber, 'E[X] = ' + fmt(g.mean, 2) + ', band = ±1 SD', 0);
+    } });
+    PS.hover(cv, function (x, y) {
+      var g = get(), k = Math.round(P.invX(x));
+      if (k < g.lo || k > g.hi || y > P.B || x < P.L) return null;
+      return 'P(X = ' + k + ') = ' + fmt(g.f(k), 4) + (g.dots ? ' binomial, ' + fmt(g.dots(k), 4) + ' Poisson' : '');
+    });
+    return cv;
+  }
+
+  /* 2.5 conditional slices */
+  (function () {
+    var w = PS.widget('w-cond'), J = [[0.30, 0.18, 0.12], [0.04, 0.12, 0.24]];
+    var t = w.tabs({ label: 'Which hours?', value: '1', options: [['0', 'Dry (X = 0)'], ['1', 'Rain (X = 1)'], ['all', 'All hours']], on: update });
+    var box = PS.el('div', 'table-scroll'); w.host.appendChild(box);
+    function cur() {
+      var k = t.get(), row = k === 'all' ? [0.34, 0.30, 0.36] : J[+k], tot = row[0] + row[1] + row[2], p = row.map(function (q) { return q / tot; });
+      var m = p[1] + 2 * p[2];
+      return { row: row, tot: tot, p: p, mean: m, v: p[1] + 4 * p[2] - m * m };
+    }
+    var cv = pmfChart(w, 250, function () { var q = cur(); return { lo: 0, hi: 2, f: function (k) { return q.p[k]; }, mean: q.mean, sd: Math.sqrt(q.v), xlabel: 'y, umbrellas sold in the hour', sym: 'y' }; });
+    cv.el.setAttribute('aria-label', 'Distribution of Y within the chosen slice');
+    function update() {
+      var k = t.get(), q = cur(), html = '<table class="cells"><thead><tr><th scope="col">Joint p(x, y)</th><th scope="col">Y = 0</th><th scope="col">Y = 1</th><th scope="col">Y = 2</th><th scope="col">Row total</th></tr></thead><tbody>';
+      [['Dry, X = 0', J[0], 0.6, '0'], ['Rain, X = 1', J[1], 0.4, '1'], ['All hours', [0.34, 0.30, 0.36], 1, 'all']].forEach(function (r) {
+        html += '<tr><th scope="row">' + r[0] + '</th>' + r[1].concat([r[2]]).map(function (x) { return '<td class="n' + (r[3] === k ? ' denom' : '') + '">' + x.toFixed(2) + '</td>'; }).join('') + '</tr>';
+      });
+      box.innerHTML = html + '</tbody></table>';
+      var g = k === 'all' ? '' : ' | X = ' + k;
+      w.readout([['p(y' + g + '), y = 0, 1, 2', q.p.map(function (x) { return x.toFixed(2); }).join(', ')], ['E[Y' + g + ']', fmt(q.mean, 2), 'amber'], ['Var(Y' + g + ')', fmt(q.v, 3)], ['0.60 × 0.7 + 0.40 × 1.5', 'E[Y] = 1.02', 'teal']]);
+      cv.redraw();
+    }
+    update();
+  })();
+
+  /* 2.6 discrete uniform */
+  (function () {
+    var w = PS.widget('w-duni'), cv;
+    var s = w.slider({ label: 'n, number of values', min: 2, max: 20, step: 1, value: 6, on: update });
+    cv = pmfChart(w, 260, function () { var n = s.get(); return { lo: 1, hi: n, f: function () { return 1 / n; }, mean: (n + 1) / 2, sd: Math.sqrt((n * n - 1) / 12), xlabel: 'x, ball number', sym: 'x' }; });
+    function update() { var n = s.get(); w.readout([['Each probability', '1/' + n + ' = ' + fmt(1 / n, 4), 'blue'], ['E[X]', fmt((n + 1) / 2, 1), 'amber'], ['Var(X)', fmt((n * n - 1) / 12, 3)], ['SD', fmt(Math.sqrt((n * n - 1) / 12), 3)]]); cv.redraw(); }
+    update();
+  })();
+
+  /* 2.7 and 2.8 PMF explorer */
+  function explorer(id, start, locked) {
+    var w = PS.widget(id), cv, tab = { get: function () { return start; } }, two = function (x) { return fmt(x, 2); };
+    if (!locked) tab = w.tabs({ label: 'Distribution', value: start, options: [['bern', 'Bernoulli(p)'], ['bin', 'Binomial(n, p)'], ['pois', 'Poisson(λ)']], on: update });
+    var sn = w.slider({ label: 'n, trials', min: 1, max: 40, step: 1, value: 5, on: update });
+    var sp = w.slider({ label: 'p, success chance', min: 0, max: 1, step: 0.05, value: 0.7, fmt: two, on: update });
+    var sl = w.slider({ label: 'λ, mean count', min: 0.5, max: 15, step: 0.5, value: 3, fmt: function (x) { return fmt(x, 1); }, on: update });
+    function g() {
+      var d = tab.get(), n = sn.get(), p = sp.get(), l = sl.get();
+      if (d === 'bern') return { lo: 0, hi: 1, f: function (k) { return k ? p : 1 - p; }, mean: p, v: p * (1 - p), xlabel: 'x, result of one trial (0 = fail, 1 = success)', sym: 'x' };
+      if (d === 'bin') return { lo: 0, hi: n, f: function (k) { return PS.binomialPMF(k, n, p); }, mean: n * p, v: n * p * (1 - p), xlabel: 'k, successes in ' + n + ' trials' };
+      return { lo: 0, hi: Math.ceil(l + 4 * Math.sqrt(l) + 2), f: function (k) { return PS.poissonPMF(k, l); }, mean: l, v: l, xlabel: 'k, events in one window (continues without limit)' };
+    }
+    cv = pmfChart(w, 300, function () { var q = g(); q.sd = Math.sqrt(q.v); return q; });
+    function update() {
+      var d = tab.get(), q = g(), best = q.lo, k;
+      sn.row.hidden = d !== 'bin'; sp.row.hidden = d === 'pois'; sl.row.hidden = d !== 'pois';
+      for (k = q.lo; k <= q.hi; k++) if (q.f(k) > q.f(best) + 1e-12) best = k;
+      w.readout([['E[X]', fmt(q.mean, 3), 'amber'], ['Var(X)', fmt(q.v, 3)], ['SD', fmt(Math.sqrt(q.v), 3)], ['Tallest bar', 'P(X = ' + best + ') = ' + fmt(q.f(best), 4), 'blue']]);
+      cv.redraw();
+    }
+    update();
+  }
+  explorer('w-bern', 'bern', true);
+  explorer('w-pmf', 'bin', false);
+
+  /* 2.9 Poisson as the limit of the Binomial */
+  (function () {
+    var w = PS.widget('w-pois'), ns = [5, 10, 20, 50, 100, 500, 1000], cv;
+    var sn = w.slider({ label: 'n, number of tiny slots', min: 0, max: 6, step: 1, value: 1, fmt: function (i) { return String(ns[i]); }, on: update });
+    var sl = w.slider({ label: 'λ, mean count', min: 0.5, max: 5, step: 0.5, value: 3, fmt: function (x) { return fmt(x, 1); }, on: update });
+    w.legend([['blue', 'Binomial(n, λ/n), bars'], ['teal', 'Poisson(λ), dots']]);
+    cv = pmfChart(w, 290, function () {
+      var n = ns[sn.get()], l = sl.get();
+      return { lo: 0, hi: Math.ceil(l + 4 * Math.sqrt(l)), f: function (k) { return PS.binomialPMF(k, n, l / n); }, dots: function (k) { return PS.poissonPMF(k, l); }, mean: l, sd: Math.sqrt(l), xlabel: 'k, calls in one hour' };
+    });
+    function update() {
+      var n = ns[sn.get()], l = sl.get(), gap = 0;
+      for (var k = 0; k <= 30; k++) gap = Math.max(gap, Math.abs(PS.binomialPMF(k, n, l / n) - PS.poissonPMF(k, l)));
+      w.readout([['p = λ/n', fmt(l / n, 4)], ['Binomial P(X = 2)', fmt(PS.binomialPMF(2, n, l / n), 4), 'blue'], ['Poisson P(X = 2)', fmt(PS.poissonPMF(2, l), 4), 'teal'], ['Largest gap at any k', fmt(gap, 4)]]);
+      cv.redraw();
+    }
+    update();
+  })();
+})();
+</script>
+</body>
+</html>
